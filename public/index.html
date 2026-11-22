@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC Istanbul — Pizzeria &amp; Kebabhaus | Birkenfeld</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+  <meta name="description" content="MC Istanbul — Pizzeria &amp; Kebabhaus in Birkenfeld (Am Zimmerbach 1). Drehspieß, Yufka, Türkische Pizza, Pizza, Köfte &amp; Burger bequem per WhatsApp zur Abholung bestellen." />
+  <meta name="keywords" content="MC Istanbul, Pizzeria, Kebabhaus, Birkenfeld, Döner, Drehspieß, Yufka, Pizza, Lahmacun, WhatsApp Bestellung, Abholung" />
+  <meta property="og:title" content="MC Istanbul — Pizzeria &amp; Kebabhaus | Birkenfeld" />
+  <meta property="og:description" content="Drehspieß, Pizza, Türkische Pizza &amp; mehr in Birkenfeld. Jetzt bequem per WhatsApp zur Abholung bestellen!" />
+  <meta property="og:type" content="restaurant" />
+  <!-- Google Fonts (Full German & Turkish latin-ext support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" aria-label="MC Istanbul Startseite">
+      <img src="images/logo-mark.svg" alt="MC Istanbul Logo" class="logo-mark" width="46" height="46" />
+      <div class="logo-text">
+        <span class="logo-main"><em>MC</em> ISTANBUL</span>
+        <span class="logo-sub" data-i18n="logo-sub">Pizzeria &amp; Kebabhaus</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#menu" data-i18n="nav-menu">Speisekarte</a>
+      <a href="#about" data-i18n="nav-about">Über uns</a>
+      <a href="#location" data-i18n="nav-location">Standort</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <!-- Language Dropdown (DE / EN / TR only) -->
+      <div class="lang-dropdown" id="lang-dropdown">
+        <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprachauswahl">
+          <img src="images/flag_de.svg" alt="Deutsch" class="lang-flag" width="20" height="14" />
+          <span class="lang-code">DE</span>
+          <span class="lang-chevron" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Sprachen">
+          <li class="lang-option" role="option" data-value="de" aria-selected="true" tabindex="0">
+            <img src="images/flag_de.svg" alt="Deutsch" class="lang-flag" width="20" height="14" />
+            <span>DE</span>
+          </li>
+          <li class="lang-option" role="option" data-value="en" aria-selected="false" tabindex="0">
+            <img src="images/flag_en.svg" alt="English" class="lang-flag" width="20" height="14" />
+            <span>EN</span>
+          </li>
+          <li class="lang-option" role="option" data-value="tr" aria-selected="false" tabindex="0">
+            <img src="images/flag_tr.svg" alt="Türkçe" class="lang-flag" width="20" height="14" />
+            <span>TR</span>
+          </li>
+        </ul>
+      </div>
+
+      <button type="button" class="cart-btn" id="cart-open-btn" aria-label="Warenkorb öffnen">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+      </button>
+
+      <button type="button" class="hamburger" id="hamburger-btn" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" aria-hidden="true">
+    <a href="#menu" class="mobile-nav-link" data-i18n="nav-menu">Speisekarte</a>
+    <a href="#about" class="mobile-nav-link" data-i18n="nav-about">Über uns</a>
+    <a href="#location" class="mobile-nav-link" data-i18n="nav-location">Standort</a>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-pattern"></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-content animate-fade-up">
+        <div class="hero-pill">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span data-i18n="hero-pickup-pill">Birkenfeld &bull; Nur Selbstabholung per WhatsApp</span>
+        </div>
+        <h1 class="hero-title">MC ISTANBUL</h1>
+        <div class="hero-subtitle-bar" data-i18n="logo-sub">Pizzeria &amp; Kebabhaus</div>
+        <p class="hero-tagline" data-i18n="hero-tagline">Frisch vom Drehspieß &amp; aus dem Steinofen.<br/>Ihr Kebabhaus in Birkenfeld.</p>
+        <p class="hero-subtext" data-i18n="hero-subtext">Drehspieß-Sandwiches, Yufka, knusprige Pizza, Türkische Pizza, Köfte, Burger &amp; Salate — bequem per WhatsApp vorbestellen und direkt abholen.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary" data-i18n="hero-cta-order">🔥 Jetzt Bestellen</a>
+          <a href="#location" class="btn btn-outline" data-i18n="hero-cta-location">📍 Standort &amp; Zeiten</a>
+        </div>
+      </div>
+
+      <div class="hero-highlights animate-fade-up" aria-label="Highlights">
+        <div class="highlight-card">
+          <span class="highlight-icon" aria-hidden="true">🔥</span>
+          <div>
+            <strong data-i18n="hl-grill-title">Holzkohle &amp; Drehspieß</strong>
+            <span data-i18n="hl-grill-sub">Täglich frisch zubereitet</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-icon" aria-hidden="true">📲</span>
+          <div>
+            <strong data-i18n="hl-wa-title">Direkt per WhatsApp</strong>
+            <span data-i18n="hl-wa-sub">Ohne App &amp; ohne Gebühren</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-icon" aria-hidden="true">🛍️</span>
+          <div>
+            <strong data-i18n="hl-pickup-title">Schnelle Abholung</strong>
+            <span data-i18n="hl-pickup-sub">Ohne Wartezeit vor Ort</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MARQUEE ========== -->
+  <div class="marquee-wrapper" aria-hidden="true">
+    <div class="marquee-track">
+      <span data-i18n="mq-1">🔥 Holzkohlegrill</span>
+      <span data-i18n="mq-2">🥙 Döner &amp; Dürüm</span>
+      <span data-i18n="mq-3">🫓 Steinofen Lahmacun &amp; Pide</span>
+      <span data-i18n="mq-4">🍢 Adana &amp; Tavuk Şiş</span>
+      <span data-i18n="mq-5">🌿 Hausgemachte Soßen</span>
+      <span data-i18n="mq-6">🍯 Frisches Baklava</span>
+      <span data-i18n="mq-7">🛍️ Nur Abholung</span>
+      <span data-i18n="mq-1">🔥 Holzkohlegrill</span>
+      <span data-i18n="mq-2">🥙 Döner &amp; Dürüm</span>
+      <span data-i18n="mq-3">🫓 Steinofen Lahmacun &amp; Pide</span>
+      <span data-i18n="mq-4">🍢 Adana &amp; Tavuk Şiş</span>
+      <span data-i18n="mq-5">🌿 Hausgemachte Soßen</span>
+      <span data-i18n="mq-6">🍯 Frisches Baklava</span>
+      <span data-i18n="mq-7">🛍️ Nur Abholung</span>
+    </div>
+  </div>
+
+  <!-- ========== MENU SECTION ========== -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <p class="section-eyebrow" data-i18n="menu-eyebrow">Frisch aus Küche &amp; Grill</p>
+        <h2 class="section-title" data-i18n="menu-title">Speisekarte</h2>
+        <p class="section-subtitle" data-i18n="menu-subtitle">Wählen Sie Ihre Lieblingsgerichte und bestellen Sie bequem per WhatsApp zur Abholung.</p>
+      </div>
+
+      <!-- Category Tabs (populated dynamically from menu-data.js) -->
+      <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Speisekarte Kategorien"></div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-grid"></div>
+
+      <!-- Menu Info Footer -->
+      <div class="menu-info-footer">
+        <p data-i18n="menu-vat">Alle Preise in Euro (€) inkl. gesetzl. MwSt.</p>
+        <p data-i18n="menu-freshly">Alles wird frisch auf Bestellung zubereitet.</p>
+        <p data-i18n="menu-pickup-only">🛍️ Aktuell nur Selbstabholung (Abholung im Laden).</p>
+        <p class="menu-placeholder-notice" data-i18n="menu-placeholder-notice">ℹ️ Hinweis: Aktuelle Speisekarte enthält Platzhalter-Produkte &amp; -Bilder — endgültiges Menü folgt in Kürze.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual animate-fade-up">
+        <div class="about-frame about-frame-main">
+          <div class="about-frame-inner">
+            <span class="about-frame-icon" aria-hidden="true">🔥</span>
+            <strong data-i18n="about-photo-main">Restaurant &amp; Grill Foto</strong>
+            <span data-i18n="about-photo-hint">Platzhalter — echtes Foto folgt</span>
+          </div>
+        </div>
+        <div class="about-stat-badge">
+          <strong>100%</strong>
+          <span data-i18n="about-stat-label">Frisch &amp; Hausgemacht</span>
+        </div>
+      </div>
+
+      <div class="about-content animate-fade-up">
+        <p class="section-eyebrow" data-i18n="about-eyebrow">Über MC ISTANBUL</p>
+        <h2 class="section-title" data-i18n="about-title">Tradition trifft modernen Grillgenuss</h2>
+        <p class="about-text" data-i18n="about-p1">Bei MC ISTANBUL verbinden wir traditionelle anatolische Grillkunst mit schneller, unkomplizierter Küche für jeden Tag.</p>
+        <p class="about-text" data-i18n="about-p2">Saftiges Fleisch vom Drehspieß, handgewürzte Adana-Spieße vom Holzkohlegrill, knusprige Steinofen-Pide und täglich frisch geschnittener Salat — perfekt zum Mitnehmen.</p>
+        <div class="about-badges">
+          <span class="badge" data-i18n="badge-fresh">🌿 Tägliche Frische</span>
+          <span class="badge" data-i18n="badge-grill">🔥 Echter Grillgeschmack</span>
+          <span class="badge" data-i18n="badge-whatsapp">📲 WhatsApp-Abholung</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOCATION SECTION ========== -->
+  <section class="section location-section" id="location">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <p class="section-eyebrow" data-i18n="location-eyebrow">Besuchen &amp; Abholen</p>
+        <h2 class="section-title" data-i18n="location-title">Standort &amp; Öffnungszeiten</h2>
+      </div>
+      <div class="location-grid animate-fade-up">
+        <div class="location-info">
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong data-i18n="location-address-label">Adresse</strong>
+              <p data-i18n="location-address">Am Zimmerbach 1, 55765 Birkenfeld</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📞</span>
+            <div>
+              <strong data-i18n="location-phone-label">Telefon &amp; WhatsApp</strong>
+              <p><a id="location-phone-link" href="tel:+4967829898691">06782 / 98 98 691</a></p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🕐</span>
+            <div>
+              <strong data-i18n="location-hours-label">Öffnungszeiten</strong>
+              <p class="hours-text" data-i18n="location-hours">Montag: 11:00 – 22:30 Uhr
+Dienstag: 11:00 – 22:30 Uhr
+Mittwoch: 11:00 – 22:30 Uhr
+Donnerstag: 11:00 – 22:30 Uhr
+Freitag: 11:00 – 22:30 Uhr
+Samstag: Ruhetag (Geschlossen)
+Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
+            </div>
+          </div>
+          <button type="button" id="directions-btn" class="btn btn-primary directions-btn" data-i18n="location-directions">🗺️ Route berechnen</button>
+        </div>
+
+        <div class="map-embed">
+          <!-- MC Istanbul — Am Zimmerbach 1, 55765 Birkenfeld -->
+          <iframe
+            title="MC Istanbul Birkenfeld Standort Karte"
+            src="https://maps.google.com/maps?q=49.6465,7.1658&z=16&output=embed"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="images/logo-mark.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <div>
+            <span class="logo-main"><em>MC</em> ISTANBUL</span>
+            <span class="logo-sub" data-i18n="logo-sub">Pizzeria &amp; Kebabhaus</span>
+          </div>
+        </div>
+        <p class="footer-address" data-i18n="location-address">Am Zimmerbach 1, 55765 Birkenfeld</p>
+        <p><a id="footer-phone-link" href="tel:+4967829898691">06782 / 98 98 691</a></p>
+        <p><a id="footer-email-link" href="mailto:info@mcistanbul.de">info@mcistanbul.de</a></p>
+      </div>
+
+      <div class="footer-links">
+        <button type="button" class="footer-legal-btn" id="open-impressum" data-i18n="footer-impressum">Impressum</button>
+        <button type="button" class="footer-legal-btn" id="open-datenschutz-footer" data-i18n="footer-datenschutz">Datenschutz</button>
+        <button type="button" class="footer-legal-btn" id="open-allergene" data-i18n="footer-allergene">Allergene</button>
+        <a href="/kitchen" class="footer-legal-btn footer-kitchen-link" data-i18n="footer-kitchen">🖨️ Küchen-Monitor</a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 MC ISTANBUL. <span data-i18n="footer-rights">Alle Rechte vorbehalten.</span></p>
+    </div>
+  </footer>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Warenkorb" aria-hidden="true">
+    <div class="cart-header">
+      <h2 data-i18n="cart-title">Ihr Warenkorb</h2>
+      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Warenkorb schließen">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty" id="cart-empty-msg" data-i18n="cart-empty">Ihr Warenkorb ist leer.</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-pickup-tag">
+        <span>🛍️</span>
+        <span data-i18n="cart-pickup-tag">Nur Selbstabholung (Abholung im Laden)</span>
+      </div>
+      <div class="cart-total">
+        <span data-i18n="cart-total">Gesamt</span>
+        <strong id="cart-total-price">0,00 €</strong>
+      </div>
+      <div class="cart-note-group">
+        <label for="cart-note" data-i18n="cart-note-label">Anmerkung für die Küche (optional)</label>
+        <textarea id="cart-note" rows="2" data-i18n-placeholder="cart-note-placeholder" placeholder="Z.B. ohne Zwiebeln, extra scharf, Knoblauchsoße..."></textarea>
+      </div>
+      <div class="checkout-info-banner cart-closed-banner" id="cart-closed-banner" hidden>
+        <span class="prep-clock-icon" aria-hidden="true">🕐</span>
+        <span data-i18n="cart-closed-note">Aktuell außerhalb der Bestellzeiten. Bitte versuchen Sie es während unserer Öffnungszeiten erneut.</span>
+      </div>
+      <button type="button" class="btn btn-primary checkout-btn" id="checkout-btn" data-i18n="cart-checkout">📲 Per WhatsApp bestellen</button>
+      <p class="cart-max-note" data-i18n="cart-max-note">Für größere Bestellungen bitte anrufen.</p>
+      <p class="cart-disclaimer" data-i18n="cart-disclaimer">Ihre Bestellung wird in WhatsApp vorbereitet und nach dem Absenden direkt an unsere Küche übermittelt.</p>
+    </div>
+  </aside>
+
+  <!-- ========== CHECKOUT NATIVE DIALOG ========== -->
+  <dialog class="native-dialog checkout-dialog" id="checkout-dialog" closedby="any" aria-labelledby="checkout-modal-title">
+    <div class="checkout-modal-header">
+      <button type="button" class="modal-close" data-close-dialog="checkout-dialog" aria-label="Schließen">✕</button>
+      <h2 id="checkout-modal-title" data-i18n="checkout-title">Bestellung abschließen</h2>
+      <p data-i18n="checkout-subtitle">Bitte füllen Sie Ihre Daten aus, bevor Sie zu WhatsApp weitergeleitet werden.</p>
+    </div>
+
+    <div class="checkout-summary" id="checkout-summary"></div>
+
+    <form id="checkout-verify-form">
+      <div class="form-error-banner" id="checkout-error-banner" hidden>
+        <span aria-hidden="true">⚠️</span>
+        <span id="checkout-error-text" data-i18n="checkout-err-fields">Bitte füllen Sie Name und Telefonnummer aus.</span>
+      </div>
+
+      <div class="checkout-info-banner">
+        <span class="info-banner-icon" aria-hidden="true">i</span>
+        <span data-i18n="checkout-pickup-only-note">Nur Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.</span>
+      </div>
+
+      <div class="checkout-info-banner checkout-prep-banner">
+        <span class="prep-clock-icon" aria-hidden="true">🕐</span>
+        <span data-i18n="checkout-prep-note">Die voraussichtliche Abholzeit teilen wir Ihnen im Anschluss per WhatsApp mit.</span>
+      </div>
+
+      <!-- Future Delivery / Pickup Toggle (currently locked to Abholung) -->
+      <div class="checkout-toggle-group">
+        <span class="checkout-toggle-label" data-i18n="checkout-order-type">Art der Bestellung</span>
+        <div class="toggle-btn-group">
+          <button type="button" class="order-type-btn active" data-type="abholung" data-i18n="checkout-pickup">🛍️ Abholung</button>
+          <button type="button" class="order-type-btn" data-type="lieferung" data-i18n="checkout-delivery" disabled>🚗 Lieferung (bald)</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="order-name"><span data-i18n="checkout-name">Vor- und Nachname</span> <span class="required">*</span></label>
+          <input type="text" id="order-name" name="orderName" required autocomplete="name" autofocus
+                 data-i18n-placeholder="checkout-name-ph" placeholder="Max Mustermann"
+                 data-error="order-name-error" />
+          <div id="order-name-error" class="field-error">
+            <span role="img" aria-label="Fehler">⚠️</span>
+            <span data-i18n="err-name">Bitte geben Sie Ihren Namen ein.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="order-phone"><span data-i18n="checkout-phone">Telefon</span> <span class="required">*</span></label>
+          <input type="tel" id="order-phone" name="orderPhone" required autocomplete="tel"
+                 placeholder="+49 152 000 0000" data-error="order-phone-error" />
+          <div id="order-phone-error" class="field-error">
+            <span role="img" aria-label="Fehler">⚠️</span>
+            <span data-i18n="err-phone">Bitte geben Sie Ihre Telefonnummer ein.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cart-note-modal" data-i18n="cart-note-label">Anmerkung für die Küche (optional)</label>
+        <textarea id="cart-note-modal" name="orderNote" rows="2"
+                  data-i18n-placeholder="cart-note-placeholder" placeholder="Z.B. ohne Zwiebeln, extra scharf, Knoblauchsoße..."></textarea>
+      </div>
+
+      <!-- Optional Google reCAPTCHA container (rendered only if RECAPTCHA_SITE_KEY is configured) -->
+      <div class="captcha-box" id="checkout-captcha-box" hidden>
+        <div id="checkout-recaptcha"></div>
+        <p class="captcha-hint" id="captcha-error" hidden data-i18n="checkout-captcha-err">Bitte bestätigen Sie, dass Sie kein Roboter sind.</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary checkout-confirm-btn" id="checkout-confirm-btn">
+        <span data-i18n="checkout-confirm">📲 Bestätigen &amp; via WhatsApp bestellen</span>
+      </button>
+      <p class="cart-disclaimer" data-i18n="cart-disclaimer">Ihre Bestellung wird in WhatsApp vorbereitet und nach dem Absenden direkt an unsere Küche übermittelt.</p>
+    </form>
+  </dialog>
+
+  <!-- ========== QR HUB NATIVE DIALOG (?qr) ========== -->
+  <dialog class="native-dialog qr-dialog" id="qr-dialog" closedby="any" aria-labelledby="qr-modal-title">
+    <div class="qr-modal-header">
+      <a href="#menu" class="qr-logo-link" id="qr-logo-link">
+        <img src="images/logo-mark.svg" alt="MC ISTANBUL Logo" class="qr-logo-img" width="44" height="44" />
+        <div>
+          <div class="qr-logo-name" id="qr-modal-title">MC ISTANBUL</div>
+          <div class="qr-logo-sub" data-i18n="logo-sub">Döner &bull; Grill &bull; Kebap</div>
+        </div>
+      </a>
+      <div class="qr-header-right">
+        <div class="lang-dropdown" id="qr-lang-dropdown">
+          <button type="button" class="lang-trigger" id="qr-lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sprachauswahl">
+            <img src="images/flag_de.svg" alt="DE" class="lang-flag" width="20" height="14" />
+            <span class="lang-code">DE</span>
+            <span class="lang-chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu" id="qr-lang-menu" role="listbox" aria-label="Sprachen">
+            <li class="lang-option" role="option" data-value="de" aria-selected="true" tabindex="0">
+              <img src="images/flag_de.svg" alt="DE" class="lang-flag" width="20" height="14" /><span>DE</span>
+            </li>
+            <li class="lang-option" role="option" data-value="en" aria-selected="false" tabindex="0">
+              <img src="images/flag_en.svg" alt="EN" class="lang-flag" width="20" height="14" /><span>EN</span>
+            </li>
+            <li class="lang-option" role="option" data-value="tr" aria-selected="false" tabindex="0">
+              <img src="images/flag_tr.svg" alt="TR" class="lang-flag" width="20" height="14" /><span>TR</span>
+            </li>
+          </ul>
+        </div>
+        <button type="button" class="modal-close qr-close-inline" data-close-dialog="qr-dialog" aria-label="Schließen">✕</button>
+      </div>
+    </div>
+
+    <div class="qr-options">
+      <a href="#menu" class="qr-option-card" id="qr-opt-menu">
+        <span class="qr-option-icon qr-icon-red" aria-hidden="true">🍽️</span>
+        <div class="qr-option-text">
+          <strong data-i18n="qr-opt2">Speisekarte &amp; Abholung</strong>
+          <span data-i18n="qr-opt2-sub">Menü ansehen &amp; per WhatsApp bestellen</span>
+        </div>
+        <span class="qr-option-arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="qr-option-card" id="qr-opt-instagram">
+        <span class="qr-option-icon qr-icon-insta" aria-hidden="true">📸</span>
+        <div class="qr-option-text">
+          <strong>Instagram</strong>
+          <span data-i18n="qr-insta-sub">Folgen Sie uns @mcistanbul</span>
+        </div>
+        <span class="qr-option-arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="https://maps.google.com/" target="_blank" rel="noopener" class="qr-option-card" id="qr-opt-review">
+        <span class="qr-option-icon qr-icon-star" aria-hidden="true">⭐</span>
+        <div class="qr-option-text">
+          <strong data-i18n="qr-opt3">Google Bewertung</strong>
+          <span data-i18n="qr-opt3-sub">Bewerten Sie uns auf Google</span>
+        </div>
+        <span class="qr-option-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- ========== IMPRESSUM NATIVE DIALOG ========== -->
+  <dialog class="native-dialog legal-dialog" id="impressum-dialog" closedby="any" aria-labelledby="impressum-title">
+    <button type="button" class="modal-close" data-close-dialog="impressum-dialog" aria-label="Schließen">✕</button>
+    <h2 id="impressum-title" data-i18n="impressum-title">Impressum</h2>
+    <div class="legal-content" id="impressum-content"></div>
+  </dialog>
+
+  <!-- ========== DATENSCHUTZ NATIVE DIALOG ========== -->
+  <dialog class="native-dialog legal-dialog" id="datenschutz-dialog" closedby="any" aria-labelledby="datenschutz-title">
+    <button type="button" class="modal-close" data-close-dialog="datenschutz-dialog" aria-label="Schließen">✕</button>
+    <h2 id="datenschutz-title" data-i18n="datenschutz-title">Datenschutzerklärung</h2>
+    <div class="legal-content" id="datenschutz-content"></div>
+  </dialog>
+
+  <!-- ========== ALLERGENE NATIVE DIALOG ========== -->
+  <dialog class="native-dialog legal-dialog" id="allergene-dialog" closedby="any" aria-labelledby="allergene-title">
+    <button type="button" class="modal-close" data-close-dialog="allergene-dialog" aria-label="Schließen">✕</button>
+    <h2 id="allergene-title" data-i18n="allergen-title">Allergene &amp; Zusatzhinweise (EU 1169/2011)</h2>
+    <div class="legal-content">
+      <p data-i18n="allergen-intro">Allergene sind gemäß EU-Lebensmittelinformationsverordnung (1169/2011) gekennzeichnet:</p>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">A</span><span data-i18n="allergen-A">Glutenhaltiges Getreide (Weizen, Gerste, Roggen)</span></div>
+        <div class="allergen-row"><span class="allergen-code">B</span><span data-i18n="allergen-B">Krebstiere</span></div>
+        <div class="allergen-row"><span class="allergen-code">C</span><span data-i18n="allergen-C">Eier</span></div>
+        <div class="allergen-row"><span class="allergen-code">D</span><span data-i18n="allergen-D">Fisch</span></div>
+        <div class="allergen-row"><span class="allergen-code">E</span><span data-i18n="allergen-E">Erdnüsse</span></div>
+        <div class="allergen-row"><span class="allergen-code">F</span><span data-i18n="allergen-F">Sojabohnen</span></div>
+        <div class="allergen-row"><span class="allergen-code">G</span><span data-i18n="allergen-G">Milch / Laktose</span></div>
+        <div class="allergen-row"><span class="allergen-code">H</span><span data-i18n="allergen-H">Schalenfrüchte (z. B. Pistazien, Haselnüsse)</span></div>
+        <div class="allergen-row"><span class="allergen-code">I</span><span data-i18n="allergen-I">Sellerie</span></div>
+        <div class="allergen-row"><span class="allergen-code">J</span><span data-i18n="allergen-J">Senf</span></div>
+        <div class="allergen-row"><span class="allergen-code">K</span><span data-i18n="allergen-K">Sesamsamen</span></div>
+        <div class="allergen-row"><span class="allergen-code">L</span><span data-i18n="allergen-L">Schwefeldioxid / Sulfite</span></div>
+        <div class="allergen-row"><span class="allergen-code">M</span><span data-i18n="allergen-M">Lupinen</span></div>
+        <div class="allergen-row"><span class="allergen-code">N</span><span data-i18n="allergen-N">Weichtiere</span></div>
+      </div>
+      <p class="legal-note" data-i18n="allergen-note">⚠️ Bei Allergien oder Unverträglichkeiten informieren Sie uns bitte vor der Bestellung.</p>
+    </div>
+  </dialog>
+
+  <script src="menu-data.js?v=2"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

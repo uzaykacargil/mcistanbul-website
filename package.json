@@ -1,0 +1,14 @@
+{
+  "name": "mcistanbul-ordering-kitchen-print",
+  "version": "1.0.0",
+  "description": "MC Istanbul Kebab & Grill — DE/EN/TR Takeaway Website with Meta WhatsApp Cloud API (Coexistence) & Standalone Star CloudPRNT Kitchen Printer Bridge",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "private": true
+}

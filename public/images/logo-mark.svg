@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Deep Istanbul Emerald Shield -->
+  <rect width="64" height="64" rx="16" fill="#145229"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#F08C1A" stroke-width="2" stroke-opacity="0.75"/>
+  <!-- Subtle Bosphorus Bridge silhouette (signature brochure motif) -->
+  <path d="M10 46V26M54 46V26" stroke="#0B3318" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10 27Q21 40 32 40Q43 40 54 27" stroke="#0B3318" stroke-width="2.2" fill="none"/>
+  <line x1="8" y1="44" x2="56" y2="44" stroke="#0B3318" stroke-width="2.5"/>
+  <!-- Iconic Red Vertical Drehspieß / Döner Spit (signature 'l' from MC Istanbul logo) -->
+  <line x1="32" y1="9" x2="32" y2="55" stroke="#FAFBF9" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M21 17C21 14.5 25.5 13 32 13C38.5 13 43 14.5 43 17L40.5 39C40 43 36.8 46 32 46C27.2 46 24 43 23.5 39L21 17Z" fill="#D62424" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Roast meat layer lines -->
+  <path d="M24 22H40M24.8 28H39.2M25.6 34H38.4M27 39.5H37" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.9"/>
+  <!-- Base plate -->
+  <ellipse cx="32" cy="51.5" rx="10" ry="2.6" fill="#F08C1A"/>
+</svg>

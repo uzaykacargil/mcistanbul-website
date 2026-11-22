@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: mcistanbul-web
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "echo 'Zero-dependency Node.js app — no build needed'"
+    startCommand: "node server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RESTAURANT_NAME
+        value: MC Istanbul
+      - key: RESTAURANT_PHONE
+        value: "06782 / 98 98 691"
+      - key: WHATSAPP_NUMBER
+        sync: false
+      - key: ALLOW_ORDERS_ANYTIME
+        value: "true"
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: AUTO_REPLY_ENABLED
+        value: "false"
+      - key: KITCHEN_PIN
+        value: "1234"
+      - key: PRINTER_API_KEY
+        generateValue: true
+      - key: PRINT_FILTER_MODE
+        value: structured
+      - key: PRINT_COPIES
+        value: "1"
+      - key: PRINTER_BUZZER
+        value: "true"

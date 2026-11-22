@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC ISTANBUL — Mutfak Fiş Yazıcısı &amp; Test Konsolu</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="kitchen.css?v=2" />
+</head>
+<body>
+
+  <!-- ========== PIN LOGIN GATE ========== -->
+  <main class="pin-gate" id="pin-gate">
+    <div class="pin-card">
+      <img src="images/logo-mark.svg" alt="MC ISTANBUL" width="54" height="54" />
+      <h1>MC ISTANBUL</h1>
+      <p class="pin-subtitle">Mutfak Yazıcısı &amp; WhatsApp Webhook Konsolu</p>
+      <form id="pin-form" class="pin-form">
+        <label for="pin-input">Mutfak PIN Kodu</label>
+        <input type="password" id="pin-input" inputmode="numeric" autocomplete="off" placeholder="Varsayılan: 1234" required autofocus />
+        <p id="pin-error" class="pin-error" hidden>Geçersiz PIN kodu.</p>
+        <button type="submit" class="k-btn k-btn-primary">Giriş Yap</button>
+      </form>
+      <a href="/" class="pin-back">← Müşteri Sitesine Dön</a>
+    </div>
+  </main>
+
+  <!-- ========== MAIN CONSOLE ========== -->
+  <div class="console-app" id="console-app" hidden>
+    <header class="k-header no-print">
+      <div class="k-brand">
+        <img src="images/logo-mark.svg" alt="" width="36" height="36" />
+        <div>
+          <strong>MC ISTANBUL — Mutfak Fiş Sistemi</strong>
+          <span>Meta WhatsApp Cloud API (Coexistence) → Bağımsız Star CloudPRNT Yazıcı</span>
+        </div>
+      </div>
+
+      <div class="k-header-actions">
+        <span class="status-pill" id="sse-pill">● Bağlanıyor...</span>
+        <span class="status-pill status-pill--warn" id="printer-pill">🖨️ Yazıcı Bekleniyor</span>
+        <button type="button" class="k-btn k-btn-ghost" id="sound-toggle-btn">🔔 Ses: Açık</button>
+        <a href="/" class="k-btn k-btn-ghost">🌐 Siteye Git</a>
+        <button type="button" class="k-btn k-btn-ghost" id="logout-btn">Çıkış</button>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-grid no-print">
+      <div class="stat-box">
+        <span class="stat-label">Onaylı WhatsApp Siparişi</span>
+        <strong id="stat-confirmed">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Kuyrukta Bekleyen Fiş</span>
+        <strong id="stat-queued" class="text-gold">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Basılan Fiş</span>
+        <strong id="stat-printed" class="text-green">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Bağlı Yazıcı</span>
+        <strong id="stat-printers">0</strong>
+      </div>
+    </section>
+
+    <div class="k-layout">
+      <!-- LEFT COLUMN: ORDERS & QUEUE -->
+      <section class="k-panel no-print">
+        <div class="k-panel-head">
+          <h2>📥 Siparişler &amp; Baskı Kuyruğu</h2>
+          <div class="k-head-tools">
+            <button type="button" class="k-btn k-btn-primary k-btn-sm" id="btn-sim-order">📩 Örnek WhatsApp Siparişi Simüle Et</button>
+            <button type="button" class="k-btn k-btn-gold k-btn-sm" id="btn-sim-poll">🖨️ Star Yazıcı Poll Simüle Et</button>
+          </div>
+        </div>
+        <p class="k-hint">
+          Müşteri web sitesinden sipariş oluşturduğunda önce <strong>WhatsApp Bekleniyor</strong> olarak düşer; WhatsApp'ta gerçekten "Gönder" dediğinde Meta Webhook tetiklenir ve fiş anında yazıcı kuyruğuna girer. Test için taslağın yanındaki <strong>WhatsApp'tan Geldi</strong> butonunu kullanabilirsiniz.
+        </p>
+        <div class="orders-list" id="orders-list">
+          <div class="empty-state">Henüz sipariş yok. Yukarıdan örnek sipariş simüle edebilir veya siteden sipariş oluşturabilirsiniz.</div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: 80MM THERMAL RECEIPT PREVIEW + SETTINGS -->
+      <aside class="k-side">
+        <div class="k-panel receipt-panel">
+          <div class="k-panel-head no-print">
+            <h2>🧾 80mm Mutfak Fişi Önizleme</h2>
+            <div class="k-head-tools">
+              <button type="button" class="k-btn k-btn-ghost k-btn-sm" id="btn-reprint-selected" disabled>🔁 Tekrar Kuyruğa At</button>
+              <button type="button" class="k-btn k-btn-primary k-btn-sm" id="btn-browser-print" disabled>🖨️ Tarayıcıdan Yazdır</button>
+            </div>
+          </div>
+
+          <div class="thermal-paper-wrap">
+            <pre class="thermal-paper" id="receipt-preview">Bir sipariş seçin veya test siparişi oluşturun...</pre>
+          </div>
+          <div class="receipt-meta no-print" id="receipt-meta"></div>
+        </div>
+
+        <!-- Custom WhatsApp Message Simulator -->
+        <div class="k-panel no-print">
+          <h2>🧪 Özel WhatsApp Mesajı Testi</h2>
+          <textarea id="custom-wa-input" rows="4" placeholder="Buraya herhangi bir WhatsApp mesajı yapıştırıp parser ve filtre davranışını test edebilirsiniz..."></textarea>
+          <div class="k-row-end">
+            <button type="button" class="k-btn k-btn-ghost k-btn-sm" id="btn-send-custom-wa">Webhook'a Gönder</button>
+          </div>
+        </div>
+
+        <!-- Settings & Hardware Endpoints -->
+        <div class="k-panel no-print">
+          <h2>⚙️ Yazıcı &amp; Webhook Kurulumu</h2>
+
+          <div class="setting-row">
+            <label for="setting-filter">WhatsApp Baskı Filtresi</label>
+            <select id="setting-filter">
+              <option value="structured">Sadece Sipariş Mesajları (Önerilen)</option>
+              <option value="all">Tüm Gelen WhatsApp Mesajları</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="setting-copies">Fiş Kopya Adedi</label>
+            <select id="setting-copies">
+              <option value="1">1 Kopya (Mutfak)</option>
+              <option value="2">2 Kopya (Mutfak + Paket)</option>
+            </select>
+          </div>
+
+          <div class="setting-row setting-row--check">
+            <label for="setting-buzzer">Yazıcı Sesli Alarm (Buzzer / Melodi)</label>
+            <input type="checkbox" id="setting-buzzer" checked />
+          </div>
+
+          <div class="endpoint-box">
+            <label>Star CloudPRNT Server URL (Yazıcı arayüzüne yapıştırın)</label>
+            <div class="copy-row">
+              <input type="text" id="ep-cloudprnt" readonly />
+              <button type="button" class="k-btn k-btn-ghost k-btn-sm" data-copy="ep-cloudprnt">Kopyala</button>
+            </div>
+          </div>
+
+          <div class="endpoint-box">
+            <label>Meta WhatsApp Webhook Callback URL</label>
+            <div class="copy-row">
+              <input type="text" id="ep-whatsapp" readonly />
+              <button type="button" class="k-btn k-btn-ghost k-btn-sm" data-copy="ep-whatsapp">Kopyala</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Logs -->
+        <div class="k-panel no-print">
+          <h2>📜 Canlı Sistem Günlüğü</h2>
+          <div class="logs-list" id="logs-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="kitchen.js?v=1"></script>
+</body>
+</html>

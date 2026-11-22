@@ -1,0 +1,387 @@
+/* ============================================================
+   MC ISTANBUL — Kitchen Console Client (SSE + Simulator)
+   ============================================================ */
+
+"use strict";
+
+let currentPin = sessionStorage.getItem("mcistanbul-kitchen-pin") || "";
+let soundEnabled = true;
+let selectedOrderId = null;
+let eventSource = null;
+let latestState = null;
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtEur(num) {
+  return `${Number(num || 0).toFixed(2).replace(".", ",")} €`;
+}
+
+function fmtTime(iso) {
+  if (!iso) return "";
+  try {
+    return new Intl.DateTimeFormat("de-DE", {
+      timeZone: "Europe/Berlin",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    }).format(new Date(iso));
+  } catch {
+    return iso.slice(11, 19);
+  }
+}
+
+// Web Audio API Kitchen Bell Chime (zero external audio files)
+function playKitchenChime() {
+  if (!soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [880, 1174.66, 1318.51];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      const start = ctx.currentTime + i * 0.14;
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.28, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.38);
+    });
+  } catch {}
+}
+
+async function apiFetch(path, options = {}) {
+  const resp = await fetch(path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Kitchen-Pin": currentPin,
+      ...(options.headers || {})
+    }
+  });
+  if (resp.status === 401) {
+    logout(true);
+    throw new Error("Unauthorized");
+  }
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+  return data;
+}
+
+function showConsole() {
+  document.getElementById("pin-gate").hidden = true;
+  document.getElementById("console-app").hidden = false;
+}
+
+function logout(showErr = false) {
+  if (eventSource) {
+    eventSource.close();
+    eventSource = null;
+  }
+  currentPin = "";
+  sessionStorage.removeItem("mcistanbul-kitchen-pin");
+  document.getElementById("console-app").hidden = true;
+  document.getElementById("pin-gate").hidden = false;
+  document.getElementById("pin-error").hidden = !showErr;
+}
+
+function connectSSE() {
+  if (eventSource) eventSource.close();
+  const pill = document.getElementById("sse-pill");
+  eventSource = new EventSource(`/api/kitchen/events?pin=${encodeURIComponent(currentPin)}`);
+
+  eventSource.onopen = () => {
+    pill.textContent = "● Canlı Bağlantı Aktif";
+    pill.className = "status-pill";
+  };
+
+  eventSource.onerror = () => {
+    pill.textContent = "● Yeniden Bağlanıyor...";
+    pill.className = "status-pill status-pill--warn";
+  };
+
+  eventSource.addEventListener("state", (ev) => {
+    try {
+      const snap = JSON.parse(ev.data);
+      renderState(snap);
+    } catch {}
+  });
+
+  eventSource.addEventListener("new_order", (ev) => {
+    playKitchenChime();
+    try {
+      const { order } = JSON.parse(ev.data);
+      if (order?.id) selectOrder(order.id);
+    } catch {}
+  });
+}
+
+async function loadInitialState() {
+  const data = await apiFetch("/api/kitchen/state");
+  if (data.endpoints) {
+    document.getElementById("ep-cloudprnt").value = data.endpoints.cloudPrntUrl;
+    document.getElementById("ep-whatsapp").value = data.endpoints.whatsappWebhookUrl;
+  }
+  renderState(data);
+  if (!selectedOrderId && data.orders?.length) {
+    selectOrder(data.orders[0].id);
+  }
+}
+
+function renderState(snap) {
+  latestState = snap;
+  document.getElementById("stat-confirmed").textContent = snap.stats?.confirmedToday ?? 0;
+  document.getElementById("stat-queued").textContent = snap.stats?.queuedJobs ?? 0;
+  document.getElementById("stat-printed").textContent = snap.stats?.printedJobs ?? 0;
+
+  const onlinePrinters = (snap.printers || []).filter((p) => p.online);
+  document.getElementById("stat-printers").textContent = onlinePrinters.length;
+
+  const printerPill = document.getElementById("printer-pill");
+  if (onlinePrinters.length > 0) {
+    const p = onlinePrinters[0];
+    printerPill.textContent = `🖨️ Yazıcı Çevrimiçi (${p.mac})`;
+    printerPill.className = "status-pill";
+  } else if ((snap.printers || []).length > 0) {
+    printerPill.textContent = `🖨️ Yazıcı Çevrimdışı (${snap.printers[0].mac})`;
+    printerPill.className = "status-pill status-pill--off";
+  } else {
+    printerPill.textContent = "🖨️ Yazıcı Bağlantısı Bekleniyor";
+    printerPill.className = "status-pill status-pill--warn";
+  }
+
+  // Sync settings controls
+  if (snap.settings) {
+    document.getElementById("setting-filter").value = snap.settings.printFilterMode || "structured";
+    document.getElementById("setting-copies").value = String(snap.settings.printCopies || 1);
+    document.getElementById("setting-buzzer").checked = snap.settings.printerBuzzer !== false;
+  }
+
+  // Render Orders
+  const listEl = document.getElementById("orders-list");
+  if (!snap.orders || snap.orders.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">Henüz sipariş yok. Yukarıdan örnek sipariş simüle edebilir veya siteden sipariş oluşturabilirsiniz.</div>`;
+  } else {
+    listEl.innerHTML = snap.orders
+      .map((order) => {
+        const badgeClass =
+          order.status === "printed"
+            ? "badge--printed"
+            : order.status === "confirmed_whatsapp"
+            ? "badge--confirmed"
+            : "badge--awaiting";
+        const badgeLabel =
+          order.status === "printed"
+            ? "✓ Fiş Basıldı"
+            : order.status === "confirmed_whatsapp"
+            ? "⏳ Kuyrukta / WhatsApp Onaylı"
+            : "💬 WhatsApp Gönderimi Bekleniyor";
+
+        const itemsHtml = order.items?.length
+          ? order.items.map((it) => `<div><strong>${it.quantity}x</strong> ${esc(it.name)}</div>`).join("")
+          : `<div>${esc((order.rawMessage || "").slice(0, 140))}</div>`;
+
+        return `
+          <article class="order-card ${selectedOrderId === order.id ? "selected" : ""}" data-order-id="${esc(order.id)}">
+            <div class="order-top">
+              <span class="order-no">#${esc(order.orderNumber)}</span>
+              <span class="order-badge ${badgeClass}">${badgeLabel}</span>
+            </div>
+            <div class="order-customer">
+              👤 <strong>${esc(order.customerName || "Müşteri")}</strong>
+              ${order.customerPhone ? ` &bull; 📞 ${esc(order.customerPhone)}` : ""}
+              &bull; 🕐 ${fmtTime(order.confirmedAt || order.createdAt)}
+              &bull; 🛍️ ${esc(order.orderType || "Abholung")}
+            </div>
+            <div class="order-items-mini">${itemsHtml}</div>
+            ${order.note ? `<div class="order-note-box">Not: ${esc(order.note)}</div>` : ""}
+            <div class="order-actions">
+              <span class="order-total">${order.total ? fmtEur(order.total) : "Serbest Mesaj"}</span>
+              <div class="k-head-tools">
+                ${
+                  order.status === "awaiting_whatsapp"
+                    ? `<button type="button" class="k-btn k-btn-gold k-btn-sm" data-sim-draft="${esc(order.id)}">📩 WhatsApp'tan Geldi Simüle Et</button>`
+                    : `<button type="button" class="k-btn k-btn-ghost k-btn-sm" data-reprint="${esc(order.id)}">🔁 Tekrar Yazdır</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // Render Logs
+  const logsEl = document.getElementById("logs-list");
+  logsEl.innerHTML = (snap.logs || [])
+    .map(
+      (log) =>
+        `<div class="log-row log-row--${esc(log.level)}">[${fmtTime(log.at)}] ${esc(log.message)}</div>`
+    )
+    .join("");
+}
+
+async function selectOrder(orderId) {
+  selectedOrderId = orderId;
+  document.querySelectorAll(".order-card").forEach((el) => {
+    el.classList.toggle("selected", el.dataset.orderId === orderId);
+  });
+
+  try {
+    const data = await apiFetch(`/api/kitchen/receipt/${encodeURIComponent(orderId)}`);
+    document.getElementById("receipt-preview").textContent = data.plainText;
+    document.getElementById("receipt-meta").textContent =
+      `StarPRNT: ${data.starPrntBytes} byte • ESC/POS: ${data.escPosBytes} byte • 80mm Termal Format`;
+    document.getElementById("btn-reprint-selected").disabled = false;
+    document.getElementById("btn-browser-print").disabled = false;
+  } catch {}
+}
+
+// ─────────────────────────────────────────────
+// INIT & EVENTS
+// ─────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+  const pinForm = document.getElementById("pin-form");
+  const pinInput = document.getElementById("pin-input");
+
+  pinForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    currentPin = pinInput.value.trim();
+    document.getElementById("pin-error").hidden = true;
+    try {
+      await loadInitialState();
+      sessionStorage.setItem("mcistanbul-kitchen-pin", currentPin);
+      showConsole();
+      connectSSE();
+    } catch {
+      document.getElementById("pin-error").hidden = false;
+    }
+  });
+
+  if (currentPin) {
+    loadInitialState()
+      .then(() => {
+        showConsole();
+        connectSSE();
+      })
+      .catch(() => logout(false));
+  }
+
+  document.getElementById("logout-btn").addEventListener("click", () => logout(false));
+
+  document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
+    soundEnabled = !soundEnabled;
+    e.currentTarget.textContent = soundEnabled ? "🔔 Ses: Açık" : "🔕 Ses: Kapalı";
+    if (soundEnabled) playKitchenChime();
+  });
+
+  // Orders delegation
+  document.getElementById("orders-list").addEventListener("click", async (e) => {
+    const simDraftBtn = e.target.closest("[data-sim-draft]");
+    if (simDraftBtn) {
+      e.stopPropagation();
+      simDraftBtn.disabled = true;
+      await apiFetch("/api/kitchen/simulate-whatsapp", {
+        method: "POST",
+        body: JSON.stringify({ draftOrderId: simDraftBtn.dataset.simDraft })
+      });
+      return;
+    }
+
+    const reprintBtn = e.target.closest("[data-reprint]");
+    if (reprintBtn) {
+      e.stopPropagation();
+      reprintBtn.disabled = true;
+      await apiFetch(`/api/kitchen/reprint/${encodeURIComponent(reprintBtn.dataset.reprint)}`, {
+        method: "POST"
+      });
+      reprintBtn.disabled = false;
+      return;
+    }
+
+    const card = e.target.closest(".order-card");
+    if (card) selectOrder(card.dataset.orderId);
+  });
+
+  // Simulator Buttons
+  document.getElementById("btn-sim-order").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      await apiFetch("/api/kitchen/simulate-whatsapp", { method: "POST", body: "{}" });
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btn-sim-poll").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const res = await apiFetch("/api/kitchen/simulate-printer-poll", { method: "POST" });
+      if (res.jobReady && res.plainText) {
+        document.getElementById("receipt-preview").textContent = res.plainText;
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btn-send-custom-wa").addEventListener("click", async () => {
+    const box = document.getElementById("custom-wa-input");
+    const text = box.value.trim();
+    if (!text) return;
+    await apiFetch("/api/kitchen/simulate-whatsapp", {
+      method: "POST",
+      body: JSON.stringify({ text, senderName: "Manuel Test" })
+    });
+    box.value = "";
+  });
+
+  document.getElementById("btn-reprint-selected").addEventListener("click", async () => {
+    if (!selectedOrderId) return;
+    await apiFetch(`/api/kitchen/reprint/${encodeURIComponent(selectedOrderId)}`, { method: "POST" });
+  });
+
+  document.getElementById("btn-browser-print").addEventListener("click", () => {
+    window.print();
+  });
+
+  // Live settings updates
+  const saveSettings = () => {
+    apiFetch("/api/kitchen/settings", {
+      method: "POST",
+      body: JSON.stringify({
+        printFilterMode: document.getElementById("setting-filter").value,
+        printCopies: parseInt(document.getElementById("setting-copies").value, 10),
+        printerBuzzer: document.getElementById("setting-buzzer").checked
+      })
+    }).catch(() => {});
+  };
+  document.getElementById("setting-filter").addEventListener("change", saveSettings);
+  document.getElementById("setting-copies").addEventListener("change", saveSettings);
+  document.getElementById("setting-buzzer").addEventListener("change", saveSettings);
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const input = document.getElementById(btn.dataset.copy);
+      if (!input) return;
+      await navigator.clipboard.writeText(input.value).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = "Kopyalandı ✓";
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+});
