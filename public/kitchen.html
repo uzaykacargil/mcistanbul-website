@@ -42,6 +42,7 @@
       <div class="k-header-actions">
         <span class="status-pill" id="sse-pill">● Bağlanıyor...</span>
         <span class="status-pill status-pill--warn" id="printer-pill">🖨️ Yazıcı Bekleniyor</span>
+        <button type="button" class="k-btn k-btn-ghost" id="rawbt-auto-btn" title="Android telefonda RawBT uygulamasıyla gelen WhatsApp siparişlerini otomatik Bluetooth yazıcıya basar">📱 Oto-Baskı (RawBT): Kapalı</button>
         <button type="button" class="k-btn k-btn-ghost" id="sound-toggle-btn">🔔 Ses: Açık</button>
         <a href="/" class="k-btn k-btn-ghost">🌐 Siteye Git</a>
         <button type="button" class="k-btn k-btn-ghost" id="logout-btn">Çıkış</button>
@@ -90,10 +91,11 @@
       <aside class="k-side">
         <div class="k-panel receipt-panel">
           <div class="k-panel-head no-print">
-            <h2>🧾 80mm Mutfak Fişi Önizleme</h2>
+            <h2>🧾 Termal Fiş Önizleme</h2>
             <div class="k-head-tools">
-              <button type="button" class="k-btn k-btn-ghost k-btn-sm" id="btn-reprint-selected" disabled>🔁 Tekrar Kuyruğa At</button>
+              <button type="button" class="k-btn k-btn-gold k-btn-sm" id="btn-rawbt-print" disabled>📱 Telefondan Yazdır (RawBT)</button>
               <button type="button" class="k-btn k-btn-primary k-btn-sm" id="btn-browser-print" disabled>🖨️ Tarayıcıdan Yazdır</button>
+              <button type="button" class="k-btn k-btn-ghost k-btn-sm" id="btn-reprint-selected" disabled>🔁 Kuyruğa At</button>
             </div>
           </div>
 
@@ -121,6 +123,14 @@
             <select id="setting-filter">
               <option value="structured">Sadece Sipariş Mesajları (Önerilen)</option>
               <option value="all">Tüm Gelen WhatsApp Mesajları</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="setting-paper">Kağıt Genişliği (Bluetooth / Termal)</label>
+            <select id="setting-paper">
+              <option value="80">80mm (Geniş — Otomatik Kesicili)</option>
+              <option value="58">58mm (Mini Taşınabilir Bluetooth)</option>
             </select>
           </div>
 
@@ -163,6 +173,6 @@
     </div>
   </div>
 
-  <script src="kitchen.js?v=1"></script>
+  <script src="kitchen.js?v=2"></script>
 </body>
 </html>

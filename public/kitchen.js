@@ -6,7 +6,9 @@
 
 let currentPin = sessionStorage.getItem("mcistanbul-kitchen-pin") || "";
 let soundEnabled = true;
+let rawbtAutoPrint = localStorage.getItem("mcistanbul-rawbt-auto") === "true";
 let selectedOrderId = null;
+let selectedEscPosBase64 = "";
 let eventSource = null;
 let latestState = null;
 
@@ -118,13 +120,28 @@ function connectSSE() {
     } catch {}
   });
 
-  eventSource.addEventListener("new_order", (ev) => {
+  eventSource.addEventListener("new_order", async (ev) => {
     playKitchenChime();
     try {
       const { order } = JSON.parse(ev.data);
-      if (order?.id) selectOrder(order.id);
+      if (order?.id) {
+        const receipt = await selectOrder(order.id);
+        if (rawbtAutoPrint && receipt?.escPosBase64) {
+          triggerRawBtPrint(order.id, receipt.escPosBase64);
+        }
+      }
     } catch {}
   });
+}
+
+function triggerRawBtPrint(orderId, base64EscPos) {
+  if (!base64EscPos) return;
+  // Android RawBT custom URI scheme prints raw ESC/POS bytes directly to paired Bluetooth/USB/LAN thermal printer
+  window.location.href = `rawbt:base64,${base64EscPos}`;
+  apiFetch(`/api/kitchen/mark-printed/${encodeURIComponent(orderId)}`, {
+    method: "POST",
+    body: JSON.stringify({ channel: "Android RawBT" })
+  }).catch(() => {});
 }
 
 async function loadInitialState() {
@@ -164,6 +181,7 @@ function renderState(snap) {
   // Sync settings controls
   if (snap.settings) {
     document.getElementById("setting-filter").value = snap.settings.printFilterMode || "structured";
+    document.getElementById("setting-paper").value = String(snap.settings.paperWidth || 80);
     document.getElementById("setting-copies").value = String(snap.settings.printCopies || 1);
     document.getElementById("setting-buzzer").checked = snap.settings.printerBuzzer !== false;
   }
@@ -240,12 +258,19 @@ async function selectOrder(orderId) {
 
   try {
     const data = await apiFetch(`/api/kitchen/receipt/${encodeURIComponent(orderId)}`);
-    document.getElementById("receipt-preview").textContent = data.plainText;
+    selectedEscPosBase64 = data.escPosBase64 || "";
+    const paperEl = document.getElementById("receipt-preview");
+    paperEl.textContent = data.plainText;
+    paperEl.style.maxWidth = Number(data.paperWidth) === 58 ? "265px" : "340px";
     document.getElementById("receipt-meta").textContent =
-      `StarPRNT: ${data.starPrntBytes} byte • ESC/POS: ${data.escPosBytes} byte • 80mm Termal Format`;
+      `ESC/POS (Bluetooth/RawBT): ${data.escPosBytes} byte • StarPRNT: ${data.starPrntBytes} byte • ${data.paperWidth || 80}mm Termal Format`;
+    document.getElementById("btn-rawbt-print").disabled = !selectedEscPosBase64;
     document.getElementById("btn-reprint-selected").disabled = false;
     document.getElementById("btn-browser-print").disabled = false;
-  } catch {}
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -279,6 +304,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("logout-btn").addEventListener("click", () => logout(false));
+
+  const rawbtAutoBtn = document.getElementById("rawbt-auto-btn");
+  const syncRawbtAutoBtn = () => {
+    if (!rawbtAutoBtn) return;
+    rawbtAutoBtn.textContent = rawbtAutoPrint ? "📱 Oto-Baskı (RawBT): AÇIK" : "📱 Oto-Baskı (RawBT): Kapalı";
+    rawbtAutoBtn.className = rawbtAutoPrint ? "k-btn k-btn-gold" : "k-btn k-btn-ghost";
+  };
+  syncRawbtAutoBtn();
+  rawbtAutoBtn?.addEventListener("click", () => {
+    rawbtAutoPrint = !rawbtAutoPrint;
+    localStorage.setItem("mcistanbul-rawbt-auto", String(rawbtAutoPrint));
+    syncRawbtAutoBtn();
+  });
 
   document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
     soundEnabled = !soundEnabled;
@@ -349,6 +387,12 @@ document.addEventListener("DOMContentLoaded", () => {
     box.value = "";
   });
 
+  document.getElementById("btn-rawbt-print").addEventListener("click", () => {
+    if (selectedOrderId && selectedEscPosBase64) {
+      triggerRawBtPrint(selectedOrderId, selectedEscPosBase64);
+    }
+  });
+
   document.getElementById("btn-reprint-selected").addEventListener("click", async () => {
     if (!selectedOrderId) return;
     await apiFetch(`/api/kitchen/reprint/${encodeURIComponent(selectedOrderId)}`, { method: "POST" });
@@ -359,17 +403,20 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Live settings updates
-  const saveSettings = () => {
-    apiFetch("/api/kitchen/settings", {
+  const saveSettings = async () => {
+    await apiFetch("/api/kitchen/settings", {
       method: "POST",
       body: JSON.stringify({
         printFilterMode: document.getElementById("setting-filter").value,
+        paperWidth: parseInt(document.getElementById("setting-paper").value, 10),
         printCopies: parseInt(document.getElementById("setting-copies").value, 10),
         printerBuzzer: document.getElementById("setting-buzzer").checked
       })
     }).catch(() => {});
+    if (selectedOrderId) selectOrder(selectedOrderId);
   };
   document.getElementById("setting-filter").addEventListener("change", saveSettings);
+  document.getElementById("setting-paper").addEventListener("change", saveSettings);
   document.getElementById("setting-copies").addEventListener("change", saveSettings);
   document.getElementById("setting-buzzer").addEventListener("change", saveSettings);
 

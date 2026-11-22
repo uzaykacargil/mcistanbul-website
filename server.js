@@ -568,15 +568,27 @@ const server = http.createServer(async (req, res) => {
         const meta = {
           restaurantName: CONFIG.restaurantName,
           copies: store.state.settings.printCopies,
+          paperWidth: store.state.settings.paperWidth,
           buzzer: store.state.settings.printerBuzzer
         };
+        const escPosBuf = buildEscPosBuffer(order, meta);
         return sendJson(res, 200, {
           order,
+          paperWidth: meta.paperWidth,
           plainText: buildPlainTextReceipt(order, meta),
           starMarkup: buildStarMarkup(order, meta),
           starPrntBytes: buildStarPRNTBuffer(order, meta).length,
-          escPosBytes: buildEscPosBuffer(order, meta).length
+          escPosBytes: escPosBuf.length,
+          escPosBase64: escPosBuf.toString("base64")
         });
+      }
+
+      if (method === "POST" && pathname.startsWith("/api/kitchen/mark-printed/")) {
+        const orderId = pathname.slice("/api/kitchen/mark-printed/".length);
+        const { json } = await readJsonBody(req);
+        const order = store.markOrderPrintedViaPhone(orderId, json?.channel || "Android RawBT");
+        if (!order) return sendJson(res, 404, { error: "Siparis bulunamadi" });
+        return sendJson(res, 200, { ok: true, order });
       }
 
       if (method === "POST" && pathname.startsWith("/api/kitchen/reprint/")) {
