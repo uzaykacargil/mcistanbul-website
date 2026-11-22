@@ -1207,8 +1207,11 @@ function initAccessibleValidation() {
 // ─────────────────────────────────────────────
 // 12. DIRECTIONS, NAV & INIT
 // ─────────────────────────────────────────────
+// Exact GPS coordinates of Mc Istanbul Kebap (https://maps.app.goo.gl/s4GoNVEaKb1ygJVU6)
+const DEST_COORDS = "49.6468231,7.1659082";
+
 function handleDirections() {
-  const dest = encodeURIComponent(t("location-address"));
+  const dest = encodeURIComponent(DEST_COORDS);
   const fallback = `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
   const win = window.open(fallback, "_blank", "noopener");
   if (navigator.geolocation) {
