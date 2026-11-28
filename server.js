@@ -50,7 +50,8 @@ const CONFIG = {
   restaurantName: process.env.RESTAURANT_NAME || "MC Istanbul",
   whatsappNumber: (process.env.WHATSAPP_NUMBER || "4967829898691").replace(/\D/g, ""),
   restaurantPhone: process.env.RESTAURANT_PHONE || "06782 / 98 98 691",
-  restaurantEmail: process.env.RESTAURANT_EMAIL || "info@mcistanbul.de",
+  restaurantEmail: process.env.RESTAURANT_EMAIL || "info@mcistanbulkebap.de",
+  publicBaseUrl: (process.env.PUBLIC_BASE_URL || "https://mcistanbulkebap.de").replace(/\/+$/, ""),
   allowOrdersAnytime: String(process.env.ALLOW_ORDERS_ANYTIME || "true").toLowerCase() === "true",
   recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || "",
 
@@ -60,7 +61,9 @@ const CONFIG = {
   whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || "",
   autoReplyEnabled: String(process.env.AUTO_REPLY_ENABLED || "false").toLowerCase() === "true",
 
-  kitchenPin: process.env.KITCHEN_PIN || "1234",
+  // Admin-only password for /kitchen (in production, MUST be explicitly set — never falls back to weak default!)
+  kitchenPassword: (process.env.KITCHEN_PASSWORD || process.env.KITCHEN_PIN || (process.env.NODE_ENV === "production" ? "" : "1234")).trim(),
+  sessionSecret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
   printerApiKey: process.env.PRINTER_API_KEY || "",
   printFilterMode: process.env.PRINT_FILTER_MODE === "all" ? "all" : "structured",
   printCopies: Math.max(1, Math.min(3, Number(process.env.PRINT_COPIES) || 1)),
@@ -94,8 +97,97 @@ const store = new KitchenStore({
 });
 
 // ─────────────────────────────────────────────
-// 2. HTTP Helpers
+// 2. HTTP & SECURITY HELPERS
 // ─────────────────────────────────────────────
+const SESSION_COOKIE_NAME = "mc_kitchen_session";
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
+const loginAttemptsByIp = new Map();
+
+function getClientIp(req) {
+  const fwd = req.headers["x-forwarded-for"];
+  if (typeof fwd === "string" && fwd.trim()) return fwd.split(",")[0].trim();
+  return req.socket?.remoteAddress || "unknown";
+}
+
+function getRateLimitStatus(ip) {
+  const rec = loginAttemptsByIp.get(ip);
+  if (!rec) return { blocked: false, remainingSec: 0 };
+  const now = Date.now();
+  if (rec.lockedUntil && now < rec.lockedUntil) {
+    return { blocked: true, remainingSec: Math.ceil((rec.lockedUntil - now) / 1000) };
+  }
+  if (rec.lockedUntil && now >= rec.lockedUntil) {
+    loginAttemptsByIp.delete(ip);
+  }
+  return { blocked: false, remainingSec: 0 };
+}
+
+function recordFailedLogin(ip) {
+  const now = Date.now();
+  const rec = loginAttemptsByIp.get(ip) || { count: 0, lockedUntil: 0 };
+  rec.count += 1;
+  if (rec.count >= LOGIN_MAX_ATTEMPTS) {
+    rec.lockedUntil = now + LOGIN_LOCKOUT_MS;
+    store.addLog("error", `Guvenlik kilidi: ${ip} adresinden ${rec.count} hatali giris (15 dk engellendi)`);
+  }
+  loginAttemptsByIp.set(ip, rec);
+}
+
+function clearFailedLogin(ip) {
+  loginAttemptsByIp.delete(ip);
+}
+
+function parseCookies(req) {
+  const header = req.headers.cookie || "";
+  const out = {};
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx <= 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    out[k] = decodeURIComponent(v);
+  }
+  return out;
+}
+
+function createKitchenSessionToken() {
+  const exp = Date.now() + SESSION_TTL_MS;
+  const nonce = crypto.randomBytes(12).toString("hex");
+  const payload = `${exp}.${nonce}`;
+  const sig = crypto.createHmac("sha256", CONFIG.sessionSecret).update(payload).digest("hex");
+  return `${payload}.${sig}`;
+}
+
+function verifyKitchenSessionToken(token) {
+  if (!token || typeof token !== "string") return false;
+  const parts = token.split(".");
+  if (parts.length !== 3) return false;
+  const [expStr, nonce, sig] = parts;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || Date.now() > exp) return false;
+  const expectedSig = crypto
+    .createHmac("sha256", CONFIG.sessionSecret)
+    .update(`${expStr}.${nonce}`)
+    .digest("hex");
+  return safeEqual(sig, expectedSig);
+}
+
+function buildSessionCookieHeader(req, token, clear = false) {
+  const isHttps =
+    req.headers["x-forwarded-proto"] === "https" || CONFIG.nodeEnv === "production";
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=${clear ? "" : encodeURIComponent(token)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Strict",
+    clear ? "Max-Age=0" : `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`
+  ];
+  if (isHttps) attrs.push("Secure");
+  return attrs.join("; ");
+}
+
 function safeEqual(a, b) {
   const bufA = Buffer.from(String(a || ""), "utf8");
   const bufB = Buffer.from(String(b || ""), "utf8");
@@ -103,11 +195,12 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function sendJson(res, status, data) {
+function sendJson(res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    ...extraHeaders
   });
   res.end(body);
 }
@@ -148,9 +241,25 @@ async function readJsonBody(req) {
   }
 }
 
-function isKitchenAuthorized(req, urlObj) {
-  const provided = req.headers["x-kitchen-pin"] || urlObj.searchParams.get("pin") || "";
-  return safeEqual(provided, CONFIG.kitchenPin);
+function isKitchenPasswordConfigured() {
+  if (!CONFIG.kitchenPassword) return false;
+  if (CONFIG.nodeEnv === "production" && CONFIG.kitchenPassword === "1234") return false;
+  return true;
+}
+
+function isKitchenAuthorized(req) {
+  if (!isKitchenPasswordConfigured()) return false;
+  // 1) Signed HttpOnly session cookie (browser /kitchen & SSE)
+  const cookies = parseCookies(req);
+  if (verifyKitchenSessionToken(cookies[SESSION_COOKIE_NAME])) {
+    return true;
+  }
+  // 2) Header auth for CLI bridge (lan-bridge.js) — never accept password in URL query string!
+  const headerSecret = req.headers["x-kitchen-pin"] || req.headers["x-kitchen-password"] || "";
+  if (headerSecret && safeEqual(headerSecret, CONFIG.kitchenPassword)) {
+    return true;
+  }
+  return false;
 }
 
 function isPrinterAuthorized(req, urlObj) {
@@ -192,11 +301,17 @@ function serveStaticFile(res, reqPath) {
     }
     const ext = path.extname(fullPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
-    res.writeHead(200, {
+    const headers = {
       "Content-Type": contentType,
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=300",
-      "X-Content-Type-Options": "nosniff"
-    });
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    };
+    if (targetPath === "/kitchen.html") {
+      headers["X-Robots-Tag"] = "noindex, nofollow, noarchive";
+      headers["X-Frame-Options"] = "DENY";
+    }
+    res.writeHead(200, headers);
     fs.createReadStream(fullPath).pipe(res);
   });
 }
@@ -541,10 +656,52 @@ const server = http.createServer(async (req, res) => {
 
     // ============================================================
     // KITCHEN CONSOLE & TEST SIMULATOR API (/api/kitchen/*)
+    // Owner-only: rate-limited password login + HttpOnly signed cookie
     // ============================================================
+    if (pathname === "/api/kitchen/login" && method === "POST") {
+      const ip = getClientIp(req);
+      const rl = getRateLimitStatus(ip);
+      if (rl.blocked) {
+        return sendJson(res, 429, {
+          error: `Cok fazla hatali deneme. Lutfen ${Math.ceil(rl.remainingSec / 60)} dakika sonra tekrar deneyin.`
+        });
+      }
+      if (!isKitchenPasswordConfigured()) {
+        return sendJson(res, 503, {
+          error: "KITCHEN_PIN / KITCHEN_PASSWORD Render ortam degiskenlerinde guclu bir sifre olarak tanimlanmalidir."
+        });
+      }
+      const { json } = await readJsonBody(req);
+      const candidate = String(json?.password || json?.pin || "").trim();
+      if (!candidate || !safeEqual(candidate, CONFIG.kitchenPassword)) {
+        recordFailedLogin(ip);
+        return sendJson(res, 401, { error: "Hatali yonetici sifresi." });
+      }
+      clearFailedLogin(ip);
+      const token = createKitchenSessionToken();
+      store.addLog("info", `Yonetici /kitchen oturumu acildi (${ip})`);
+      return sendJson(res, 200, { ok: true }, {
+        "Set-Cookie": buildSessionCookieHeader(req, token, false)
+      });
+    }
+
+    if (pathname === "/api/kitchen/logout" && method === "POST") {
+      return sendJson(res, 200, { ok: true }, {
+        "Set-Cookie": buildSessionCookieHeader(req, "", true)
+      });
+    }
+
     if (pathname.startsWith("/api/kitchen/")) {
-      if (!isKitchenAuthorized(req, urlObj)) {
-        return sendJson(res, 401, { error: "Gecersiz Mutfak PIN kodu." });
+      const ip = getClientIp(req);
+      const rl = getRateLimitStatus(ip);
+      if (rl.blocked) {
+        return sendJson(res, 429, { error: "Gecici olarak engellendi." });
+      }
+      if (!isKitchenAuthorized(req)) {
+        if (req.headers["x-kitchen-pin"] || req.headers["x-kitchen-password"]) {
+          recordFailedLogin(ip);
+        }
+        return sendJson(res, 401, { error: "Yetkisiz erisim." });
       }
 
       if (method === "GET" && pathname === "/api/kitchen/state") {
@@ -661,8 +818,19 @@ const server = http.createServer(async (req, res) => {
       if (method === "POST" && pathname === "/api/kitchen/settings") {
         const { json } = await readJsonBody(req);
         if (!json) return sendJson(res, 400, { error: "Invalid JSON" });
+        if (typeof json.lanPrinterIp === "string") {
+          const ipVal = json.lanPrinterIp.trim();
+          if (!ipVal || /^\d{1,3}(\.\d{1,3}){3}$/.test(ipVal)) {
+            CONFIG.lanPrinterIp = ipVal;
+            store.addLog("info", ipVal ? `LAN yazici IP guncellendi: ${ipVal}` : "LAN yazici IP kapatildi");
+          }
+        }
         const updated = store.updateSettings(json);
-        return sendJson(res, 200, { ok: true, settings: updated });
+        return sendJson(res, 200, {
+          ok: true,
+          settings: updated,
+          lanPrinterIp: CONFIG.lanPrinterIp || null
+        });
       }
 
       // Simulate real Meta WhatsApp Cloud API inbound webhook for testing!
@@ -783,7 +951,7 @@ server.listen(CONFIG.port, "0.0.0.0", () => {
   console.log(`\n=========================================================`);
   console.log(`  ${CONFIG.restaurantName} — Ordering & Kitchen Print Server`);
   console.log(`  Website:        http://localhost:${CONFIG.port}`);
-  console.log(`  Kitchen/Test:   http://localhost:${CONFIG.port}/kitchen (PIN: ${CONFIG.kitchenPin})`);
+  console.log(`  Kitchen Admin:  http://localhost:${CONFIG.port}/kitchen (Protected)`);
   console.log(`  WhatsApp Hook:  http://localhost:${CONFIG.port}/api/webhook/whatsapp`);
   console.log(`  Star CloudPRNT: http://localhost:${CONFIG.port}/api/cloudprnt`);
   if (CONFIG.lanPrinterIp) {

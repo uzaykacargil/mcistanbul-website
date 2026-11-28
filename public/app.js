@@ -68,7 +68,6 @@ const i18n = {
     "footer-impressum": "Impressum",
     "footer-datenschutz": "Datenschutz",
     "footer-allergene": "Allergene",
-    "footer-kitchen": "🖨️ Küchen-Monitor",
     "footer-rights": "Alle Rechte vorbehalten.",
     "cart-title": "Ihr Warenkorb",
     "cart-empty": "Ihr Warenkorb ist leer.",
@@ -126,7 +125,7 @@ const i18n = {
       <em>(Inhaber / Rechtsform &amp; Steuernummer werden vor Live-Gang ergänzt)</em></p>
       <h3>Kontakt</h3>
       <p>Telefon: <span data-cfg="phone">06782 / 98 98 691</span><br/>
-      E-Mail: <span data-cfg="email">info@mcistanbul.de</span></p>
+      E-Mail: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
       <p class="legal-note">Platzhalter-Impressum für die Testphase. Bitte vor Veröffentlichung alle Pflichtangaben eintragen.</p>
     `,
     "datenschutz-html": `
@@ -202,7 +201,6 @@ const i18n = {
     "footer-impressum": "Legal Notice",
     "footer-datenschutz": "Privacy Policy",
     "footer-allergene": "Allergens",
-    "footer-kitchen": "🖨️ Kitchen Monitor",
     "footer-rights": "All rights reserved.",
     "cart-title": "Your Cart",
     "cart-empty": "Your cart is empty.",
@@ -260,7 +258,7 @@ const i18n = {
       <em>(Owner / legal entity &amp; tax ID to be completed before launch)</em></p>
       <h3>Contact</h3>
       <p>Phone: <span data-cfg="phone">06782 / 98 98 691</span><br/>
-      Email: <span data-cfg="email">info@mcistanbul.de</span></p>
+      Email: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
       <p class="legal-note">Placeholder legal notice for testing phase. Complete required German business details before public launch.</p>
     `,
     "datenschutz-html": `
@@ -336,7 +334,6 @@ const i18n = {
     "footer-impressum": "Künye (Impressum)",
     "footer-datenschutz": "Gizlilik (Datenschutz)",
     "footer-allergene": "Alerjenler",
-    "footer-kitchen": "🖨️ Mutfak Ekranı",
     "footer-rights": "Tüm hakları saklıdır.",
     "cart-title": "Sepetiniz",
     "cart-empty": "Sepetiniz şu an boş.",
@@ -394,7 +391,7 @@ const i18n = {
       <em>(Resmi şirket unvanı, yetkili kişi ve vergi no yayın öncesi eklenecektir)</em></p>
       <h3>İletişim</h3>
       <p>Telefon: <span data-cfg="phone">06782 / 98 98 691</span><br/>
-      E-Posta: <span data-cfg="email">info@mcistanbul.de</span></p>
+      E-Posta: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
       <p class="legal-note">Test aşaması için geçici künye metnidir. Yayın öncesi Almanya yasal bilgileri tamamlanmalıdır.</p>
     `,
     "datenschutz-html": `
@@ -433,7 +430,7 @@ let serverConfig = {
   restaurantName: "MC Istanbul",
   whatsappNumber: "4967829898691",
   phone: "06782 / 98 98 691",
-  email: "info@mcistanbul.de",
+  email: "info@mcistanbulkebap.de",
   allowOrdersAnytime: true,
   recaptchaSiteKey: ""
 };

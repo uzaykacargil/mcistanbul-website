@@ -4,7 +4,6 @@
 
 "use strict";
 
-let currentPin = sessionStorage.getItem("mcistanbul-kitchen-pin") || "";
 let soundEnabled = true;
 let rawbtAutoPrint = localStorage.getItem("mcistanbul-rawbt-auto") === "true";
 let selectedOrderId = null;
@@ -66,18 +65,18 @@ function playKitchenChime() {
 
 async function apiFetch(path, options = {}) {
   const resp = await fetch(path, {
+    credentials: "same-origin",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      "X-Kitchen-Pin": currentPin,
       ...(options.headers || {})
     }
   });
-  if (resp.status === 401) {
-    logout(true);
-    throw new Error("Unauthorized");
-  }
   const data = await resp.json().catch(() => ({}));
+  if (resp.status === 401 && path !== "/api/kitchen/login") {
+    logout(false, false);
+    throw new Error(data.error || "Unauthorized");
+  }
   if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
   return data;
 }
@@ -87,13 +86,14 @@ function showConsole() {
   document.getElementById("console-app").hidden = false;
 }
 
-function logout(showErr = false) {
+function logout(showErr = false, callApi = true) {
   if (eventSource) {
     eventSource.close();
     eventSource = null;
   }
-  currentPin = "";
-  sessionStorage.removeItem("mcistanbul-kitchen-pin");
+  if (callApi) {
+    fetch("/api/kitchen/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+  }
   document.getElementById("console-app").hidden = true;
   document.getElementById("pin-gate").hidden = false;
   document.getElementById("pin-error").hidden = !showErr;
@@ -102,7 +102,8 @@ function logout(showErr = false) {
 function connectSSE() {
   if (eventSource) eventSource.close();
   const pill = document.getElementById("sse-pill");
-  eventSource = new EventSource(`/api/kitchen/events?pin=${encodeURIComponent(currentPin)}`);
+  // Authenticates automatically via HttpOnly SameSite=Strict session cookie (no secret in URL!)
+  eventSource = new EventSource("/api/kitchen/events");
 
   eventSource.onopen = () => {
     pill.textContent = "● Canlı Bağlantı Aktif";
@@ -151,10 +152,12 @@ async function loadInitialState() {
     document.getElementById("ep-cloudprnt").value = data.endpoints.cloudPrntUrl;
     document.getElementById("ep-whatsapp").value = data.endpoints.whatsappWebhookUrl;
     configuredLanIp = data.endpoints.lanPrinterIp || null;
+    const lanInput = document.getElementById("setting-lan-ip");
+    if (lanInput) lanInput.value = configuredLanIp || "";
     const lanBtn = document.getElementById("btn-lan-print");
-    if (lanBtn && configuredLanIp) {
-      lanBtn.hidden = false;
-      lanBtn.textContent = `🖨️ LAN Bas (${configuredLanIp})`;
+    if (lanBtn) {
+      lanBtn.hidden = !configuredLanIp;
+      if (configuredLanIp) lanBtn.textContent = `🖨️ LAN Bas (${configuredLanIp})`;
     }
   }
   renderState(data);
@@ -291,28 +294,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   pinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    currentPin = pinInput.value.trim();
-    document.getElementById("pin-error").hidden = true;
+    const errEl = document.getElementById("pin-error");
+    errEl.hidden = true;
+    const password = pinInput.value.trim();
     try {
+      await apiFetch("/api/kitchen/login", {
+        method: "POST",
+        body: JSON.stringify({ password })
+      });
+      pinInput.value = "";
       await loadInitialState();
-      sessionStorage.setItem("mcistanbul-kitchen-pin", currentPin);
       showConsole();
       connectSSE();
-    } catch {
-      document.getElementById("pin-error").hidden = false;
+    } catch (err) {
+      errEl.textContent = err.message || "Hatalı şifre.";
+      errEl.hidden = false;
     }
   });
 
-  if (currentPin) {
-    loadInitialState()
-      .then(() => {
-        showConsole();
-        connectSSE();
-      })
-      .catch(() => logout(false));
-  }
+  // Check if already logged in via existing HttpOnly session cookie
+  loadInitialState()
+    .then(() => {
+      showConsole();
+      connectSSE();
+    })
+    .catch(() => logout(false, false));
 
-  document.getElementById("logout-btn").addEventListener("click", () => logout(false));
+  document.getElementById("logout-btn").addEventListener("click", () => logout(false, true));
 
   const rawbtAutoBtn = document.getElementById("rawbt-auto-btn");
   const syncRawbtAutoBtn = () => {
@@ -441,6 +449,25 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("setting-paper").addEventListener("change", saveSettings);
   document.getElementById("setting-copies").addEventListener("change", saveSettings);
   document.getElementById("setting-buzzer").addEventListener("change", saveSettings);
+
+  document.getElementById("btn-save-lan-ip")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const ipVal = document.getElementById("setting-lan-ip").value.trim();
+    const res = await apiFetch("/api/kitchen/settings", {
+      method: "POST",
+      body: JSON.stringify({ lanPrinterIp: ipVal })
+    });
+    configuredLanIp = res.lanPrinterIp || null;
+    const lanBtn = document.getElementById("btn-lan-print");
+    if (lanBtn) {
+      lanBtn.hidden = !configuredLanIp;
+      lanBtn.disabled = !selectedOrderId;
+      if (configuredLanIp) lanBtn.textContent = `🖨️ LAN Bas (${configuredLanIp})`;
+    }
+    const orig = btn.textContent;
+    btn.textContent = "Kaydedildi ✓";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
 
   // Copy buttons
   document.querySelectorAll("[data-copy]").forEach((btn) => {

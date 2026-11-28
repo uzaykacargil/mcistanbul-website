@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: mcistanbul-web
+    name: mcistanbulkebap
     runtime: node
     plan: free
     region: frankfurt
@@ -10,10 +10,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PUBLIC_BASE_URL
+        value: https://mcistanbulkebap.de
       - key: RESTAURANT_NAME
         value: MC Istanbul
       - key: RESTAURANT_PHONE
         value: "06782 / 98 98 691"
+      - key: RESTAURANT_EMAIL
+        value: info@mcistanbulkebap.de
       - key: WHATSAPP_NUMBER
         sync: false
       - key: ALLOW_ORDERS_ANYTIME
@@ -28,8 +32,10 @@ services:
         sync: false
       - key: AUTO_REPLY_ENABLED
         value: "false"
-      - key: KITCHEN_PIN
-        value: "1234"
+      - key: KITCHEN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
       - key: PRINTER_API_KEY
         generateValue: true
       - key: PRINT_FILTER_MODE
@@ -38,3 +44,4 @@ services:
         value: "1"
       - key: PRINTER_BUZZER
         value: "true"
+

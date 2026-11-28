@@ -7,9 +7,48 @@
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
   <meta name="description" content="MC Istanbul — Pizzeria &amp; Kebabhaus in Birkenfeld (Am Zimmerbach 1). Drehspieß, Yufka, Türkische Pizza, Pizza, Köfte &amp; Burger bequem per WhatsApp zur Abholung bestellen." />
   <meta name="keywords" content="MC Istanbul, Pizzeria, Kebabhaus, Birkenfeld, Döner, Drehspieß, Yufka, Pizza, Lahmacun, WhatsApp Bestellung, Abholung" />
+  <link rel="canonical" href="https://mcistanbulkebap.de/" />
   <meta property="og:title" content="MC Istanbul — Pizzeria &amp; Kebabhaus | Birkenfeld" />
   <meta property="og:description" content="Drehspieß, Pizza, Türkische Pizza &amp; mehr in Birkenfeld. Jetzt bequem per WhatsApp zur Abholung bestellen!" />
   <meta property="og:type" content="restaurant" />
+  <meta property="og:url" content="https://mcistanbulkebap.de/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "MC Istanbul — Pizzeria & Kebabhaus",
+    "url": "https://mcistanbulkebap.de",
+    "telephone": "+4967829898691",
+    "priceRange": "€",
+    "servesCuisine": ["Turkish", "Kebab", "Pizza", "Fast Food"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Am Zimmerbach 1",
+      "addressLocality": "Birkenfeld",
+      "postalCode": "55765",
+      "addressCountry": "DE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 49.6468231,
+      "longitude": 7.1659082
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "11:00",
+        "closes": "22:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday"],
+        "opens": "12:00",
+        "closes": "22:30"
+      }
+    ]
+  }
+  </script>
   <!-- Google Fonts (Full German & Turkish latin-ext support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,14 +306,13 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
         </div>
         <p class="footer-address" data-i18n="location-address">Am Zimmerbach 1, 55765 Birkenfeld</p>
         <p><a id="footer-phone-link" href="tel:+4967829898691">06782 / 98 98 691</a></p>
-        <p><a id="footer-email-link" href="mailto:info@mcistanbul.de">info@mcistanbul.de</a></p>
+        <p><a id="footer-email-link" href="mailto:info@mcistanbulkebap.de">info@mcistanbulkebap.de</a></p>
       </div>
 
       <div class="footer-links">
         <button type="button" class="footer-legal-btn" id="open-impressum" data-i18n="footer-impressum">Impressum</button>
         <button type="button" class="footer-legal-btn" id="open-datenschutz-footer" data-i18n="footer-datenschutz">Datenschutz</button>
         <button type="button" class="footer-legal-btn" id="open-allergene" data-i18n="footer-allergene">Allergene</button>
-        <a href="/kitchen" class="footer-legal-btn footer-kitchen-link" data-i18n="footer-kitchen">🖨️ Küchen-Monitor</a>
       </div>
 
       <p class="footer-copy">&copy; 2026 MC ISTANBUL. <span data-i18n="footer-rights">Alle Rechte vorbehalten.</span></p>
@@ -492,6 +530,6 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
   </dialog>
 
   <script src="menu-data.js?v=2"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

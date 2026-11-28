@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC ISTANBUL — Mutfak Fiş Yazıcısı &amp; Test Konsolu</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>MC Istanbul — Yönetici Fiş Konsolu</title>
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,19 +13,19 @@
 </head>
 <body>
 
-  <!-- ========== PIN LOGIN GATE ========== -->
+  <!-- ========== ADMIN LOGIN GATE ========== -->
   <main class="pin-gate" id="pin-gate">
     <div class="pin-card">
-      <img src="images/logo-mark.svg" alt="MC ISTANBUL" width="54" height="54" />
+      <img src="images/logo-mark.svg" alt="MC Istanbul" width="54" height="54" />
       <h1>MC ISTANBUL</h1>
-      <p class="pin-subtitle">Mutfak Yazıcısı &amp; WhatsApp Webhook Konsolu</p>
+      <p class="pin-subtitle">Özel Yönetici Fiş &amp; Webhook Konsolu</p>
       <form id="pin-form" class="pin-form">
-        <label for="pin-input">Mutfak PIN Kodu</label>
-        <input type="password" id="pin-input" inputmode="numeric" autocomplete="off" placeholder="Varsayılan: 1234" required autofocus />
-        <p id="pin-error" class="pin-error" hidden>Geçersiz PIN kodu.</p>
+        <label for="pin-input">Yönetici Şifresi</label>
+        <input type="password" id="pin-input" autocomplete="current-password" placeholder="Şifrenizi girin" required autofocus />
+        <p id="pin-error" class="pin-error" hidden>Yetkisiz erişim veya hatalı şifre.</p>
         <button type="submit" class="k-btn k-btn-primary">Giriş Yap</button>
       </form>
-      <a href="/" class="pin-back">← Müşteri Sitesine Dön</a>
+      <a href="/" class="pin-back">← Siteye Dön</a>
     </div>
   </main>
 
@@ -149,6 +150,14 @@
           </div>
 
           <div class="endpoint-box">
+            <label for="setting-lan-ip">Yerel LAN Yazıcı IP (Sadece lokal modda, Port 9100)</label>
+            <div class="copy-row">
+              <input type="text" id="setting-lan-ip" placeholder="Örn: 192.168.178.45" />
+              <button type="button" class="k-btn k-btn-gold k-btn-sm" id="btn-save-lan-ip">Kaydet</button>
+            </div>
+          </div>
+
+          <div class="endpoint-box">
             <label>Star CloudPRNT Server URL (Yazıcı arayüzüne yapıştırın)</label>
             <div class="copy-row">
               <input type="text" id="ep-cloudprnt" readonly />
@@ -174,6 +183,6 @@
     </div>
   </div>
 
-  <script src="kitchen.js?v=3"></script>
+  <script src="kitchen.js?v=4"></script>
 </body>
 </html>

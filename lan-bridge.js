@@ -19,10 +19,15 @@ function parseArg(name, fallback) {
   return fallback;
 }
 
-const SERVER_URL = parseArg("server", process.env.BRIDGE_SERVER_URL || "http://localhost:3000").replace(/\/+$/, "");
-const KITCHEN_PIN = parseArg("pin", process.env.KITCHEN_PIN || "1234");
+const SERVER_URL = parseArg("server", process.env.BRIDGE_SERVER_URL || "https://mcistanbulkebap.de").replace(/\/+$/, "");
+const KITCHEN_PIN = parseArg("pin", process.env.KITCHEN_PASSWORD || process.env.KITCHEN_PIN || "");
 const PRINTER_IP = parseArg("ip", process.env.LAN_PRINTER_IP || "192.168.0.137");
 const PRINTER_PORT = Number(parseArg("port", process.env.LAN_PRINTER_PORT || "9100"));
+
+if (!KITCHEN_PIN) {
+  console.error("[bridge] Error: Provide --pin <YOUR_KITCHEN_PASSWORD> or set KITCHEN_PASSWORD env var.");
+  process.exit(1);
+}
 
 const printedOrderIds = new Set();
 
@@ -56,13 +61,16 @@ async function fetchAndPrintOrder(orderId, orderNumber) {
 }
 
 async function connectLoop() {
-  const url = `${SERVER_URL}/api/kitchen/events?pin=${encodeURIComponent(KITCHEN_PIN)}`;
+  const url = `${SERVER_URL}/api/kitchen/events`;
   console.log(`[bridge] Connecting to ${SERVER_URL} -> LAN Printer ${PRINTER_IP}:${PRINTER_PORT}`);
 
   while (true) {
     try {
       const resp = await fetch(url, {
-        headers: { Accept: "text/event-stream" }
+        headers: {
+          Accept: "text/event-stream",
+          "X-Kitchen-Pin": KITCHEN_PIN
+        }
       });
       if (!resp.ok || !resp.body) {
         throw new Error(`SSE HTTP ${resp.status}`);
