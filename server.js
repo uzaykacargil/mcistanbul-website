@@ -18,6 +18,7 @@ const {
   parseOrderFromWhatsApp,
   sendAutoReply
 } = require("./lib/whatsapp");
+const { sendToLanPrinter } = require("./lib/lan-printer");
 
 // ─────────────────────────────────────────────
 // 1. Minimal .env Loader (zero dependencies)
@@ -63,7 +64,9 @@ const CONFIG = {
   printerApiKey: process.env.PRINTER_API_KEY || "",
   printFilterMode: process.env.PRINT_FILTER_MODE === "all" ? "all" : "structured",
   printCopies: Math.max(1, Math.min(3, Number(process.env.PRINT_COPIES) || 1)),
-  printerBuzzer: String(process.env.PRINTER_BUZZER || "true").toLowerCase() !== "false"
+  printerBuzzer: String(process.env.PRINTER_BUZZER || "true").toLowerCase() !== "false",
+  lanPrinterIp: (process.env.LAN_PRINTER_IP || "").trim(),
+  lanPrinterPort: Number(process.env.LAN_PRINTER_PORT) || 9100
 };
 
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -259,6 +262,29 @@ async function processInboundWhatsAppMessages(messages, { simulated = false } = 
       simulated
     });
 
+    // Direct LAN TCP (Port 9100) printing when running locally with LAN_PRINTER_IP configured
+    let lanPrint = null;
+    if (CONFIG.lanPrinterIp) {
+      try {
+        const escPosBuf = buildEscPosBuffer(order, {
+          restaurantName: CONFIG.restaurantName,
+          copies: store.state.settings.printCopies,
+          paperWidth: store.state.settings.paperWidth,
+          buzzer: store.state.settings.printerBuzzer
+        });
+        await sendToLanPrinter({
+          host: CONFIG.lanPrinterIp,
+          port: CONFIG.lanPrinterPort,
+          buffer: escPosBuf
+        });
+        store.markOrderPrintedViaPhone(order.id, `LAN ${CONFIG.lanPrinterIp}:${CONFIG.lanPrinterPort}`);
+        lanPrint = { printed: true, host: CONFIG.lanPrinterIp };
+      } catch (err) {
+        store.addLog("error", `LAN yazici hatasi (${CONFIG.lanPrinterIp}): ${err.message}`);
+        lanPrint = { printed: false, error: err.message };
+      }
+    }
+
     // Optional Meta Cloud API confirmation reply
     let autoReply = null;
     if (!simulated && CONFIG.autoReplyEnabled && msg.from) {
@@ -276,6 +302,7 @@ async function processInboundWhatsAppMessages(messages, { simulated = false } = 
       action: "queued_for_print",
       orderNumber: order.orderNumber,
       jobToken: job.token,
+      lanPrint,
       autoReply
     });
   }
@@ -531,7 +558,9 @@ const server = http.createServer(async (req, res) => {
             cloudPrntUrl: `${proto}://${host}/api/cloudprnt${keyParam}`,
             whatsappWebhookUrl: `${proto}://${host}/api/webhook/whatsapp`,
             verifyTokenConfigured: Boolean(CONFIG.whatsappVerifyToken),
-            appSecretConfigured: Boolean(CONFIG.whatsappAppSecret)
+            appSecretConfigured: Boolean(CONFIG.whatsappAppSecret),
+            lanPrinterIp: CONFIG.lanPrinterIp || null,
+            lanPrinterPort: CONFIG.lanPrinterPort
           }
         });
       }
@@ -589,6 +618,33 @@ const server = http.createServer(async (req, res) => {
         const order = store.markOrderPrintedViaPhone(orderId, json?.channel || "Android RawBT");
         if (!order) return sendJson(res, 404, { error: "Siparis bulunamadi" });
         return sendJson(res, 200, { ok: true, order });
+      }
+
+      if (method === "POST" && pathname.startsWith("/api/kitchen/print-lan/")) {
+        const orderId = pathname.slice("/api/kitchen/print-lan/".length);
+        const order = store.getOrderById(orderId);
+        if (!order) return sendJson(res, 404, { error: "Siparis bulunamadi" });
+        if (!CONFIG.lanPrinterIp) {
+          return sendJson(res, 400, { error: "LAN_PRINTER_IP tanimli degil (.env icinde ayarlayin)" });
+        }
+        try {
+          const escPosBuf = buildEscPosBuffer(order, {
+            restaurantName: CONFIG.restaurantName,
+            copies: store.state.settings.printCopies,
+            paperWidth: store.state.settings.paperWidth,
+            buzzer: store.state.settings.printerBuzzer
+          });
+          await sendToLanPrinter({
+            host: CONFIG.lanPrinterIp,
+            port: CONFIG.lanPrinterPort,
+            buffer: escPosBuf
+          });
+          store.markOrderPrintedViaPhone(order.id, `LAN ${CONFIG.lanPrinterIp}:${CONFIG.lanPrinterPort}`);
+          return sendJson(res, 200, { ok: true, host: CONFIG.lanPrinterIp, bytes: escPosBuf.length });
+        } catch (err) {
+          store.addLog("error", `LAN yazici hatasi (${CONFIG.lanPrinterIp}): ${err.message}`);
+          return sendJson(res, 502, { error: err.message });
+        }
       }
 
       if (method === "POST" && pathname.startsWith("/api/kitchen/reprint/")) {
@@ -730,5 +786,8 @@ server.listen(CONFIG.port, "0.0.0.0", () => {
   console.log(`  Kitchen/Test:   http://localhost:${CONFIG.port}/kitchen (PIN: ${CONFIG.kitchenPin})`);
   console.log(`  WhatsApp Hook:  http://localhost:${CONFIG.port}/api/webhook/whatsapp`);
   console.log(`  Star CloudPRNT: http://localhost:${CONFIG.port}/api/cloudprnt`);
+  if (CONFIG.lanPrinterIp) {
+    console.log(`  Direct LAN ESC: ${CONFIG.lanPrinterIp}:${CONFIG.lanPrinterPort} (Auto-Print ON)`);
+  }
   console.log(`=========================================================\n`);
 });

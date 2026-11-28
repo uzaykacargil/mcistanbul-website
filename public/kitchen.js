@@ -9,6 +9,7 @@ let soundEnabled = true;
 let rawbtAutoPrint = localStorage.getItem("mcistanbul-rawbt-auto") === "true";
 let selectedOrderId = null;
 let selectedEscPosBase64 = "";
+let configuredLanIp = null;
 let eventSource = null;
 let latestState = null;
 
@@ -149,6 +150,12 @@ async function loadInitialState() {
   if (data.endpoints) {
     document.getElementById("ep-cloudprnt").value = data.endpoints.cloudPrntUrl;
     document.getElementById("ep-whatsapp").value = data.endpoints.whatsappWebhookUrl;
+    configuredLanIp = data.endpoints.lanPrinterIp || null;
+    const lanBtn = document.getElementById("btn-lan-print");
+    if (lanBtn && configuredLanIp) {
+      lanBtn.hidden = false;
+      lanBtn.textContent = `🖨️ LAN Bas (${configuredLanIp})`;
+    }
   }
   renderState(data);
   if (!selectedOrderId && data.orders?.length) {
@@ -265,6 +272,8 @@ async function selectOrder(orderId) {
     document.getElementById("receipt-meta").textContent =
       `ESC/POS (Bluetooth/RawBT): ${data.escPosBytes} byte • StarPRNT: ${data.starPrntBytes} byte • ${data.paperWidth || 80}mm Termal Format`;
     document.getElementById("btn-rawbt-print").disabled = !selectedEscPosBase64;
+    const lanBtn = document.getElementById("btn-lan-print");
+    if (lanBtn && configuredLanIp) lanBtn.disabled = false;
     document.getElementById("btn-reprint-selected").disabled = false;
     document.getElementById("btn-browser-print").disabled = false;
     return data;
@@ -385,6 +394,19 @@ document.addEventListener("DOMContentLoaded", () => {
       body: JSON.stringify({ text, senderName: "Manuel Test" })
     });
     box.value = "";
+  });
+
+  document.getElementById("btn-lan-print")?.addEventListener("click", async (e) => {
+    if (!selectedOrderId) return;
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      await apiFetch(`/api/kitchen/print-lan/${encodeURIComponent(selectedOrderId)}`, { method: "POST" });
+    } catch (err) {
+      alert(`LAN yazıcı hatası: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   document.getElementById("btn-rawbt-print").addEventListener("click", () => {
