@@ -704,6 +704,12 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 401, { error: "Yetkisiz erisim." });
       }
 
+      if (method === "GET" && pathname === "/api/kitchen/bridge.js") {
+        const bridgePath = path.join(__dirname, "lan-bridge.js");
+        const script = fs.readFileSync(bridgePath, "utf8");
+        return sendText(res, 200, script, "application/javascript; charset=utf-8");
+      }
+
       if (method === "GET" && pathname === "/api/kitchen/state") {
         const snapshot = store.getSnapshot();
         const host = req.headers.host || `localhost:${CONFIG.port}`;
