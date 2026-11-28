@@ -25,11 +25,11 @@ services:
       - key: WHATSAPP_VERIFY_TOKEN
         generateValue: true
       - key: WHATSAPP_APP_SECRET
-        sync: false
+        value: ""
       - key: WHATSAPP_ACCESS_TOKEN
-        sync: false
+        value: ""
       - key: WHATSAPP_PHONE_NUMBER_ID
-        sync: false
+        value: ""
       - key: AUTO_REPLY_ENABLED
         value: "false"
       - key: KITCHEN_PASSWORD
