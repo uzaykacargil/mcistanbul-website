@@ -136,14 +136,25 @@ function connectSSE() {
   });
 }
 
-function triggerRawBtPrint(orderId, base64EscPos) {
-  if (!base64EscPos) return;
-  // Android RawBT custom URI scheme prints raw ESC/POS bytes directly to paired Bluetooth/USB/LAN thermal printer
-  window.location.href = `rawbt:base64,${base64EscPos}`;
-  apiFetch(`/api/kitchen/mark-printed/${encodeURIComponent(orderId)}`, {
+function buildRawBtIntentUrl(base64EscPos) {
+  // Official 402d RawBT Android Chrome / Samsung Internet Intent URI
+  return `intent:base64,${base64EscPos}#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;`;
+}
+
+function markOrderPrintedRawBt(orderId) {
+  fetch(`/api/kitchen/mark-printed/${encodeURIComponent(orderId)}`, {
     method: "POST",
+    credentials: "same-origin",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ channel: "Android RawBT" })
   }).catch(() => {});
+}
+
+function triggerRawBtPrint(orderId, base64EscPos) {
+  if (!base64EscPos) return;
+  markOrderPrintedRawBt(orderId);
+  window.location.href = buildRawBtIntentUrl(base64EscPos);
 }
 
 async function loadInitialState() {
@@ -258,6 +269,10 @@ function renderState(snap) {
         `<div class="log-row log-row--${esc(log.level)}">[${fmtTime(log.at)}] ${esc(log.message)}</div>`
     )
     .join("");
+
+  if (!selectedOrderId && snap.orders?.length) {
+    selectOrder(snap.orders[0].id);
+  }
 }
 
 async function selectOrder(orderId) {
@@ -273,8 +288,17 @@ async function selectOrder(orderId) {
     paperEl.textContent = data.plainText;
     paperEl.style.maxWidth = Number(data.paperWidth) === 58 ? "265px" : "340px";
     document.getElementById("receipt-meta").textContent =
-      `ESC/POS (Bluetooth/RawBT): ${data.escPosBytes} byte • StarPRNT: ${data.starPrntBytes} byte • ${data.paperWidth || 80}mm Termal Format`;
-    document.getElementById("btn-rawbt-print").disabled = !selectedEscPosBase64;
+      `ESC/POS (RawBT / LAN): ${data.escPosBytes} byte • StarPRNT: ${data.starPrntBytes} byte • ${data.paperWidth || 80}mm Termal Format`;
+    const rawbtBtn = document.getElementById("btn-rawbt-print");
+    if (rawbtBtn) {
+      if (selectedEscPosBase64) {
+        rawbtBtn.setAttribute("href", buildRawBtIntentUrl(selectedEscPosBase64));
+        rawbtBtn.setAttribute("aria-disabled", "false");
+      } else {
+        rawbtBtn.setAttribute("href", "#");
+        rawbtBtn.setAttribute("aria-disabled", "true");
+      }
+    }
     const lanBtn = document.getElementById("btn-lan-print");
     if (lanBtn && configuredLanIp) lanBtn.disabled = false;
     document.getElementById("btn-reprint-selected").disabled = false;
@@ -374,7 +398,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = e.currentTarget;
     btn.disabled = true;
     try {
-      await apiFetch("/api/kitchen/simulate-whatsapp", { method: "POST", body: "{}" });
+      const res = await apiFetch("/api/kitchen/simulate-whatsapp", { method: "POST", body: "{}" });
+      const createdId = res?.processed?.[0]?.order?.id;
+      if (createdId) await selectOrder(createdId);
     } finally {
       btn.disabled = false;
     }
@@ -417,10 +443,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("btn-rawbt-print").addEventListener("click", () => {
-    if (selectedOrderId && selectedEscPosBase64) {
-      triggerRawBtPrint(selectedOrderId, selectedEscPosBase64);
+  document.getElementById("btn-rawbt-print").addEventListener("click", (e) => {
+    if (!selectedOrderId || !selectedEscPosBase64) {
+      e.preventDefault();
+      return;
     }
+    markOrderPrintedRawBt(selectedOrderId);
   });
 
   document.getElementById("btn-reprint-selected").addEventListener("click", async () => {

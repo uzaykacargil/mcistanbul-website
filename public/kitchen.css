@@ -58,10 +58,11 @@ a { color: inherit; text-decoration: none; }
 .k-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   padding: 0.65rem 1.15rem; border-radius: 10px; border: none;
-  font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  font-size: 0.86rem; font-weight: 700; cursor: pointer; text-decoration: none;
   transition: all 0.2s ease; white-space: nowrap;
 }
-.k-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.k-btn:disabled,
+.k-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
 .k-btn-sm { padding: 0.48rem 0.85rem; font-size: 0.8rem; }
 .k-btn-primary { background: var(--ember); color: #fff; }
 .k-btn-primary:hover:not(:disabled) { background: var(--ember-dark); }
