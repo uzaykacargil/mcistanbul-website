@@ -1,18 +1,27 @@
 "use strict";
 
 /**
- * MC Istanbul — Standalone Local LAN Printer Bridge (Zero Dependencies, Single File)
- * ----------------------------------------------------------------------------------
+ * MC Istanbul — Standalone Local LAN Printer & Android WhatsApp Bridge
+ * --------------------------------------------------------------------
  * Runs on Android (Termux), Windows, macOS, Linux, or Raspberry Pi on the same Wi-Fi/LAN
  * as your 80mm Ethernet ESC/POS thermal printer (TCP Port 9100).
- * Connects to https://mcistanbulkebap.onrender.com (or mcistanbulkebap.de) over SSE and
- * prints confirmed WhatsApp orders & reprints immediately with buzzer + auto-cut!
+ *
+ * Features:
+ * 1) Live SSE connection to https://mcistanbulkebap.onrender.com -> auto-prints orders & reprints.
+ * 2) On Android Termux with Termux:API installed, automatically watches incoming WhatsApp &
+ *    WhatsApp Business notifications (no Meta/Facebook Business account needed!) and prints
+ *    real WhatsApp orders immediately with buzzer + auto-cut!
  *
  * Usage:
- *   node bridge.js --server https://mcistanbulkebap.onrender.com --pin "YOUR_PASSWORD" --ip 192.168.0.137
+ *   node bridge.js --pin 'YOUR_PASSWORD' --ip 192.168.0.137
+ * Optional flags:
+ *   --server https://mcistanbulkebap.onrender.com
+ *   --port 9100
+ *   --no-whatsapp   (disable Android Termux notification watcher)
  */
 
 const net = require("node:net");
+const { execFile } = require("node:child_process");
 
 function parseArg(name, fallback) {
   const idx = process.argv.indexOf(`--${name}`);
@@ -24,9 +33,11 @@ const SERVER_URL = parseArg("server", process.env.BRIDGE_SERVER_URL || "https://
 const KITCHEN_PIN = parseArg("pin", process.env.KITCHEN_PASSWORD || process.env.KITCHEN_PIN || "");
 const PRINTER_IP = parseArg("ip", process.env.LAN_PRINTER_IP || "192.168.0.137");
 const PRINTER_PORT = Number(parseArg("port", process.env.LAN_PRINTER_PORT || "9100"));
+const WATCH_WHATSAPP = !process.argv.includes("--no-whatsapp");
+const WHATSAPP_PACKAGES = new Set(["com.whatsapp", "com.whatsapp.w4b"]);
 
 if (!KITCHEN_PIN) {
-  console.error("[bridge] Error: Provide --pin <KITCHEN_PASSWORD> or set KITCHEN_PASSWORD env var.");
+  console.error("[bridge] Hata: --pin 'SIFRENIZ' parametresini verin.");
   process.exit(1);
 }
 
@@ -54,12 +65,35 @@ function sendToLanPrinter({ host, port = 9100, buffer, timeoutMs = 5000 }) {
     socket.on("close", (hadError) => {
       if (!hadError) done(null, { host, port, bytes: buffer ? buffer.length : 0 });
     });
-    socket.on("timeout", () => { socket.destroy(); done(new Error(`Printer timeout (${host}:${port})`)); });
+    socket.on("timeout", () => { socket.destroy(); done(new Error(`Yazici zaman asimi (${host}:${port})`)); });
     socket.on("error", (err) => { socket.destroy(); done(err); });
   });
 }
 
 const handledJobTokens = new Set();
+
+async function printEscPosAndMark(jobToken, orderId, orderNumber, escPosBase64) {
+  const key = jobToken || orderId;
+  if (!orderId || handledJobTokens.has(key)) return;
+  handledJobTokens.add(key);
+  try {
+    const buf = Buffer.from(escPosBase64, "base64");
+    await sendToLanPrinter({ host: PRINTER_IP, port: PRINTER_PORT, buffer: buf });
+    console.log(`[bridge] YAZDIRILDI #${orderNumber || orderId} -> ${PRINTER_IP}:${PRINTER_PORT} (${buf.length} bytes)`);
+
+    await fetch(`${SERVER_URL}/api/kitchen/mark-printed/${encodeURIComponent(orderId)}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Kitchen-Pin": KITCHEN_PIN
+      },
+      body: JSON.stringify({ channel: `LAN Bridge (${PRINTER_IP})` })
+    }).catch(() => {});
+  } catch (err) {
+    handledJobTokens.delete(key);
+    console.error(`[bridge] Yazdirma hatasi #${orderNumber || orderId}:`, err.message);
+  }
+}
 
 async function fetchAndPrintJob(jobToken, orderId, orderNumber) {
   const key = jobToken || orderId;
@@ -101,15 +135,147 @@ async function checkPrinterReachable() {
   }
 }
 
+// ──────────────────────────────────────────────────────────────
+// Android Termux:API WhatsApp Notification Watcher
+// Reads WhatsApp & WhatsApp Business notifications locally on Android
+// ──────────────────────────────────────────────────────────────
+function listAndroidNotifications() {
+  return new Promise((resolve, reject) => {
+    execFile("termux-notification-list", [], { timeout: 4000, maxBuffer: 2 * 1024 * 1024 }, (err, stdout) => {
+      if (err) return reject(err);
+      try {
+        const parsed = JSON.parse(stdout || "[]");
+        resolve(Array.isArray(parsed) ? parsed : []);
+      } catch (parseErr) {
+        reject(parseErr);
+      }
+    });
+  });
+}
+
+function extractNotificationText(n) {
+  const parts = [];
+  if (typeof n.content === "string" && n.content.trim()) {
+    parts.push(n.content.trim());
+  }
+  if (Array.isArray(n.lines) && n.lines.length > 0) {
+    const joined = n.lines.map((l) => String(l || "").trim()).filter(Boolean).join("\n");
+    if (joined && joined !== parts[0]) {
+      // Prefer the longer representation (Android bigText vs lines)
+      if (joined.length > (parts[0] || "").length) return joined;
+    }
+  }
+  return parts[0] || "";
+}
+
+function isSummaryOrSystemNotif(text) {
+  if (!text) return true;
+  if (/^\d+\s+(new messages?|yeni mesaj|neue nachrichten?|unread)/i.test(text)) return true;
+  if (/checking for new messages|yeni mesajlar kontrol|whatsapp web|arama|calling|ongoing call/i.test(text)) return true;
+  return false;
+}
+
+async function startWhatsAppNotificationWatcher() {
+  if (!WATCH_WHATSAPP) return;
+
+  let initialList;
+  try {
+    initialList = await listAndroidNotifications();
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      console.log("[whatsapp] termux-api bulunamadi (sadece SSE modunda calisiyor).");
+      console.log("[whatsapp] WhatsApp bildirimlerini dinlemek icin: pkg install -y termux-api");
+    } else {
+      console.warn(`[whatsapp] Bildirim erisimi baslatilamadi: ${err.message}`);
+      console.warn("[whatsapp] Termux:API uygulamasina Android Ayarlar -> Bildirim Erisimi izni verin.");
+    }
+    return;
+  }
+
+  const seenNotifSignatures = new Set();
+  for (const n of initialList) {
+    if (WHATSAPP_PACKAGES.has(n.packageName)) {
+      const text = extractNotificationText(n);
+      seenNotifSignatures.add(`${n.packageName}|${n.title || ""}|${text}`);
+    }
+  }
+
+  console.log("[whatsapp] WhatsApp Bildirim Dinleyici: AKTIF! (WhatsApp & WhatsApp Business)");
+  console.log("[whatsapp] Mevcut eski bildirimler atlandi; yeni siparisler otomatik yazdirilacak.\n");
+
+  let polling = false;
+  setInterval(async () => {
+    if (polling) return;
+    polling = true;
+    try {
+      const list = await listAndroidNotifications();
+      for (const n of list) {
+        if (!WHATSAPP_PACKAGES.has(n.packageName)) continue;
+        const senderName = String(n.title || "WhatsApp").trim();
+        const text = extractNotificationText(n);
+        if (isSummaryOrSystemNotif(text)) continue;
+
+        const sig = `${n.packageName}|${senderName}|${text}`;
+        if (seenNotifSignatures.has(sig)) continue;
+        seenNotifSignatures.add(sig);
+
+        // Trim memory set if huge
+        if (seenNotifSignatures.size > 500) {
+          const firstKey = seenNotifSignatures.values().next().value;
+          seenNotifSignatures.delete(firstKey);
+        }
+
+        // Only forward likely orders or let server filter according to /kitchen setting
+        console.log(`[whatsapp] Yeni bildirim (${senderName}): ${text.slice(0, 80).replace(/\n/g, " ")}`);
+
+        try {
+          const resp = await fetch(`${SERVER_URL}/api/kitchen/android-whatsapp`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Kitchen-Pin": KITCHEN_PIN
+            },
+            body: JSON.stringify({
+              senderName,
+              text,
+              notificationKey: n.key || ""
+            })
+          });
+          if (!resp.ok) {
+            console.warn(`[whatsapp] Sunucu hatasi: HTTP ${resp.status}`);
+            continue;
+          }
+          const data = await resp.json();
+          if (data.action === "queued" && data.escPosBase64 && data.orderId) {
+            await printEscPosAndMark(data.jobToken, data.orderId, data.orderNumber, data.escPosBase64);
+          } else if (data.action === "filtered") {
+            console.log(`[whatsapp] Siparis olmayan sohbet mesaji atlandi (${senderName}).`);
+          } else if (data.action === "duplicate_skipped" || data.action === "already_confirmed") {
+            console.log(`[whatsapp] Mukerrer siparis atlandi.`);
+          }
+        } catch (err) {
+          console.error(`[whatsapp] Sunucuya iletilemedi: ${err.message}`);
+          seenNotifSignatures.delete(sig);
+        }
+      }
+    } catch {
+      // Transient Termux:API error; retry next tick
+    } finally {
+      polling = false;
+    }
+  }, 2000);
+}
+
 async function connectLoop() {
   const url = `${SERVER_URL}/api/kitchen/events`;
   console.log(`\n================================================`);
-  console.log(`  MC Istanbul — Canli LAN Yazici Koprusu`);
+  console.log(`  MC Istanbul — Canli LAN & WhatsApp Koprusu`);
   console.log(`  Sunucu : ${SERVER_URL}`);
   console.log(`  Yazici : ${PRINTER_IP}:${PRINTER_PORT}`);
   console.log(`================================================\n`);
 
   await checkPrinterReachable();
+  await startWhatsAppNotificationWatcher();
 
   while (true) {
     try {
@@ -122,7 +288,7 @@ async function connectLoop() {
       if (!resp.ok || !resp.body) {
         throw new Error(`SSE HTTP ${resp.status}`);
       }
-      console.log("[bridge] Sunucuya baglandi! WhatsApp siparisleri bekleniyor...");
+      console.log("[bridge] Sunucuya baglandi! Siparisler bekleniyor...");
 
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();

@@ -710,6 +710,85 @@ const server = http.createServer(async (req, res) => {
         return sendText(res, 200, script, "application/javascript; charset=utf-8");
       }
 
+      // Android Termux Notification Bridge -> confirms real WhatsApp orders without Meta Business API
+      if (method === "POST" && pathname === "/api/kitchen/android-whatsapp") {
+        const { json } = await readJsonBody(req);
+        const text = String(json?.text || "").trim();
+        const senderName = String(json?.senderName || "WhatsApp Kunde").trim().slice(0, 120);
+        if (!text) return sendJson(res, 400, { error: "Mesaj metni bos." });
+
+        const parsed = parseOrderFromWhatsApp(text, {
+          printFilterMode: store.state.settings.printFilterMode
+        });
+        if (!parsed.shouldPrint) {
+          return sendJson(res, 200, { ok: true, action: "filtered", reason: parsed.reason });
+        }
+
+        // If Android grouped multiple unread orders in one notification, pick the newest unconfirmed #MC-XXXX
+        const allOrderNums = [...text.matchAll(/#?(MC-\d+)/gi)].map((m) => m[1].toUpperCase());
+        if (allOrderNums.length > 1) {
+          const newestUnconfirmed = [...allOrderNums].reverse().find((num) => {
+            if (store.hasProcessedWamid(`android:order:${num}`)) return false;
+            const ex = store.findDraftByOrderNumber(num);
+            return !ex || (ex.status !== "confirmed_whatsapp" && ex.status !== "printed");
+          });
+          if (newestUnconfirmed) {
+            parsed.orderNumber = newestUnconfirmed;
+          }
+        }
+
+        const dedupHash = crypto
+          .createHash("sha256")
+          .update(`${senderName}|${text.slice(0, 240)}`)
+          .digest("hex")
+          .slice(0, 16);
+        const wamid = parsed.orderNumber
+          ? `android:order:${parsed.orderNumber.toUpperCase()}`
+          : `android:msg:${dedupHash}`;
+
+        if (store.hasProcessedWamid(wamid)) {
+          return sendJson(res, 200, { ok: true, action: "duplicate_skipped" });
+        }
+
+        if (parsed.orderNumber) {
+          const existing = store.findDraftByOrderNumber(parsed.orderNumber);
+          if (existing && (existing.status === "confirmed_whatsapp" || existing.status === "printed")) {
+            store.markWamidProcessed(wamid);
+            return sendJson(res, 200, { ok: true, action: "already_confirmed", orderNumber: existing.orderNumber });
+          }
+        }
+
+        store.markWamidProcessed(wamid);
+        const { order, job } = store.confirmOrCreateWhatsAppOrder({
+          parsed,
+          senderPhone: "",
+          senderName,
+          wamid,
+          rawText: text,
+          trustDraftOverPartialText: true,
+          sourceOverride: "whatsapp_android"
+        });
+        store.addLog("success", `Android WhatsApp bildirimiyle siparis onaylandi: #${order.orderNumber}`, {
+          senderName
+        });
+
+        const escPosBuf = buildEscPosBuffer(order, {
+          restaurantName: CONFIG.restaurantName,
+          copies: store.state.settings.printCopies,
+          paperWidth: store.state.settings.paperWidth,
+          buzzer: store.state.settings.printerBuzzer
+        });
+
+        return sendJson(res, 200, {
+          ok: true,
+          action: "queued",
+          orderId: order.id,
+          orderNumber: order.orderNumber,
+          jobToken: job.token,
+          escPosBase64: escPosBuf.toString("base64")
+        });
+      }
+
       if (method === "GET" && pathname === "/api/kitchen/state") {
         const snapshot = store.getSnapshot();
         const host = req.headers.host || `localhost:${CONFIG.port}`;
