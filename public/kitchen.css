@@ -223,6 +223,17 @@ textarea, select, .copy-row input {
   .k-layout { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 600px) {
+  .k-header { padding: 0.85rem 1rem; }
+  .stats-grid { padding: 1rem 1rem 0; gap: 0.75rem; }
+  .k-layout { padding: 1rem 1rem 2rem; }
+  .k-panel { padding: 1rem; }
+  .setting-row { flex-direction: column; align-items: stretch; gap: 0.4rem; }
+  .setting-row--check { flex-direction: row; align-items: center; }
+  .setting-row select { min-width: 0; width: 100%; }
+  .k-btn { white-space: normal; text-align: center; }
+}
+
 /* ============================================================
    80mm THERMAL RECEIPT BROWSER PRINT (@media print)
    ============================================================ */
