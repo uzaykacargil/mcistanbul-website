@@ -154,18 +154,17 @@ function listAndroidNotifications() {
 }
 
 function extractNotificationText(n) {
-  const parts = [];
-  if (typeof n.content === "string" && n.content.trim()) {
-    parts.push(n.content.trim());
-  }
+  const candidates = [];
+  if (typeof n.bigText === "string" && n.bigText.trim()) candidates.push(n.bigText.trim());
+  if (typeof n.content === "string" && n.content.trim()) candidates.push(n.content.trim());
+  if (typeof n.text === "string" && n.text.trim()) candidates.push(n.text.trim());
   if (Array.isArray(n.lines) && n.lines.length > 0) {
     const joined = n.lines.map((l) => String(l || "").trim()).filter(Boolean).join("\n");
-    if (joined && joined !== parts[0]) {
-      // Prefer the longer representation (Android bigText vs lines)
-      if (joined.length > (parts[0] || "").length) return joined;
-    }
+    if (joined) candidates.push(joined);
   }
-  return parts[0] || "";
+  if (candidates.length === 0) return "";
+  // Prefer the longest representation so multi-line WhatsApp orders are never truncated
+  return candidates.sort((a, b) => b.length - a.length)[0];
 }
 
 function isSummaryOrSystemNotif(text) {
@@ -246,8 +245,17 @@ async function startWhatsAppNotificationWatcher() {
             continue;
           }
           const data = await resp.json();
-          if (data.action === "queued" && data.escPosBase64 && data.orderId) {
-            await printEscPosAndMark(data.jobToken, data.orderId, data.orderNumber, data.escPosBase64);
+          if (data.action === "queued") {
+            const listToPrint = Array.isArray(data.receipts) && data.receipts.length > 0
+              ? data.receipts
+              : data.escPosBase64 && data.orderId
+              ? [{ jobToken: data.jobToken, orderId: data.orderId, orderNumber: data.orderNumber, escPosBase64: data.escPosBase64 }]
+              : [];
+            for (const r of listToPrint) {
+              if (r.escPosBase64 && r.orderId) {
+                await printEscPosAndMark(r.jobToken, r.orderId, r.orderNumber, r.escPosBase64);
+              }
+            }
           } else if (data.action === "filtered") {
             console.log(`[whatsapp] Siparis olmayan sohbet mesaji atlandi (${senderName}).`);
           } else if (data.action === "duplicate_skipped" || data.action === "already_confirmed") {

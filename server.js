@@ -784,68 +784,74 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 200, { ok: true, action: "filtered", reason: parsed.reason });
         }
 
-        // If Android grouped multiple unread orders in one notification, pick the newest unconfirmed #MC-XXXX
-        const allOrderNums = [...text.matchAll(/#?(MC-\d+)/gi)].map((m) => m[1].toUpperCase());
-        if (allOrderNums.length > 1) {
-          const newestUnconfirmed = [...allOrderNums].reverse().find((num) => {
-            if (store.hasProcessedWamid(`android:order:${num}`)) return false;
-            const ex = store.findDraftByOrderNumber(num);
-            return !ex || (ex.status !== "confirmed_whatsapp" && ex.status !== "printed");
-          });
-          if (newestUnconfirmed) {
-            parsed.orderNumber = newestUnconfirmed;
+        // If Android grouped multiple unread orders in one notification, confirm EVERY unconfirmed #MC-XXXX
+        const allOrderNums = [...new Set([...text.matchAll(/#?(MC-\d+)/gi)].map((m) => m[1].toUpperCase()))];
+        const targetOrderNums = allOrderNums.length > 0 ? allOrderNums : [null];
+        const queuedReceipts = [];
+
+        for (const orderNum of targetOrderNums) {
+          const itemParsed = orderNum ? { ...parsed, orderNumber: orderNum } : parsed;
+          const dedupHash = crypto
+            .createHash("sha256")
+            .update(`${senderName}|${text.slice(0, 240)}`)
+            .digest("hex")
+            .slice(0, 16);
+          const wamid = itemParsed.orderNumber
+            ? `android:order:${itemParsed.orderNumber.toUpperCase()}`
+            : `android:msg:${dedupHash}`;
+
+          if (store.hasProcessedWamid(wamid)) continue;
+
+          if (itemParsed.orderNumber) {
+            const existing = store.findDraftByOrderNumber(itemParsed.orderNumber);
+            if (existing && (existing.status === "confirmed_whatsapp" || existing.status === "printed")) {
+              store.markWamidProcessed(wamid);
+              continue;
+            }
           }
+
+          store.markWamidProcessed(wamid);
+          const { order, job } = store.confirmOrCreateWhatsAppOrder({
+            parsed: itemParsed,
+            senderPhone: "",
+            senderName,
+            wamid,
+            rawText: text,
+            trustDraftOverPartialText: true,
+            sourceOverride: "whatsapp_android"
+          });
+          store.addLog("success", `Android WhatsApp bildirimiyle siparis onaylandi: #${order.orderNumber}`, {
+            senderName
+          });
+
+          const escPosBuf = buildEscPosBuffer(order, {
+            restaurantName: CONFIG.restaurantName,
+            copies: store.state.settings.printCopies,
+            paperWidth: store.state.settings.paperWidth,
+            buzzer: store.state.settings.printerBuzzer
+          });
+
+          queuedReceipts.push({
+            orderId: order.id,
+            orderNumber: order.orderNumber,
+            jobToken: job.token,
+            escPosBase64: escPosBuf.toString("base64")
+          });
         }
 
-        const dedupHash = crypto
-          .createHash("sha256")
-          .update(`${senderName}|${text.slice(0, 240)}`)
-          .digest("hex")
-          .slice(0, 16);
-        const wamid = parsed.orderNumber
-          ? `android:order:${parsed.orderNumber.toUpperCase()}`
-          : `android:msg:${dedupHash}`;
-
-        if (store.hasProcessedWamid(wamid)) {
+        if (queuedReceipts.length === 0) {
           return sendJson(res, 200, { ok: true, action: "duplicate_skipped" });
         }
 
-        if (parsed.orderNumber) {
-          const existing = store.findDraftByOrderNumber(parsed.orderNumber);
-          if (existing && (existing.status === "confirmed_whatsapp" || existing.status === "printed")) {
-            store.markWamidProcessed(wamid);
-            return sendJson(res, 200, { ok: true, action: "already_confirmed", orderNumber: existing.orderNumber });
-          }
-        }
-
-        store.markWamidProcessed(wamid);
-        const { order, job } = store.confirmOrCreateWhatsAppOrder({
-          parsed,
-          senderPhone: "",
-          senderName,
-          wamid,
-          rawText: text,
-          trustDraftOverPartialText: true,
-          sourceOverride: "whatsapp_android"
-        });
-        store.addLog("success", `Android WhatsApp bildirimiyle siparis onaylandi: #${order.orderNumber}`, {
-          senderName
-        });
-
-        const escPosBuf = buildEscPosBuffer(order, {
-          restaurantName: CONFIG.restaurantName,
-          copies: store.state.settings.printCopies,
-          paperWidth: store.state.settings.paperWidth,
-          buzzer: store.state.settings.printerBuzzer
-        });
-
+        const primary = queuedReceipts[0];
         return sendJson(res, 200, {
           ok: true,
           action: "queued",
-          orderId: order.id,
-          orderNumber: order.orderNumber,
-          jobToken: job.token,
-          escPosBase64: escPosBuf.toString("base64")
+          orderId: primary.orderId,
+          orderNumber: primary.orderNumber,
+          jobToken: primary.jobToken,
+          escPosBase64: primary.escPosBase64,
+          receipts: queuedReceipts
         });
       }
 
