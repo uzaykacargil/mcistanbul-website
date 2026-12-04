@@ -241,8 +241,13 @@ function renderState(snap) {
               👤 <strong>${esc(order.customerName || "Müşteri")}</strong>
               ${order.customerPhone ? ` &bull; 📞 ${esc(order.customerPhone)}` : ""}
               &bull; 🕐 ${fmtTime(order.confirmedAt || order.createdAt)}
-              &bull; 🛍️ ${esc(order.orderType || "Abholung")}
+              &bull; ${/liefer/i.test(order.orderType || "") ? "🚗" : "🛍️"} <strong>${esc(order.orderType || "Abholung")}</strong>
             </div>
+            ${
+              order.deliveryAddress || order.deliveryTown
+                ? `<div class="order-note-box">📍 <strong>${esc(order.deliveryTown || "")}</strong>${order.deliveryAddress ? ` — ${esc(order.deliveryAddress)}` : ""}${order.deliveryFee ? ` (+${fmtEur(order.deliveryFee)})` : ""}</div>`
+                : ""
+            }
             <div class="order-items-mini">${itemsHtml}</div>
             ${order.note ? `<div class="order-note-box">Not: ${esc(order.note)}</div>` : ""}
             <div class="order-actions">

@@ -1578,3 +1578,88 @@ window.MC_MENU_ITEMS = [
     badges: []
   }
 ];
+
+// ═════════════════════════════════════════════════════════════
+// OFFIZIELLE LIEFERSERVICE-GEBIETE & FAHRTKOSTEN
+// Lieferzeiten: 12:00 – 22:00 Uhr (Samstag Ruhetag)
+// ═════════════════════════════════════════════════════════════
+window.MC_DELIVERY_ZONES = [
+  {
+    id: "zone1",
+    minOrder: 16.00,
+    fee: 2.00,
+    groupLabel: {
+      de: "Zone 1 — ab 16,00 € (+2,00 € Fahrtkosten)",
+      en: "Zone 1 — min. 16.00 € (+2.00 € delivery fee)",
+      tr: "Bölge 1 — min. 16,00 € (+2,00 € yol ücreti)"
+    },
+    areaSummary: "Birkenfeld & Umweltcampus",
+    towns: ["Birkenfeld", "Umweltcampus Birkenfeld"]
+  },
+  {
+    id: "zone2",
+    minOrder: 20.00,
+    fee: 3.00,
+    groupLabel: {
+      de: "Zone 2 — ab 20,00 € (+3,00 € Fahrtkosten)",
+      en: "Zone 2 — min. 20.00 € (+3.00 € delivery fee)",
+      tr: "Bölge 2 — min. 20,00 € (+3,00 € yol ücreti)"
+    },
+    areaSummary: "Brücken, Buhlenberg, Rimsberg, Schmißberg, Elchweiler, Ellenberg, Dienstweiler, Gollenberg, Dambach",
+    towns: [
+      "Brücken",
+      "Buhlenberg",
+      "Rimsberg",
+      "Schmißberg",
+      "Elchweiler",
+      "Ellenberg",
+      "Dienstweiler",
+      "Gollenberg",
+      "Dambach"
+    ]
+  },
+  {
+    id: "zone3",
+    minOrder: 24.00,
+    fee: 4.00,
+    groupLabel: {
+      de: "Zone 3 — ab 24,00 € (+4,00 € Fahrtkosten)",
+      en: "Zone 3 — min. 24.00 € (+4.00 € delivery fee)",
+      tr: "Bölge 3 — min. 24,00 € (+4,00 € yol ücreti)"
+    },
+    areaSummary: "Niederhambach, Achtelsbach, Nohen, Niederbrombach, Oberhambach, Hoppstädten-Weiersbach, Neubrücke, Ellweiler, Rinzenberg, Abentheuer",
+    towns: [
+      "Niederhambach",
+      "Achtelsbach",
+      "Nohen",
+      "Niederbrombach",
+      "Oberhambach",
+      "Hoppstädten-Weiersbach",
+      "Neubrücke",
+      "Ellweiler",
+      "Rinzenberg",
+      "Abentheuer"
+    ]
+  },
+  {
+    id: "zone4",
+    minOrder: 38.00,
+    fee: 4.00,
+    groupLabel: {
+      de: "Zone 4 — ab 38,00 € (+4,00 € Fahrtkosten)",
+      en: "Zone 4 — min. 38.00 € (+4.00 € delivery fee)",
+      tr: "Bölge 4 — min. 38,00 € (+4,00 € yol ücreti)"
+    },
+    areaSummary: "Meckenbach, Gimbweiler, Kronweiler, Schwollen, Oberbrombach, Hattgenstein, Heimbach, Wilzenberg-Hußweiler",
+    towns: [
+      "Meckenbach",
+      "Gimbweiler",
+      "Kronweiler",
+      "Schwollen",
+      "Oberbrombach",
+      "Hattgenstein",
+      "Heimbach",
+      "Wilzenberg-Hußweiler"
+    ]
+  }
+];

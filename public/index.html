@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MC Istanbul — Pizzeria &amp; Kebabhaus | Birkenfeld</title>
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg" />
-  <meta name="description" content="MC Istanbul — Pizzeria &amp; Kebabhaus in Birkenfeld (Am Zimmerbach 1). Drehspieß, Yufka, Türkische Pizza, Pizza, Köfte &amp; Burger bequem per WhatsApp zur Abholung bestellen." />
-  <meta name="keywords" content="MC Istanbul, Pizzeria, Kebabhaus, Birkenfeld, Döner, Drehspieß, Yufka, Pizza, Lahmacun, WhatsApp Bestellung, Abholung" />
+  <meta name="description" content="MC Istanbul — Pizzeria &amp; Kebabhaus in Birkenfeld (Am Zimmerbach 1). Drehspieß, Yufka, Türkische Pizza, Pizza, Köfte &amp; Burger bequem per WhatsApp zur Abholung oder Lieferung bestellen." />
+  <meta name="keywords" content="MC Istanbul, Pizzeria, Kebabhaus, Birkenfeld, Döner, Drehspieß, Yufka, Pizza, Lahmacun, WhatsApp Bestellung, Abholung, Lieferservice" />
   <link rel="canonical" href="https://mcistanbulkebap.de/" />
   <meta property="og:title" content="MC Istanbul — Pizzeria &amp; Kebabhaus | Birkenfeld" />
-  <meta property="og:description" content="Drehspieß, Pizza, Türkische Pizza &amp; mehr in Birkenfeld. Jetzt bequem per WhatsApp zur Abholung bestellen!" />
+  <meta property="og:description" content="Drehspieß, Pizza, Türkische Pizza &amp; mehr in Birkenfeld. Jetzt bequem per WhatsApp zur Abholung oder Lieferung bestellen!" />
   <meta property="og:type" content="restaurant" />
   <meta property="og:url" content="https://mcistanbulkebap.de/" />
   <script type="application/ld+json">
@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
@@ -100,7 +100,11 @@
       </div>
 
       <button type="button" class="cart-btn" id="cart-open-btn" aria-label="Warenkorb öffnen">
-        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <svg class="cart-icon-svg" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+          <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+          <path d="M2.5 4h2.8l2.2 10.6a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.46-1.16L21 7.5H6.1"></path>
+        </svg>
         <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
       </button>
 
@@ -129,12 +133,11 @@
       <div class="hero-content animate-fade-up">
         <div class="hero-pill">
           <span class="hero-dot" aria-hidden="true"></span>
-          <span data-i18n="hero-pickup-pill">Birkenfeld &bull; Nur Selbstabholung per WhatsApp</span>
+          <span data-i18n="hero-pickup-pill">Birkenfeld &bull; Abholung &amp; Lieferservice</span>
         </div>
-        <h1 class="hero-title">MC ISTANBUL</h1>
+        <h1 class="hero-title"><em>MC</em> ISTANBUL</h1>
         <div class="hero-subtitle-bar" data-i18n="logo-sub">Pizzeria &amp; Kebabhaus</div>
-        <p class="hero-tagline" data-i18n="hero-tagline">Frisch vom Drehspieß &amp; aus dem Steinofen.<br/>Ihr Kebabhaus in Birkenfeld.</p>
-        <p class="hero-subtext" data-i18n="hero-subtext">Drehspieß-Sandwiches, Yufka, knusprige Pizza, Türkische Pizza, Köfte, Burger &amp; Salate — bequem per WhatsApp vorbestellen und direkt abholen.</p>
+        <p class="hero-tagline" data-i18n="hero-tagline">Frisch vom Drehspieß &amp; aus dem Steinofen.</p>
         <div class="hero-actions">
           <a href="#menu" class="btn btn-primary" data-i18n="hero-cta-order">🔥 Jetzt Bestellen</a>
           <a href="#location" class="btn btn-outline" data-i18n="hero-cta-location">📍 Standort &amp; Zeiten</a>
@@ -145,8 +148,8 @@
         <div class="highlight-card">
           <span class="highlight-icon" aria-hidden="true">🔥</span>
           <div>
-            <strong data-i18n="hl-grill-title">Holzkohle &amp; Drehspieß</strong>
-            <span data-i18n="hl-grill-sub">Täglich frisch zubereitet</span>
+            <strong data-i18n="hl-grill-title">Drehspieß &amp; Pizza</strong>
+            <span data-i18n="hl-grill-sub">Täglich frisch in Birkenfeld</span>
           </div>
         </div>
         <div class="highlight-card">
@@ -157,10 +160,10 @@
           </div>
         </div>
         <div class="highlight-card">
-          <span class="highlight-icon" aria-hidden="true">🛍️</span>
+          <span class="highlight-icon" aria-hidden="true">🚗</span>
           <div>
-            <strong data-i18n="hl-pickup-title">Schnelle Abholung</strong>
-            <span data-i18n="hl-pickup-sub">Ohne Wartezeit vor Ort</span>
+            <strong data-i18n="hl-pickup-title">Abholung &amp; Lieferung</strong>
+            <span data-i18n="hl-pickup-sub">Lieferservice 12:00 – 22:00 Uhr</span>
           </div>
         </div>
       </div>
@@ -206,7 +209,7 @@
       <div class="menu-info-footer">
         <p data-i18n="menu-vat">Alle Preise in Euro (€) inkl. gesetzl. MwSt.</p>
         <p data-i18n="menu-freshly">Alles wird frisch auf Bestellung zubereitet.</p>
-        <p data-i18n="menu-pickup-only">🛍️ Aktuell nur Selbstabholung (Abholung im Laden).</p>
+        <p data-i18n="menu-pickup-only">🛍️ Abholung im Laden oder 🚗 Lieferservice (12:00 – 22:00 Uhr, ab 16,00 €).</p>
         <p><button type="button" class="link-btn" id="open-allergene-inline" data-i18n="menu-allergen-link">ℹ️ Zusatzstoffe (1–13) &amp; Allergene (A–N) anzeigen</button></p>
       </div>
     </div>
@@ -266,13 +269,17 @@
             <span class="info-icon" aria-hidden="true">🕐</span>
             <div>
               <strong data-i18n="location-hours-label">Öffnungszeiten</strong>
-              <p class="hours-text" data-i18n="location-hours">Montag: 11:00 – 22:30 Uhr
-Dienstag: 11:00 – 22:30 Uhr
-Mittwoch: 11:00 – 22:30 Uhr
-Donnerstag: 11:00 – 22:30 Uhr
-Freitag: 11:00 – 22:30 Uhr
+              <p class="hours-text" data-i18n="location-hours">Montag – Freitag: 11:00 – 22:30 Uhr
 Samstag: Ruhetag (Geschlossen)
 Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
+              <p class="delivery-hours-pill" data-i18n="location-delivery-hours">🚗 Lieferzeiten: 12:00 – 22:00 Uhr (außer Samstag)</p>
+            </div>
+          </div>
+          <div class="info-card info-card--delivery">
+            <span class="info-icon" aria-hidden="true">🚗</span>
+            <div>
+              <strong data-i18n="location-delivery-label">Lieferservice &amp; Fahrtkosten</strong>
+              <div class="delivery-zones-list" id="location-delivery-zones"></div>
             </div>
           </div>
           <button type="button" id="directions-btn" class="btn btn-primary directions-btn" data-i18n="location-directions">🗺️ Route berechnen</button>
@@ -328,12 +335,15 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
       <p class="cart-empty" id="cart-empty-msg" data-i18n="cart-empty">Ihr Warenkorb ist leer.</p>
     </div>
     <div class="cart-footer" id="cart-footer" hidden>
-      <div class="cart-pickup-tag">
-        <span>🛍️</span>
-        <span data-i18n="cart-pickup-tag">Nur Selbstabholung (Abholung im Laden)</span>
+      <div class="cart-mode-switch" role="group" aria-label="Art der Bestellung">
+        <button type="button" class="cart-mode-btn active" data-cart-mode="abholung" aria-pressed="true" data-i18n="checkout-pickup">🛍️ Abholung</button>
+        <button type="button" class="cart-mode-btn" data-cart-mode="lieferung" aria-pressed="false" data-i18n="checkout-delivery">🚗 Lieferung</button>
+      </div>
+      <div class="cart-pickup-tag" id="cart-mode-hint">
+        <span data-i18n="cart-pickup-tag">Selbstabholung (Am Zimmerbach 1, Birkenfeld)</span>
       </div>
       <div class="cart-total">
-        <span data-i18n="cart-total">Gesamt</span>
+        <span id="cart-total-label" data-i18n="cart-total">Gesamt</span>
         <strong id="cart-total-price">0,00 €</strong>
       </div>
       <div class="cart-note-group">
@@ -360,35 +370,67 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
 
     <div class="checkout-summary" id="checkout-summary"></div>
 
-    <form id="checkout-verify-form">
-      <div class="form-error-banner" id="checkout-error-banner" hidden>
+    <form id="checkout-verify-form" action="/api/orders/draft" method="POST" aria-labelledby="checkout-modal-title">
+      <div class="form-error-banner" id="checkout-error-banner" tabindex="-1" role="alert" hidden>
         <span aria-hidden="true">⚠️</span>
-        <span id="checkout-error-text" data-i18n="checkout-err-fields">Bitte füllen Sie Name und Telefonnummer aus.</span>
+        <span id="checkout-error-text" data-i18n="checkout-err-fields">Bitte füllen Sie alle Pflichtfelder aus.</span>
       </div>
+
+      <!-- Pickup vs Delivery Radio Fieldset -->
+      <fieldset class="checkout-toggle-group">
+        <legend class="checkout-toggle-label" data-i18n="checkout-order-type">Art der Bestellung</legend>
+        <div class="toggle-radio-group">
+          <div class="toggle-radio-option">
+            <input type="radio" id="type-abholung" name="orderType" value="abholung" class="visually-hidden" checked aria-controls="delivery-fields" />
+            <label for="type-abholung" data-i18n="checkout-pickup">🛍️ Abholung</label>
+          </div>
+          <div class="toggle-radio-option">
+            <input type="radio" id="type-lieferung" name="orderType" value="lieferung" class="visually-hidden" aria-controls="delivery-fields" />
+            <label for="type-lieferung" data-i18n="checkout-delivery">🚗 Lieferung</label>
+          </div>
+        </div>
+      </fieldset>
 
       <div class="checkout-info-banner">
         <span class="info-banner-icon" aria-hidden="true">i</span>
-        <span data-i18n="checkout-pickup-only-note">Nur Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.</span>
+        <span id="checkout-mode-note" data-i18n="checkout-pickup-only-note">Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.</span>
       </div>
 
       <div class="checkout-info-banner checkout-prep-banner">
         <span class="prep-clock-icon" aria-hidden="true">🕐</span>
-        <span data-i18n="checkout-prep-note">Die voraussichtliche Abholzeit teilen wir Ihnen im Anschluss per WhatsApp mit.</span>
+        <span id="checkout-prep-note" data-i18n="checkout-prep-note">Die voraussichtliche Abholzeit teilen wir Ihnen bei Bedarf kurz per WhatsApp mit.</span>
       </div>
 
-      <!-- Future Delivery / Pickup Toggle (currently locked to Abholung) -->
-      <div class="checkout-toggle-group">
-        <span class="checkout-toggle-label" data-i18n="checkout-order-type">Art der Bestellung</span>
-        <div class="toggle-btn-group">
-          <button type="button" class="order-type-btn active" data-type="abholung" data-i18n="checkout-pickup">🛍️ Abholung</button>
-          <button type="button" class="order-type-btn" data-type="lieferung" data-i18n="checkout-delivery" disabled>🚗 Lieferung (bald)</button>
+      <!-- Delivery Zone & Address Fields (shown only when Lieferung is active) -->
+      <div id="delivery-fields" class="delivery-fields" hidden>
+        <div class="form-group">
+          <label for="order-town"><span data-i18n="checkout-town">Lieferort / Gebiet</span> <span class="required" aria-hidden="true">*</span></label>
+          <select id="order-town" name="deliveryTown" autocomplete="address-level2" data-error="order-town-error" aria-describedby="delivery-zone-hint">
+            <option value="">Bitte Lieferort wählen...</option>
+          </select>
+          <div id="order-town-error" class="field-error">
+            <span role="img" aria-label="Fehler">⚠️</span>
+            <span data-i18n="err-town">Bitte wählen Sie Ihren Lieferort aus.</span>
+          </div>
+          <div id="delivery-zone-hint" class="delivery-zone-hint" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="form-group">
+          <label for="order-address"><span data-i18n="checkout-address">Straße, Hausnummer &amp; Etage</span> <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="order-address" name="deliveryAddress" rows="2" maxlength="240" autocomplete="street-address"
+                    data-i18n-placeholder="checkout-address-ph" placeholder="z.B. Hauptstraße 12, 1. OG (Klingel: Mustermann)"
+                    data-error="order-address-error"></textarea>
+          <div id="order-address-error" class="field-error">
+            <span role="img" aria-label="Fehler">⚠️</span>
+            <span data-i18n="err-address">Bitte geben Sie Ihre Lieferadresse (Straße &amp; Hausnummer) ein.</span>
+          </div>
         </div>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label for="order-name"><span data-i18n="checkout-name">Vor- und Nachname</span> <span class="required">*</span></label>
-          <input type="text" id="order-name" name="orderName" required autocomplete="name" autofocus
+          <label for="order-name"><span data-i18n="checkout-name">Vor- und Nachname</span> <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="order-name" name="orderName" required autocomplete="name" enterkeyhint="next" autofocus
                  data-i18n-placeholder="checkout-name-ph" placeholder="Max Mustermann"
                  data-error="order-name-error" />
           <div id="order-name-error" class="field-error">
@@ -397,8 +439,8 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
           </div>
         </div>
         <div class="form-group">
-          <label for="order-phone"><span data-i18n="checkout-phone">Telefon</span> <span class="required">*</span></label>
-          <input type="tel" id="order-phone" name="orderPhone" required autocomplete="tel"
+          <label for="order-phone"><span data-i18n="checkout-phone">Telefon</span> <span class="required" aria-hidden="true">*</span></label>
+          <input type="tel" id="order-phone" name="orderPhone" required autocomplete="tel" enterkeyhint="next"
                  placeholder="+49 152 000 0000" data-error="order-phone-error" />
           <div id="order-phone-error" class="field-error">
             <span role="img" aria-label="Fehler">⚠️</span>
@@ -510,7 +552,7 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
     <div class="legal-content" id="allergene-content"></div>
   </dialog>
 
-  <script src="menu-data.js?v=3"></script>
-  <script src="app.js?v=6"></script>
+  <script src="menu-data.js?v=4"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

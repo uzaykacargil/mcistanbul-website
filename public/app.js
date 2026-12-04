@@ -15,27 +15,26 @@ const i18n = {
     "nav-menu": "Speisekarte",
     "nav-about": "Über uns",
     "nav-location": "Standort",
-    "hero-pickup-pill": "Birkenfeld • Schnell per WhatsApp vorbestellen",
-    "hero-tagline": "Frisch vom Drehspieß & aus dem Steinofen.\nIhr Kebabhaus in Birkenfeld.",
-    "hero-subtext": "Drehspieß-Sandwiches, Gemüse-Drehspieß, Yufka, knusprige Pizza (26 / 30 / 40 cm), Türkische Pizza, Schnitzel, Pasta, Köfte, Burger & Salate — bequem per WhatsApp bestellen und heiß abholen.",
+    "hero-pickup-pill": "Birkenfeld • Abholung & Lieferservice",
+    "hero-tagline": "Frisch vom Drehspieß & aus dem Steinofen.",
     "hero-cta-order": "🔥 Jetzt Bestellen",
     "hero-cta-location": "📍 Standort & Zeiten",
-    "hl-grill-title": "Drehspieß & Steinofen-Pizza",
+    "hl-grill-title": "Drehspieß & Pizza",
     "hl-grill-sub": "Täglich frisch in Birkenfeld",
     "hl-wa-title": "Direkt per WhatsApp",
     "hl-wa-sub": "Ohne App & ohne Gebühren",
-    "hl-pickup-title": "Schnelle Abholung",
-    "hl-pickup-sub": "Am Zimmerbach 1 — ohne Wartezeit",
+    "hl-pickup-title": "Abholung & Lieferung",
+    "hl-pickup-sub": "Lieferservice 12:00 – 22:00 Uhr",
     "mq-1": "🥙 Drehspieß & Gemüse-Döner NEU",
     "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
     "mq-3": "🫓 Türkische Pizza & Yufka",
     "mq-4": "🥩 Putenschnitzel & Pasta al Forno",
     "mq-5": "🍔 Burger, Spar-Menüs & Boxes",
-    "mq-6": "🔥 Köfte & Hähnchenspieß",
+    "mq-6": "🚗 Lieferservice 12:00 – 22:00 Uhr",
     "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
     "menu-eyebrow": "Offizielle Speisekarte",
     "menu-title": "Unsere Speisekarte",
-    "menu-subtitle": "Wählen Sie Größe, Beilage oder Getränk direkt beim Gericht und bestellen Sie bequem per WhatsApp zur Abholung.",
+    "menu-subtitle": "Wählen Sie Größe, Beilage oder Getränk direkt beim Gericht und bestellen Sie bequem per WhatsApp zur Abholung oder Lieferung.",
     "tab-all": "Alle Kategorien",
     "badge-new": "NEU",
     "badge-popular": "Beliebt",
@@ -46,33 +45,38 @@ const i18n = {
     "pizza-extra-info": "🍕 Extra Belag: Klein +0,50 € • Groß +1,00 € • Jumbo +1,50 €  |  Extra Fleischbelag: Klein +1,00 € • Groß +1,50 € • Jumbo +2,00 € (bitte im Küchenhinweis angeben)",
     "menu-vat": "Alle Preise in Euro (€) inkl. gesetzl. MwSt. Vorbehaltlich Druck- & Schreibfehler.",
     "menu-freshly": "Alles wird frisch auf Bestellung zubereitet.",
-    "menu-pickup-only": "🛍️ Online-Bestellung aktuell zur Selbstabholung (Am Zimmerbach 1, 55765 Birkenfeld).",
+    "menu-pickup-only": "🛍️ Abholung im Laden oder 🚗 Lieferservice (12:00 – 22:00 Uhr, ab 16,00 €).",
     "menu-allergen-link": "ℹ️ Zusatzstoffe (1–13) & Allergene (A–N) anzeigen",
     "about-eyebrow": "Über MC Istanbul",
     "about-title": "Pizzeria & Kebabhaus in Birkenfeld",
     "about-stat-label": "Frisch & Hausgemacht",
     "about-p1": "Bei MC Istanbul in Birkenfeld genießen Sie saftigen Drehspieß (jetzt auch als Gemüse-Drehspieß!), knusprige Pizza in drei Größen, Türkische Pizza, Yufka, Schnitzel, Pasta al Forno, hausgemachte Köfte, Burger und frische Salate.",
-    "about-p2": "Ob in der Mittagspause oder am Abend — bestellen Sie einfach per WhatsApp vor und holen Sie Ihre Speisen heiß und frisch bei uns Am Zimmerbach 1 ab.",
+    "about-p2": "Ob in der Mittagspause oder am Abend — bestellen Sie einfach per WhatsApp zur schnellen Abholung Am Zimmerbach 1 oder bequem mit unserem Express-Lieferservice.",
     "badge-fresh": "🌿 Tägliche Frische",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp-Vorbestellung",
-    "location-eyebrow": "Besuchen & Abholen",
-    "location-title": "Standort & Öffnungszeiten",
+    "badge-whatsapp": "🚗 Abholung & Lieferung",
+    "location-eyebrow": "Standort & Lieferservice",
+    "location-title": "Standort, Zeiten & Liefergebiete",
     "location-address-label": "Adresse",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Telefon & WhatsApp",
     "location-hours-label": "Öffnungszeiten",
     "location-hours": "Montag – Freitag: 11:00 – 22:30 Uhr\nSamstag: Ruhetag (Geschlossen)\nSonntag & Feiertage: 12:00 – 22:30 Uhr",
+    "location-delivery-hours": "🚗 Lieferzeiten: 12:00 – 22:00 Uhr (außer Samstag)",
+    "location-delivery-label": "Lieferservice & Fahrtkosten",
     "location-directions": "🗺️ Route berechnen",
     "err-name": "Bitte geben Sie Ihren Namen ein.",
     "err-phone": "Bitte geben Sie Ihre Telefonnummer ein.",
+    "err-town": "Bitte wählen Sie Ihren Lieferort aus.",
+    "err-address": "Bitte geben Sie Ihre Lieferadresse (Straße & Hausnummer) ein.",
     "footer-impressum": "Impressum",
     "footer-datenschutz": "Datenschutz",
     "footer-allergene": "Allergene & Zusatzstoffe",
     "footer-rights": "Alle Rechte vorbehalten.",
     "cart-title": "Ihr Warenkorb",
     "cart-empty": "Ihr Warenkorb ist leer.",
-    "cart-pickup-tag": "Selbstabholung (Am Zimmerbach 1, Birkenfeld)",
+    "cart-pickup-tag": "🛍️ Selbstabholung — Am Zimmerbach 1, Birkenfeld",
+    "cart-delivery-tag": "🚗 Lieferung (12:00 – 22:00 Uhr) • Fahrtkosten je nach Ort (+2,00 – 4,00 €)",
     "cart-total": "Gesamt",
     "cart-note-label": "Anmerkung für die Küche (optional)",
     "cart-note-placeholder": "Z.B. ohne Zwiebeln, scharf, Extra Belag, Knoblauchsoße...",
@@ -82,12 +86,28 @@ const i18n = {
     "cart-disclaimer": "Ihre Bestellung wird in WhatsApp vorbereitet und nach dem Absenden direkt an unsere Küche übermittelt.",
     "checkout-title": "Bestellung abschließen",
     "checkout-subtitle": "Bitte füllen Sie Ihre Daten aus, bevor Sie zu WhatsApp weitergeleitet werden.",
-    "checkout-err-fields": "Bitte füllen Sie Name und Telefonnummer aus.",
+    "checkout-err-fields": "Bitte füllen Sie alle Pflichtfelder aus.",
     "checkout-pickup-only-note": "Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.",
     "checkout-prep-note": "Die voraussichtliche Abholzeit teilen wir Ihnen bei Bedarf kurz per WhatsApp mit.",
+    "checkout-delivery-note": "Lieferservice (12:00 – 22:00 Uhr): Nach dem Absenden in WhatsApp wird Ihre Bestellung inkl. Lieferadresse direkt an unsere Küche übermittelt.",
+    "checkout-delivery-prep-note": "Fahrtkosten werden je nach Lieferort automatisch dazugerechnet. Barzahlung bei Lieferung.",
     "checkout-order-type": "Art der Bestellung",
     "checkout-pickup": "🛍️ Abholung",
-    "checkout-delivery": "🚗 Lieferung (telefonisch)",
+    "checkout-delivery": "🚗 Lieferung",
+    "checkout-town": "Lieferort / Gebiet",
+    "checkout-town-placeholder": "Bitte Lieferort wählen...",
+    "checkout-address": "Straße, Hausnummer & Etage",
+    "checkout-address-ph": "z.B. Hauptstraße 12, 1. OG (Klingel: Mustermann)",
+    "checkout-subtotal": "Zwischensumme",
+    "checkout-delivery-fee": "Fahrtkosten",
+    "checkout-fee-pending": "je nach Ort (+2,00 – 4,00 €)",
+    "delivery-min-prefix": "ab",
+    "delivery-fee-suffix": "Fahrtkosten",
+    "delivery-zone-ok": "✓ {town}: Mindestbestellwert ({min}) erreicht • Fahrtkosten +{fee}",
+    "delivery-zone-warn": "⚠️ Mindestbestellwert für {town}: {min} (es fehlen noch {missing}) • Fahrtkosten +{fee}",
+    "delivery-zone-add-more": "← Weitere Speisen hinzufügen",
+    "delivery-min-err": "Mindestbestellwert für {town} beträgt {min} (aktuell {current} — es fehlen noch {missing}).",
+    "delivery-closed-err": "Unser Lieferservice ist täglich (außer Samstag) von 12:00 bis 22:00 Uhr erreichbar.",
     "checkout-name": "Vor- und Nachname",
     "checkout-name-ph": "Max Mustermann",
     "checkout-phone": "Telefon",
@@ -95,7 +115,7 @@ const i18n = {
     "checkout-confirm": "📲 Bestätigen & via WhatsApp bestellen",
     "toast-added": "zum Warenkorb hinzugefügt",
     "toast-wa-ready": "WhatsApp geöffnet — bitte dort auf Senden tippen!",
-    "qr-opt2": "Speisekarte & Vorbestellung",
+    "qr-opt2": "Speisekarte & Bestellung",
     "qr-opt2-sub": "Menü ansehen & per WhatsApp bestellen",
     "qr-insta-sub": "Folgen Sie uns @mcistanbul",
     "qr-opt3": "Google Bewertung",
@@ -120,7 +140,7 @@ const i18n = {
       <h3>1. Verantwortlicher</h3>
       <p>MC Istanbul — Pizzeria &amp; Kebabhaus, Inhaber A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld (Kontaktdaten siehe Impressum).</p>
       <h3>2. WhatsApp-Bestellungen &amp; Küchenbon-Übermittlung</h3>
-      <p>Bestellungen erfolgen über WhatsApp. Nach dem Absenden Ihrer Bestellung in WhatsApp werden Ihre Bestellangaben (Name, Telefonnummer, ausgewählte Speisen, Anmerkungen) ausschließlich zur Zubereitung Ihrer Bestellung an unseren Küchendrucker übermittelt.</p>
+      <p>Bestellungen erfolgen über WhatsApp. Nach dem Absenden Ihrer Bestellung in WhatsApp werden Ihre Bestellangaben (Name, Telefonnummer, ggf. Lieferadresse, ausgewählte Speisen, Anmerkungen) ausschließlich zur Zubereitung und Lieferung Ihrer Bestellung an unseren Küchendrucker übermittelt.</p>
       <p>Es gelten ergänzend die Datenschutzrichtlinien von WhatsApp: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Cookies &amp; Lokale Speicherung</h3>
       <p>Diese Website verwendet ausschließlich <code>localStorage</code> zur Speicherung Ihrer Spracheinstellung (DE/EN/TR). Es werden keine Werbe- oder Tracking-Cookies eingesetzt.</p>
@@ -171,27 +191,26 @@ const i18n = {
     "nav-menu": "Menu",
     "nav-about": "About Us",
     "nav-location": "Location",
-    "hero-pickup-pill": "Birkenfeld • Easy Pre-Order via WhatsApp",
-    "hero-tagline": "Fresh Kebab & Stone-Oven Pizza.\nYour Kebabhaus in Birkenfeld.",
-    "hero-subtext": "Kebab sandwiches, veggie kebab, yufka wraps, crispy pizza (26 / 30 / 40 cm), Turkish pizza, schnitzel, pasta, köfte, burgers & salads — pre-order via WhatsApp and pick up hot.",
+    "hero-pickup-pill": "Birkenfeld • Pickup & Delivery",
+    "hero-tagline": "Fresh Kebab & Stone-Oven Pizza.",
     "hero-cta-order": "🔥 Order Now",
     "hero-cta-location": "📍 Location & Hours",
-    "hl-grill-title": "Kebab & Stone-Oven Pizza",
+    "hl-grill-title": "Kebab & Pizza",
     "hl-grill-sub": "Prepared fresh daily in Birkenfeld",
     "hl-wa-title": "Direct via WhatsApp",
     "hl-wa-sub": "No app & zero platform fees",
-    "hl-pickup-title": "Fast Pickup",
-    "hl-pickup-sub": "Am Zimmerbach 1 — skip the wait",
+    "hl-pickup-title": "Pickup & Delivery",
+    "hl-pickup-sub": "Delivery 12:00 – 22:00",
     "mq-1": "🥙 Kebab & Veggie Kebab NEW",
     "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
     "mq-3": "🫓 Turkish Pizza & Yufka",
     "mq-4": "🥩 Turkey Schnitzel & Baked Pasta",
     "mq-5": "🍔 Burgers, Combo Meals & Boxes",
-    "mq-6": "🔥 Köfte & Chicken Skewers",
+    "mq-6": "🚗 Delivery Service 12:00 – 22:00",
     "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
     "menu-eyebrow": "Official Menu",
     "menu-title": "Our Menu",
-    "menu-subtitle": "Choose size, side dish or drink directly on any item and pre-order effortlessly via WhatsApp for pickup.",
+    "menu-subtitle": "Choose size, side dish or drink directly on any item and order via WhatsApp for pickup or delivery.",
     "tab-all": "All Categories",
     "badge-new": "NEW",
     "badge-popular": "Popular",
@@ -202,33 +221,38 @@ const i18n = {
     "pizza-extra-info": "🍕 Extra Topping: Small +0.50 € • Large +1.00 € • Jumbo +1.50 €  |  Extra Meat: Small +1.00 € • Large +1.50 € • Jumbo +2.00 € (specify in kitchen note)",
     "menu-vat": "All prices in Euro (€) incl. statutory VAT. Subject to printing errors.",
     "menu-freshly": "Everything is freshly prepared to order.",
-    "menu-pickup-only": "🛍️ Online WhatsApp orders currently for in-store pickup (Am Zimmerbach 1, 55765 Birkenfeld).",
+    "menu-pickup-only": "🛍️ In-store pickup or 🚗 Delivery (12:00 – 22:00, min. order from 16.00 €).",
     "menu-allergen-link": "ℹ️ View Additives (1–13) & Allergens (A–N)",
     "about-eyebrow": "About MC Istanbul",
     "about-title": "Pizzeria & Kebabhaus in Birkenfeld",
     "about-stat-label": "Fresh & Homemade",
     "about-p1": "At MC Istanbul in Birkenfeld we bring together freshly carved kebab (including our new roasted vegetable kebab!), stone-baked pizza in three sizes, Turkish pizza, yufka wraps, turkey schnitzel, baked pasta, grilled köfte, burgers and crisp salads.",
-    "about-p2": "Whether for lunch or dinner — pre-order effortlessly via WhatsApp and pick up your meal piping hot at Am Zimmerbach 1.",
+    "about-p2": "Whether for lunch or dinner — order effortlessly via WhatsApp for quick pickup at Am Zimmerbach 1 or straight to your door with our express delivery service.",
     "badge-fresh": "🌿 Fresh Daily",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp Pre-Order",
-    "location-eyebrow": "Visit & Pick Up",
-    "location-title": "Location & Opening Hours",
+    "badge-whatsapp": "🚗 Pickup & Delivery",
+    "location-eyebrow": "Location & Delivery",
+    "location-title": "Location, Hours & Delivery Zones",
     "location-address-label": "Address",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Phone & WhatsApp",
     "location-hours-label": "Opening Hours",
     "location-hours": "Monday – Friday: 11:00 – 22:30\nSaturday: Closed (Rest Day)\nSunday & Holidays: 12:00 – 22:30",
+    "location-delivery-hours": "🚗 Delivery Hours: 12:00 – 22:00 (except Saturday)",
+    "location-delivery-label": "Delivery Service & Fees",
     "location-directions": "🗺️ Get Directions",
     "err-name": "Please enter your name.",
     "err-phone": "Please enter your phone number.",
+    "err-town": "Please select your delivery town / area.",
+    "err-address": "Please enter your delivery address (street & house number).",
     "footer-impressum": "Legal Notice",
     "footer-datenschutz": "Privacy Policy",
     "footer-allergene": "Allergens & Additives",
     "footer-rights": "All rights reserved.",
     "cart-title": "Your Cart",
     "cart-empty": "Your cart is empty.",
-    "cart-pickup-tag": "In-Store Pickup (Am Zimmerbach 1, Birkenfeld)",
+    "cart-pickup-tag": "🛍️ In-Store Pickup — Am Zimmerbach 1, Birkenfeld",
+    "cart-delivery-tag": "🚗 Delivery (12:00 – 22:00) • Delivery fee depends on town (+2.00 – 4.00 €)",
     "cart-total": "Total",
     "cart-note-label": "Kitchen note (optional)",
     "cart-note-placeholder": "e.g. no onions, extra spicy, extra topping, garlic sauce...",
@@ -238,12 +262,28 @@ const i18n = {
     "cart-disclaimer": "Your order opens in WhatsApp and prints straight to our kitchen as soon as you press Send.",
     "checkout-title": "Complete Your Order",
     "checkout-subtitle": "Please fill in your details before continuing to WhatsApp.",
-    "checkout-err-fields": "Please fill in your name and phone number.",
+    "checkout-err-fields": "Please fill in all required fields.",
     "checkout-pickup-only-note": "Pickup: Once you tap Send in WhatsApp, your order prints directly in our kitchen and is prepared fresh.",
     "checkout-prep-note": "We will notify you on WhatsApp if needed with your pickup time.",
+    "checkout-delivery-note": "Delivery (12:00 – 22:00): Once you tap Send in WhatsApp, your order and delivery address print directly in our kitchen.",
+    "checkout-delivery-prep-note": "The delivery fee for your area is added automatically. Cash on delivery.",
     "checkout-order-type": "Order Type",
     "checkout-pickup": "🛍️ Pickup",
-    "checkout-delivery": "🚗 Delivery (by phone)",
+    "checkout-delivery": "🚗 Delivery",
+    "checkout-town": "Delivery Town / Area",
+    "checkout-town-placeholder": "Select your town...",
+    "checkout-address": "Street, House No. & Floor",
+    "checkout-address-ph": "e.g. Hauptstraße 12, 1st floor (Bell: Smith)",
+    "checkout-subtotal": "Subtotal",
+    "checkout-delivery-fee": "Delivery Fee",
+    "checkout-fee-pending": "by area (+2.00 – 4.00 €)",
+    "delivery-min-prefix": "min.",
+    "delivery-fee-suffix": "delivery fee",
+    "delivery-zone-ok": "✓ {town}: Minimum order ({min}) met • Delivery fee +{fee}",
+    "delivery-zone-warn": "⚠️ Minimum order for {town}: {min} ({missing} more needed) • Delivery fee +{fee}",
+    "delivery-zone-add-more": "← Add more items",
+    "delivery-min-err": "Minimum order for {town} is {min} (currently {current} — {missing} more needed).",
+    "delivery-closed-err": "Delivery is available from 12:00 to 22:00 (closed Saturdays).",
     "checkout-name": "Full Name",
     "checkout-name-ph": "John Doe",
     "checkout-phone": "Phone",
@@ -251,7 +291,7 @@ const i18n = {
     "checkout-confirm": "📲 Confirm & Order via WhatsApp",
     "toast-added": "added to cart",
     "toast-wa-ready": "WhatsApp opened — tap Send to submit your order!",
-    "qr-opt2": "Menu & Pre-Order",
+    "qr-opt2": "Menu & Order",
     "qr-opt2-sub": "Browse menu & order via WhatsApp",
     "qr-insta-sub": "Follow us @mcistanbul",
     "qr-opt3": "Google Review",
@@ -274,7 +314,7 @@ const i18n = {
       <h3>1. Data Controller</h3>
       <p>MC Istanbul — Pizzeria &amp; Kebabhaus, Owner A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld, Germany.</p>
       <h3>2. WhatsApp Ordering &amp; Kitchen Ticket Printing</h3>
-      <p>Orders are placed via WhatsApp. Once you send your order message in WhatsApp, your order details (name, phone number, selected dishes, kitchen note) are transmitted to our kitchen receipt printer solely to prepare your pickup order.</p>
+      <p>Orders are placed via WhatsApp. Once you send your order message in WhatsApp, your order details (name, phone number, delivery address if applicable, selected dishes, kitchen note) are transmitted to our kitchen receipt printer solely to prepare and deliver your order.</p>
       <p>WhatsApp's privacy policy applies: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Cookies &amp; Local Storage</h3>
       <p>This website only uses <code>localStorage</code> to save your language choice (DE/EN/TR). No marketing or tracking cookies are used.</p>
@@ -325,27 +365,26 @@ const i18n = {
     "nav-menu": "Menü",
     "nav-about": "Hakkımızda",
     "nav-location": "Konum",
-    "hero-pickup-pill": "Birkenfeld • WhatsApp ile Hızlı Ön Sipariş",
-    "hero-tagline": "Taze Döner & Taş Fırın Pizza.\nBirkenfeld'in Kebabhaus'u.",
-    "hero-subtext": "Ekmek arası döner, yeni sebzeli döner, yufka dürüm, 3 boy pizza (26 / 30 / 40 cm), lahmacun, şnitzel, fırın makarna, ızgara köfte, burger ve taze salatalar — WhatsApp'tan sipariş verin, beklemeden teslim alın.",
+    "hero-pickup-pill": "Birkenfeld • Gel-Al & Paket Servis",
+    "hero-tagline": "Taze Döner & Taş Fırın Pizza.",
     "hero-cta-order": "🔥 Hemen Sipariş Ver",
     "hero-cta-location": "📍 Konum & Saatler",
-    "hl-grill-title": "Döner & Taş Fırın Pizza",
+    "hl-grill-title": "Döner & Pizza",
     "hl-grill-sub": "Birkenfeld'de her gün taze",
     "hl-wa-title": "Doğrudan WhatsApp'tan",
     "hl-wa-sub": "Uygulamasız & komisyonsuz",
-    "hl-pickup-title": "Hızlı Gel-Al (Abholung)",
-    "hl-pickup-sub": "Am Zimmerbach 1 — beklemeden alın",
+    "hl-pickup-title": "Gel-Al & Paket Servis",
+    "hl-pickup-sub": "Paket servis 12:00 – 22:00",
     "mq-1": "🥙 Döner & Sebzeli Döner YENİ",
     "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
     "mq-3": "🫓 Lahmacun & Yufka Dürüm",
     "mq-4": "🥩 Hindi Şnitzel & Fırın Makarna",
     "mq-5": "🍔 Burger, Menüler & Box",
-    "mq-6": "🔥 Izgara Köfte & Tavuk Şiş",
+    "mq-6": "🚗 Paket Servis 12:00 – 22:00",
     "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
     "menu-eyebrow": "Resmi Menü",
     "menu-title": "Menümüz",
-    "menu-subtitle": "Ürün kartından boy, yan ürün veya içeceğinizi seçip gel-al (Abholung) için WhatsApp üzerinden tek tıkla sipariş verin.",
+    "menu-subtitle": "Ürün kartından boy, yan ürün veya içeceğinizi seçip Gel-Al veya Paket Servis için WhatsApp üzerinden tek tıkla sipariş verin.",
     "tab-all": "Tüm Kategoriler",
     "badge-new": "YENİ",
     "badge-popular": "Popüler",
@@ -356,33 +395,38 @@ const i18n = {
     "pizza-extra-info": "🍕 Ekstra Malzeme: Küçük +0,50 € • Büyük +1,00 € • Jumbo +1,50 €  |  Ekstra Et/Döner: Küçük +1,00 € • Büyük +1,50 € • Jumbo +2,00 € (mutfak notunda belirtebilirsiniz)",
     "menu-vat": "Tüm fiyatlar Euro (€) cinsindendir ve KDV dahildir.",
     "menu-freshly": "Tüm yemeklerimiz sipariş üzerine taze hazırlanır.",
-    "menu-pickup-only": "🛍️ Online WhatsApp siparişleri şimdilik Gel-Al (Am Zimmerbach 1, 55765 Birkenfeld) içindir.",
+    "menu-pickup-only": "🛍️ Gel-Al (Abholung) veya 🚗 Paket Servis (12:00 – 22:00, min. 16,00 €).",
     "menu-allergen-link": "ℹ️ Katkı Maddeleri (1–13) & Alerjenleri (A–N) Görüntüle",
     "about-eyebrow": "MC Istanbul Hakkında",
     "about-title": "Birkenfeld'de Pizzeria & Kebabhaus",
     "about-stat-label": "Taze & Ev Yapımı",
-    "about-p1": "Birkenfeld'deki MC Istanbul'da taze döner (ve yeni sebzeli dönerimiz!), 3 farklı boyda taş fırın pizza, lahmacun, yufka dürüm, hindi şnitzel, fırın makarna, ızgara köfte, burger ve taze salataları tek çatı altında sunuyoruz.",
-    "about-p2": "İster öğle molasında ister akşam yemeğinde — WhatsApp'tan hızlıca sipariş verin, Am Zimmerbach 1'den sıcağı sıcağına teslim alın.",
+    "about-p1": "Birkenfeld'deki MC Istanbul'da taze döner (ve sebzeli dönerimiz!), 3 farklı boyda taş fırın pizza, lahmacun, yufka dürüm, hindi şnitzel, fırın makarna, ızgara köfte, burger ve taze salataları tek çatı altında sunuyoruz.",
+    "about-p2": "İster öğle molasında ister akşam yemeğinde — WhatsApp'tan hızlıca sipariş verin; Am Zimmerbach 1'den gel-al olarak teslim alın veya adresinize getirelim.",
     "badge-fresh": "🌿 Günlük Taze Malzeme",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp Ön Sipariş",
-    "location-eyebrow": "Ziyaret & Teslim Alma",
-    "location-title": "Konum & Çalışma Saatleri",
+    "badge-whatsapp": "🚗 Gel-Al & Paket Servis",
+    "location-eyebrow": "Konum & Paket Servis",
+    "location-title": "Konum, Saatler & Teslimat Bölgeleri",
     "location-address-label": "Adres",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Telefon & WhatsApp",
     "location-hours-label": "Çalışma Saatleri",
     "location-hours": "Pazartesi – Cuma: 11:00 – 22:30\nCumartesi: Kapalı (Ruhetag)\nPazar & Resmi Tatiller: 12:00 – 22:30",
+    "location-delivery-hours": "🚗 Paket Servis Saatleri: 12:00 – 22:00 (Cumartesi hariç)",
+    "location-delivery-label": "Paket Servis & Yol Ücreti",
     "location-directions": "🗺️ Yol Tarifi Al",
     "err-name": "Lütfen adınızı ve soyadınızı girin.",
     "err-phone": "Lütfen telefon numaranızı girin.",
+    "err-town": "Lütfen teslimat bölgenizi / kasabanızı seçin.",
+    "err-address": "Lütfen teslimat adresinizi (sokak ve bina no) girin.",
     "footer-impressum": "Künye (Impressum)",
     "footer-datenschutz": "Gizlilik (Datenschutz)",
     "footer-allergene": "Alerjenler & Katkı Maddeleri",
     "footer-rights": "Tüm hakları saklıdır.",
     "cart-title": "Sepetiniz",
     "cart-empty": "Sepetiniz şu an boş.",
-    "cart-pickup-tag": "Gel-Al / Abholung (Am Zimmerbach 1)",
+    "cart-pickup-tag": "🛍️ Gel-Al (Abholung) — Am Zimmerbach 1, Birkenfeld",
+    "cart-delivery-tag": "🚗 Paket Servis (12:00 – 22:00) • Yol ücreti bölgeye göre (+2,00 – 4,00 €)",
     "cart-total": "Toplam",
     "cart-note-label": "Mutfak notu (isteğe bağlı)",
     "cart-note-placeholder": "Örn. soğansız olsun, ekstra acı, ekstra malzeme, sarımsaklı sos...",
@@ -392,12 +436,28 @@ const i18n = {
     "cart-disclaimer": "Siparişiniz WhatsApp'ta hazırlanır; gönder dediğiniz anda doğrudan mutfak yazıcımıza düşer.",
     "checkout-title": "Siparişi Tamamla",
     "checkout-subtitle": "WhatsApp'a geçmeden önce bilgilerinizi doldurun.",
-    "checkout-err-fields": "Lütfen ad soyad ve telefon numaranızı girin.",
+    "checkout-err-fields": "Lütfen tüm zorunlu alanları doldurun.",
     "checkout-pickup-only-note": "Gel-Al (Abholung): WhatsApp'ta gönder tuşuna bastığınızda siparişiniz doğrudan mutfak fişi olarak basılır ve hazırlanmaya başlar.",
     "checkout-prep-note": "Gerekirse tahmini hazırlık süresi WhatsApp üzerinden bildirilir.",
+    "checkout-delivery-note": "Paket Servis (12:00 – 22:00): WhatsApp'ta gönder tuşuna bastığınızda siparişiniz ve teslimat adresiniz doğrudan mutfak yazıcımıza düşer.",
+    "checkout-delivery-prep-note": "Seçtiğiniz bölgeye göre yol ücreti (Fahrtkosten) otomatik eklenir. Kapıda nakit ödeme.",
     "checkout-order-type": "Teslimat Türü",
     "checkout-pickup": "🛍️ Gel-Al (Abholung)",
-    "checkout-delivery": "🚗 Paket Servis (telefonla)",
+    "checkout-delivery": "🚗 Paket Servis (Lieferung)",
+    "checkout-town": "Teslimat Bölgesi / Yerleşim",
+    "checkout-town-placeholder": "Lütfen bölge / kasaba seçin...",
+    "checkout-address": "Sokak, Bina No & Kat / Zil",
+    "checkout-address-ph": "Örn. Hauptstraße 12, 1. OG (Zil: Yılmaz)",
+    "checkout-subtotal": "Ara Toplam",
+    "checkout-delivery-fee": "Yol Ücreti (Fahrtkosten)",
+    "checkout-fee-pending": "bölgeye göre (+2,00 – 4,00 €)",
+    "delivery-min-prefix": "min.",
+    "delivery-fee-suffix": "yol ücreti",
+    "delivery-zone-ok": "✓ {town}: Minimum sepet tutarı ({min}) sağlandı • Yol ücreti +{fee}",
+    "delivery-zone-warn": "⚠️ {town} için minimum tutar {min} (eksik: {missing}) • Yol ücreti +{fee}",
+    "delivery-zone-add-more": "← Menüden ürün ekle",
+    "delivery-min-err": "{town} için minimum sipariş tutarı {min} (sepetiniz {current} — {missing} daha ekleyin).",
+    "delivery-closed-err": "Paket servis saatlerimiz Cumartesi hariç her gün 12:00 – 22:00 arasındadır.",
     "checkout-name": "Ad Soyad",
     "checkout-name-ph": "Ahmet Yılmaz",
     "checkout-phone": "Telefon",
@@ -405,7 +465,7 @@ const i18n = {
     "checkout-confirm": "📲 Onayla ve WhatsApp'tan Gönder",
     "toast-added": "sepete eklendi",
     "toast-wa-ready": "WhatsApp açıldı — siparişi tamamlamak için Gönder'e basın!",
-    "qr-opt2": "Menü & Ön Sipariş",
+    "qr-opt2": "Menü & Sipariş",
     "qr-opt2-sub": "Menüyü incele ve WhatsApp'tan sipariş ver",
     "qr-insta-sub": "Bizi takip edin @mcistanbul",
     "qr-opt3": "Google Değerlendirme",
@@ -428,7 +488,7 @@ const i18n = {
       <h3>1. Veri Sorumlusu</h3>
       <p>MC Istanbul — Pizzeria &amp; Kebabhaus, A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld, Almanya.</p>
       <h3>2. WhatsApp Siparişleri ve Mutfak Fişi Aktarımı</h3>
-      <p>Siparişler WhatsApp üzerinden alınır. WhatsApp'ta sipariş mesajını gönderdiğinizde, gel-al siparişinizin hazırlanabilmesi için adınız, telefon numaranız, seçtiğiniz ürünler ve mutfak notunuz mutfak fiş yazıcımıza iletilir.</p>
+      <p>Siparişler WhatsApp üzerinden alınır. WhatsApp'ta sipariş mesajını gönderdiğinizde, siparişinizin hazırlanabilmesi ve teslim edilebilmesi için adınız, telefon numaranız, varsa teslimat adresiniz, seçtiğiniz ürünler ve mutfak notunuz mutfak fiş yazıcımıza iletilir.</p>
       <p>WhatsApp gizlilik politikası geçerlidir: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Çerezler &amp; Yerel Depolama</h3>
       <p>Bu site yalnızca dil seçiminizi (DE/EN/TR) hatırlamak için <code>localStorage</code> kullanır. Reklam veya takip çerezi kullanılmaz.</p>
@@ -493,6 +553,17 @@ const WEEKLY_SCHEDULE = {
   Sun: [12 * 60, 22 * 60 + 30]
 };
 
+// Brochure delivery hours: LIEFERZEITEN 12:00 – 22:00 Uhr (except Saturday Ruhetag)
+const DELIVERY_SCHEDULE = {
+  Mon: [12 * 60, 22 * 60],
+  Tue: [12 * 60, 22 * 60],
+  Wed: [12 * 60, 22 * 60],
+  Thu: [12 * 60, 22 * 60],
+  Fri: [12 * 60, 22 * 60],
+  Sat: null,
+  Sun: [12 * 60, 22 * 60]
+};
+
 let serverConfig = {
   restaurantName: "MC Istanbul",
   whatsappNumber: "4967829898691",
@@ -507,6 +578,8 @@ const cardSelections = new Map();
 let cart = [];
 let currentLang = "de";
 let currentCategory = "all";
+let selectedOrderType = "abholung"; // "abholung" | "lieferung"
+let selectedDeliveryTown = "";
 let checkoutRecaptchaWidgetId = null;
 
 // ─────────────────────────────────────────────
@@ -525,8 +598,14 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function t(key) {
-  return (i18n[currentLang] && i18n[currentLang][key]) || i18n.de[key] || key;
+function t(key, vars) {
+  let str = (i18n[currentLang] && i18n[currentLang][key]) || i18n.de[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return str;
 }
 
 function showToast(text, durationMs = 2800) {
@@ -627,6 +706,9 @@ function applyLang(lang) {
   renderLegalModals();
   renderMenuTabs();
   renderMenu(currentCategory);
+  renderLocationDeliveryZones();
+  populateDeliveryTownSelect();
+  syncOrderTypeUI();
   renderCart();
   updateOrderingAvailability();
 }
@@ -1088,7 +1170,177 @@ function removeFromCart(cartKey) {
 }
 
 function cartTotal() {
-  return cart.reduce((sum, c) => sum + c.unitPrice * c.quantity, 0);
+  return Number(cart.reduce((sum, c) => sum + c.unitPrice * c.quantity, 0).toFixed(2));
+}
+
+// ─────────────────────────────────────────────
+// 7B. DELIVERY ZONES (LIEFERSERVICE / FAHRTKOSTEN)
+// ─────────────────────────────────────────────
+function findDeliveryZoneForTown(townName) {
+  if (!townName) return null;
+  const zones = window.MC_DELIVERY_ZONES || [];
+  for (const zone of zones) {
+    const matched = zone.towns.find((tn) => tn.toLowerCase() === String(townName).toLowerCase());
+    if (matched) {
+      return { zone, town: matched, minOrder: Number(zone.minOrder), fee: Number(zone.fee) };
+    }
+  }
+  return null;
+}
+
+function getActiveDeliveryInfo() {
+  if (selectedOrderType !== "lieferung") return null;
+  return findDeliveryZoneForTown(selectedDeliveryTown);
+}
+
+function renderLocationDeliveryZones() {
+  const container = document.getElementById("location-delivery-zones");
+  if (!container) return;
+  const zones = window.MC_DELIVERY_ZONES || [];
+  container.innerHTML = zones
+    .map((z) => {
+      const lbl = z.label?.[currentLang] || z.label?.de || "";
+      return `
+        <div class="delivery-zone-row">
+          <div class="delivery-zone-row-head">
+            <span class="delivery-zone-badges">
+              <span class="dz-min">${escapeHtml(t("delivery-min-prefix"))} ${fmtEur(z.minOrder)}</span>
+              <span class="dz-fee">+${fmtEur(z.fee)} ${escapeHtml(t("delivery-fee-suffix"))}</span>
+            </span>
+          </div>
+          <div class="delivery-zone-towns">${escapeHtml(lbl)}: ${escapeHtml(z.towns.join(", "))}</div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function populateDeliveryTownSelect() {
+  const sel = document.getElementById("order-town");
+  if (!sel) return;
+  const zones = window.MC_DELIVERY_ZONES || [];
+  const prevVal = selectedDeliveryTown || sel.value || "";
+
+  let html = `<option value="">${escapeHtml(t("checkout-town-placeholder"))}</option>`;
+  for (const z of zones) {
+    const groupLbl = `${t("delivery-min-prefix")} ${fmtEur(z.minOrder)} • +${fmtEur(z.fee)} ${t("delivery-fee-suffix")}`;
+    html += `<optgroup label="${escapeHtml(groupLbl)}">`;
+    for (const town of z.towns) {
+      const selectedAttr = town === prevVal ? " selected" : "";
+      html += `<option value="${escapeHtml(town)}"${selectedAttr}>${escapeHtml(town)} (+${fmtEur(z.fee)} • ${escapeHtml(t("delivery-min-prefix"))} ${fmtEur(z.minOrder)})</option>`;
+    }
+    html += `</optgroup>`;
+  }
+  sel.innerHTML = html;
+  if (prevVal && findDeliveryZoneForTown(prevVal)) {
+    sel.value = prevVal;
+  }
+}
+
+function renderDeliveryZoneHint() {
+  const hintEl = document.getElementById("delivery-zone-hint");
+  if (!hintEl) return;
+
+  if (selectedOrderType !== "lieferung" || !selectedDeliveryTown) {
+    hintEl.hidden = true;
+    hintEl.innerHTML = "";
+    return;
+  }
+
+  const info = findDeliveryZoneForTown(selectedDeliveryTown);
+  if (!info) {
+    hintEl.hidden = true;
+    return;
+  }
+
+  const subtotal = cartTotal();
+  hintEl.hidden = false;
+  if (subtotal >= info.minOrder) {
+    hintEl.className = "delivery-zone-hint delivery-zone-hint--ok";
+    hintEl.textContent = t("delivery-zone-ok", {
+      town: info.town,
+      min: fmtEur(info.minOrder),
+      fee: fmtEur(info.fee)
+    });
+  } else {
+    const missing = Number((info.minOrder - subtotal).toFixed(2));
+    hintEl.className = "delivery-zone-hint delivery-zone-hint--warn";
+    hintEl.innerHTML = `
+      <span>${escapeHtml(
+        t("delivery-zone-warn", {
+          town: info.town,
+          min: fmtEur(info.minOrder),
+          missing: fmtEur(missing),
+          fee: fmtEur(info.fee)
+        })
+      )}</span>
+      <button type="button" class="zone-add-more-btn" id="zone-add-more-btn">${escapeHtml(t("delivery-zone-add-more"))}</button>
+    `;
+  }
+}
+
+function syncOrderTypeUI() {
+  const isDelivery = selectedOrderType === "lieferung";
+
+  // Sync cart drawer mode switcher
+  document.querySelectorAll(".cart-mode-btn").forEach((btn) => {
+    const active = btn.dataset.cartMode === selectedOrderType;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  // Sync cart drawer mode hint
+  const cartHint = document.getElementById("cart-mode-hint");
+  if (cartHint) {
+    const info = getActiveDeliveryInfo();
+    if (isDelivery && info) {
+      cartHint.textContent = `🚗 ${info.town} (+${fmtEur(info.fee)} • ${t("delivery-min-prefix")} ${fmtEur(info.minOrder)})`;
+    } else {
+      cartHint.textContent = isDelivery ? t("cart-delivery-tag") : t("cart-pickup-tag");
+    }
+  }
+
+  // Sync checkout radio controls
+  const radioAbholung = document.getElementById("type-abholung");
+  const radioLieferung = document.getElementById("type-lieferung");
+  if (radioAbholung) radioAbholung.checked = !isDelivery;
+  if (radioLieferung) radioLieferung.checked = isDelivery;
+
+  // Toggle delivery fields & native required constraints
+  const fieldsBox = document.getElementById("delivery-fields");
+  const townEl = document.getElementById("order-town");
+  const addrEl = document.getElementById("order-address");
+  if (fieldsBox) fieldsBox.hidden = !isDelivery;
+  if (townEl) {
+    townEl.required = isDelivery;
+    if (!isDelivery) {
+      townEl.classList.remove("user-invalid-fallback");
+      townEl.setAttribute("aria-invalid", "false");
+    }
+  }
+  if (addrEl) {
+    addrEl.required = isDelivery;
+    if (!isDelivery) {
+      addrEl.classList.remove("user-invalid-fallback");
+      addrEl.setAttribute("aria-invalid", "false");
+    }
+  }
+
+  // Update checkout info banners
+  const modeNote = document.getElementById("checkout-mode-note");
+  const prepNote = document.getElementById("checkout-prep-note");
+  if (modeNote) modeNote.textContent = isDelivery ? t("checkout-delivery-note") : t("checkout-pickup-only-note");
+  if (prepNote) prepNote.textContent = isDelivery ? t("checkout-delivery-prep-note") : t("checkout-prep-note");
+
+  renderDeliveryZoneHint();
+  renderCheckoutSummary();
+}
+
+function setOrderType(mode) {
+  selectedOrderType = mode === "lieferung" ? "lieferung" : "abholung";
+  document.getElementById("checkout-error-banner")?.setAttribute("hidden", "");
+  syncOrderTypeUI();
+  renderCart();
 }
 
 function updateCartBadge() {
@@ -1116,7 +1368,20 @@ function renderCart() {
 
   emptyMsg.hidden = true;
   footerEl.hidden = false;
-  totalEl.textContent = fmtEur(cartTotal());
+
+  const subtotal = cartTotal();
+  const deliveryInfo = getActiveDeliveryInfo();
+  const grandTotal = deliveryInfo ? Number((subtotal + deliveryInfo.fee).toFixed(2)) : subtotal;
+  totalEl.textContent = fmtEur(grandTotal);
+
+  const cartHint = document.getElementById("cart-mode-hint");
+  if (cartHint) {
+    if (selectedOrderType === "lieferung" && deliveryInfo) {
+      cartHint.textContent = `🚗 ${deliveryInfo.town} (+${fmtEur(deliveryInfo.fee)} • ${t("delivery-min-prefix")} ${fmtEur(deliveryInfo.minOrder)})`;
+    } else {
+      cartHint.textContent = selectedOrderType === "lieferung" ? t("cart-delivery-tag") : t("cart-pickup-tag");
+    }
+  }
 
   for (const entry of cart) {
     const catMeta = getCategoryMeta(entry.item.category);
@@ -1159,7 +1424,7 @@ function closeCart() {
 // ─────────────────────────────────────────────
 // 8. ORDERING HOURS (Europe/Berlin)
 // ─────────────────────────────────────────────
-function isOrderingOpen() {
+function isOrderingOpen(mode = "abholung") {
   if (serverConfig.allowOrdersAnytime) return true;
   try {
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -1172,7 +1437,8 @@ function isOrderingOpen() {
     const get = (type) => parts.find((p) => p.type === type)?.value || "";
     const day = get("weekday");
     const minutes = (parseInt(get("hour"), 10) % 24) * 60 + (parseInt(get("minute"), 10) || 0);
-    const range = WEEKLY_SCHEDULE[day];
+    const schedule = mode === "lieferung" ? DELIVERY_SCHEDULE : WEEKLY_SCHEDULE;
+    const range = schedule[day];
     if (!range) return false;
     return minutes >= range[0] && minutes < range[1];
   } catch {
@@ -1181,11 +1447,9 @@ function isOrderingOpen() {
 }
 
 function updateOrderingAvailability() {
-  const open = isOrderingOpen();
-  ["checkout-btn", "checkout-confirm-btn"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.disabled = !open;
-  });
+  const open = isOrderingOpen("abholung");
+  const checkoutBtn = document.getElementById("checkout-btn");
+  if (checkoutBtn) checkoutBtn.disabled = !open;
   const banner = document.getElementById("cart-closed-banner");
   if (banner) banner.hidden = open;
   return open;
@@ -1240,27 +1504,66 @@ function initNativeDialogs() {
 function renderCheckoutSummary() {
   const summaryEl = document.getElementById("checkout-summary");
   if (!summaryEl) return;
+
+  const subtotal = cartTotal();
+  const isDelivery = selectedOrderType === "lieferung";
+  const deliveryInfo = getActiveDeliveryInfo();
+  const fee = deliveryInfo ? deliveryInfo.fee : 0;
+  const grandTotal = Number((subtotal + fee).toFixed(2));
+
+  const itemsHtml = cart
+    .map((entry) => {
+      const title = formatCartEntryTitle(entry, currentLang);
+      return `<div class="checkout-summary-row">
+        <span>${entry.quantity}x ${escapeHtml(title)}</span>
+        <span>${fmtEur(entry.unitPrice * entry.quantity)}</span>
+      </div>`;
+    })
+    .join("");
+
+  let deliveryBreakdownHtml = "";
+  if (isDelivery) {
+    const feeLabel = deliveryInfo
+      ? `${t("checkout-delivery-fee")} (${deliveryInfo.town})`
+      : t("checkout-delivery-fee");
+    const feeValue = deliveryInfo ? `+${fmtEur(deliveryInfo.fee)}` : t("checkout-fee-pending");
+    deliveryBreakdownHtml = `
+      <div class="checkout-summary-subrow">
+        <span>${escapeHtml(t("checkout-subtotal"))}</span>
+        <span>${fmtEur(subtotal)}</span>
+      </div>
+      <div class="checkout-summary-fee">
+        <span>🚗 ${escapeHtml(feeLabel)}</span>
+        <span>${escapeHtml(feeValue)}</span>
+      </div>
+    `;
+  }
+
   summaryEl.innerHTML =
-    cart
-      .map((entry) => {
-        const title = formatCartEntryTitle(entry, currentLang);
-        return `<div class="checkout-summary-row">
-          <span>${entry.quantity}x ${escapeHtml(title)}</span>
-          <span>${fmtEur(entry.unitPrice * entry.quantity)}</span>
-        </div>`;
-      })
-      .join("") +
+    itemsHtml +
+    deliveryBreakdownHtml +
     `<div class="checkout-summary-total">
       <span>${escapeHtml(t("cart-total").toUpperCase())}</span>
-      <strong>${fmtEur(cartTotal())}</strong>
+      <strong>${fmtEur(grandTotal)}</strong>
     </div>`;
+}
+
+function showCheckoutError(msg) {
+  const banner = document.getElementById("checkout-error-banner");
+  const textEl = document.getElementById("checkout-error-text");
+  if (textEl) textEl.textContent = msg;
+  if (banner) {
+    banner.removeAttribute("hidden");
+    banner.focus();
+  }
 }
 
 function openCheckoutDialog() {
   if (cart.length === 0 || !updateOrderingAvailability()) return;
-  renderCheckoutSummary();
-  const form = document.getElementById("checkout-verify-form");
-  if (form) form.reset();
+
+  populateDeliveryTownSelect();
+  syncOrderTypeUI();
+
   document.getElementById("checkout-error-banner")?.setAttribute("hidden", "");
   document.getElementById("captcha-error")?.setAttribute("hidden", "");
 
@@ -1275,15 +1578,28 @@ function openCheckoutDialog() {
   openDialog("checkout-dialog");
 }
 
-function buildFallbackWhatsAppUrl(name, phone, note) {
+function buildFallbackWhatsAppUrl({ name, phone, note, orderType, deliveryTown, deliveryAddress, deliveryFee }) {
+  const isDelivery = orderType === "lieferung";
+  const subtotal = cartTotal();
+  const fee = isDelivery ? Number(deliveryFee || 0) : 0;
+  const total = Number((subtotal + fee).toFixed(2));
+
   let msg = `*${serverConfig.restaurantName} Bestellung*\n`;
   msg += `-------------------\n`;
   cart.forEach((entry) => {
     msg += `${entry.quantity}x ${formatGermanReceiptTitle(entry)} - ${fmtEur(entry.unitPrice * entry.quantity)}\n`;
   });
   msg += `-------------------\n`;
-  msg += `*GESAMT: ${fmtEur(cartTotal())}*\n`;
-  msg += `Art: Abholung\n`;
+  if (isDelivery && fee > 0) {
+    msg += `Zwischensumme: ${fmtEur(subtotal)}\n`;
+    msg += `Fahrtkosten${deliveryTown ? ` (${deliveryTown})` : ""}: ${fmtEur(fee)}\n`;
+  }
+  msg += `*GESAMT: ${fmtEur(total)}*\n`;
+  msg += `Art: ${isDelivery ? "Lieferung" : "Abholung"}\n`;
+  if (isDelivery) {
+    if (deliveryTown) msg += `Ort: ${deliveryTown}\n`;
+    if (deliveryAddress) msg += `Adresse: ${deliveryAddress.replace(/\r?\n+/g, ", ")}\n`;
+  }
   msg += `Kunde: ${name}\n`;
   msg += `Telefon: ${phone}\n`;
   if (note) msg += `\nAnmerkung: ${note}`;
@@ -1292,7 +1608,6 @@ function buildFallbackWhatsAppUrl(name, phone, note) {
 
 async function handleCheckoutSubmit(e) {
   e.preventDefault();
-  if (!updateOrderingAvailability()) return;
 
   const form = e.currentTarget;
   const banner = document.getElementById("checkout-error-banner");
@@ -1300,12 +1615,53 @@ async function handleCheckoutSubmit(e) {
   banner?.setAttribute("hidden", "");
   captchaErr?.setAttribute("hidden", "");
 
+  const isDelivery = selectedOrderType === "lieferung";
+  if (!isOrderingOpen(selectedOrderType)) {
+    showCheckoutError(isDelivery ? t("delivery-closed-err") : t("cart-closed-note"));
+    return;
+  }
+
   if (!form.checkValidity()) {
     form.reportValidity();
-    banner?.removeAttribute("hidden");
+    showCheckoutError(t("checkout-err-fields"));
     const firstInvalid = form.querySelector(":invalid");
     firstInvalid?.focus();
     return;
+  }
+
+  let deliveryTown = "";
+  let deliveryAddress = "";
+  let deliveryFee = 0;
+
+  if (isDelivery) {
+    deliveryTown = (document.getElementById("order-town")?.value || "").trim();
+    deliveryAddress = (document.getElementById("order-address")?.value || "").trim();
+    const zoneInfo = findDeliveryZoneForTown(deliveryTown);
+    if (!zoneInfo) {
+      showCheckoutError(t("err-town"));
+      document.getElementById("order-town")?.focus();
+      return;
+    }
+    if (deliveryAddress.length < 4) {
+      showCheckoutError(t("err-address"));
+      document.getElementById("order-address")?.focus();
+      return;
+    }
+    const subtotal = cartTotal();
+    if (subtotal < zoneInfo.minOrder) {
+      const missing = Number((zoneInfo.minOrder - subtotal).toFixed(2));
+      showCheckoutError(
+        t("delivery-min-err", {
+          town: zoneInfo.town,
+          min: fmtEur(zoneInfo.minOrder),
+          current: fmtEur(subtotal),
+          missing: fmtEur(missing)
+        })
+      );
+      return;
+    }
+    deliveryTown = zoneInfo.town;
+    deliveryFee = zoneInfo.fee;
   }
 
   if (serverConfig.recaptchaSiteKey && typeof grecaptcha !== "undefined") {
@@ -1325,8 +1681,17 @@ async function handleCheckoutSubmit(e) {
   const waWin = window.open("about:blank", "_blank");
   if (waWin) waWin.opener = null;
 
-  let targetUrl = buildFallbackWhatsAppUrl(name, phone, note);
+  let targetUrl = buildFallbackWhatsAppUrl({
+    name,
+    phone,
+    note,
+    orderType: selectedOrderType,
+    deliveryTown,
+    deliveryAddress,
+    deliveryFee
+  });
   let createdOrderNo = null;
+  let serverRejectedMsg = null;
 
   try {
     const controller = new AbortController();
@@ -1336,6 +1701,9 @@ async function handleCheckoutSubmit(e) {
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
       body: JSON.stringify({
+        orderType: selectedOrderType,
+        deliveryTown,
+        deliveryAddress,
         name,
         phone,
         phoneRaw: phone,
@@ -1353,11 +1721,22 @@ async function handleCheckoutSubmit(e) {
       const data = await resp.json();
       if (data.waUrl) targetUrl = data.waUrl;
       createdOrderNo = data.orderNumber || null;
+    } else if (resp.status === 400) {
+      const errData = await resp.json().catch(() => ({}));
+      serverRejectedMsg = errData.error || t("checkout-err-fields");
     }
   } catch {
     // Graceful client-side fallback if server is cold-starting
   } finally {
     confirmBtn.disabled = false;
+  }
+
+  if (serverRejectedMsg) {
+    if (waWin && !waWin.closed) {
+      try { waWin.close(); } catch {}
+    }
+    showCheckoutError(serverRejectedMsg);
+    return;
   }
 
   closeDialog("checkout-dialog");
@@ -1557,7 +1936,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeCart();
   });
 
-  // Checkout
+  // Checkout & Delivery mode bindings
+  document.querySelectorAll(".cart-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setOrderType(btn.dataset.cartMode));
+  });
+  document.querySelectorAll('input[name="orderType"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) setOrderType(radio.value);
+    });
+  });
+  document.getElementById("order-town")?.addEventListener("change", (e) => {
+    selectedDeliveryTown = e.target.value || "";
+    document.getElementById("checkout-error-banner")?.setAttribute("hidden", "");
+    renderDeliveryZoneHint();
+    renderCheckoutSummary();
+    renderCart();
+  });
+  document.getElementById("delivery-zone-hint")?.addEventListener("click", (e) => {
+    if (e.target.closest("#zone-add-more-btn")) {
+      closeDialog("checkout-dialog");
+      closeCart();
+      document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
   document.getElementById("checkout-btn")?.addEventListener("click", openCheckoutDialog);
   document.getElementById("checkout-verify-form")?.addEventListener("submit", handleCheckoutSubmit);
 

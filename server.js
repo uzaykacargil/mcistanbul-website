@@ -19,6 +19,7 @@ const {
   sendAutoReply
 } = require("./lib/whatsapp");
 const { sendToLanPrinter } = require("./lib/lan-printer");
+const { resolveDeliveryTown } = require("./lib/delivery");
 
 // ─────────────────────────────────────────────
 // 1. Minimal .env Loader (zero dependencies)
@@ -323,7 +324,20 @@ function formatEurDE(num) {
   return Number(num || 0).toFixed(2).replace(".", ",") + " €";
 }
 
-function buildOrderWhatsAppText({ orderNumber, items, total, customerName, customerPhone, note }) {
+function buildOrderWhatsAppText({
+  orderNumber,
+  items,
+  subtotal,
+  deliveryFee = 0,
+  total,
+  orderType = "Abholung",
+  deliveryTown = "",
+  deliveryAddress = "",
+  customerName,
+  customerPhone,
+  note
+}) {
+  const isDelivery = orderType === "Lieferung";
   let msg = `*${CONFIG.restaurantName} Bestellung*\n`;
   msg += `Bestell-Nr: #${orderNumber}\n`;
   msg += `-------------------\n`;
@@ -333,8 +347,16 @@ function buildOrderWhatsAppText({ orderNumber, items, total, customerName, custo
     msg += `${qty}x ${item.name} - ${formatEurDE(lineTotal)}\n`;
   }
   msg += `-------------------\n`;
+  if (isDelivery && deliveryFee > 0) {
+    if (subtotal > 0) msg += `Zwischensumme: ${formatEurDE(subtotal)}\n`;
+    msg += `Fahrtkosten${deliveryTown ? ` (${deliveryTown})` : ""}: ${formatEurDE(deliveryFee)}\n`;
+  }
   msg += `*GESAMT: ${formatEurDE(total)}*\n`;
-  msg += `Art: Abholung\n`;
+  msg += `Art: ${isDelivery ? "Lieferung" : "Abholung"}\n`;
+  if (isDelivery) {
+    if (deliveryTown) msg += `Ort: ${deliveryTown}\n`;
+    if (deliveryAddress) msg += `Adresse: ${deliveryAddress.replace(/\r?\n+/g, ", ")}\n`;
+  }
   msg += `Kunde: ${customerName}\n`;
   msg += `Telefon: ${customerPhone}\n`;
   if (note) {
@@ -455,7 +477,7 @@ const server = http.createServer(async (req, res) => {
         email: CONFIG.restaurantEmail,
         allowOrdersAnytime: CONFIG.allowOrdersAnytime,
         recaptchaSiteKey: CONFIG.recaptchaSiteKey,
-        deliveryMode: "abholung_only"
+        deliveryMode: "both"
       });
     }
 
@@ -468,6 +490,7 @@ const server = http.createServer(async (req, res) => {
       const customerName = String(json.name || "").trim().slice(0, 120);
       const customerPhone = String(json.phone || "").trim().slice(0, 40);
       const note = String(json.note || "").trim().slice(0, 400);
+      const isDelivery = String(json.orderType || "abholung").toLowerCase() === "lieferung";
 
       if (!customerName || !customerPhone) {
         return sendJson(res, 400, { error: "Name und Telefon sind erforderlich." });
@@ -478,17 +501,49 @@ const server = http.createServer(async (req, res) => {
         const unitPrice = Math.max(0, Number(it.price) || 0);
         return {
           id: it.id,
-          name: String(it.name || "").trim().slice(0, 120),
+          name: String(it.name || "").trim().slice(0, 160),
           quantity: qty,
           unitPrice,
           lineTotal: Number((unitPrice * qty).toFixed(2))
         };
       });
-      const total = Number(items.reduce((sum, i) => sum + i.lineTotal, 0).toFixed(2));
+      const subtotal = Number(items.reduce((sum, i) => sum + i.lineTotal, 0).toFixed(2));
+
+      let orderType = "Abholung";
+      let deliveryTown = "";
+      let deliveryAddress = "";
+      let deliveryFee = 0;
+
+      if (isDelivery) {
+        orderType = "Lieferung";
+        const rawTown = String(json.deliveryTown || "").trim();
+        deliveryAddress = String(json.deliveryAddress || "").trim().slice(0, 240);
+        const zoneInfo = resolveDeliveryTown(rawTown);
+        if (!zoneInfo) {
+          return sendJson(res, 400, { error: "Bitte wählen Sie ein gültiges Liefergebiet aus." });
+        }
+        if (!deliveryAddress) {
+          return sendJson(res, 400, { error: "Bitte geben Sie Ihre Straße und Hausnummer ein." });
+        }
+        if (subtotal + 1e-6 < zoneInfo.minOrder) {
+          return sendJson(res, 400, {
+            error: `Mindestbestellwert für ${zoneInfo.town}: ${formatEurDE(zoneInfo.minOrder)} (aktuell ${formatEurDE(subtotal)}).`
+          });
+        }
+        deliveryTown = zoneInfo.town;
+        deliveryFee = zoneInfo.fee;
+      }
+
+      const total = Number((subtotal + deliveryFee).toFixed(2));
 
       const draft = store.createWebDraft({
         items,
+        subtotal,
+        deliveryFee,
         total,
+        orderType,
+        deliveryTown,
+        deliveryAddress,
         customerName,
         customerPhone,
         note,
@@ -498,7 +553,12 @@ const server = http.createServer(async (req, res) => {
       const message = buildOrderWhatsAppText({
         orderNumber: draft.orderNumber,
         items,
+        subtotal,
+        deliveryFee,
         total,
+        orderType,
+        deliveryTown,
+        deliveryAddress,
         customerName,
         customerPhone,
         note
