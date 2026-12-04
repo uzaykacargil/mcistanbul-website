@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -199,15 +199,15 @@
       <!-- Category Tabs (populated dynamically from menu-data.js) -->
       <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Speisekarte Kategorien"></div>
 
-      <!-- Menu Grid -->
-      <div class="menu-grid" id="menu-grid"></div>
+      <!-- Menu Catalog (Category Banners + Dishes) -->
+      <div class="menu-catalog" id="menu-grid"></div>
 
       <!-- Menu Info Footer -->
       <div class="menu-info-footer">
         <p data-i18n="menu-vat">Alle Preise in Euro (€) inkl. gesetzl. MwSt.</p>
         <p data-i18n="menu-freshly">Alles wird frisch auf Bestellung zubereitet.</p>
         <p data-i18n="menu-pickup-only">🛍️ Aktuell nur Selbstabholung (Abholung im Laden).</p>
-        <p class="menu-placeholder-notice" data-i18n="menu-placeholder-notice">ℹ️ Hinweis: Aktuelle Speisekarte enthält Platzhalter-Produkte &amp; -Bilder — endgültiges Menü folgt in Kürze.</p>
+        <p><button type="button" class="link-btn" id="open-allergene-inline" data-i18n="menu-allergen-link">ℹ️ Zusatzstoffe (1–13) &amp; Allergene (A–N) anzeigen</button></p>
       </div>
     </div>
   </section>
@@ -216,12 +216,8 @@
   <section class="section about-section" id="about">
     <div class="container about-grid">
       <div class="about-visual animate-fade-up">
-        <div class="about-frame about-frame-main">
-          <div class="about-frame-inner">
-            <span class="about-frame-icon" aria-hidden="true">🔥</span>
-            <strong data-i18n="about-photo-main">Restaurant &amp; Grill Foto</strong>
-            <span data-i18n="about-photo-hint">Platzhalter — echtes Foto folgt</span>
-          </div>
+        <div class="about-frame about-frame-main about-frame-photo">
+          <img src="images/categories/grill.jpg" alt="MC Istanbul Grillspezialitäten &amp; Drehspieß" width="1200" height="670" loading="lazy" />
         </div>
         <div class="about-stat-badge">
           <strong>100%</strong>
@@ -507,33 +503,14 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
     <div class="legal-content" id="datenschutz-content"></div>
   </dialog>
 
-  <!-- ========== ALLERGENE NATIVE DIALOG ========== -->
+  <!-- ========== ALLERGENE & ZUSATZSTOFFE NATIVE DIALOG ========== -->
   <dialog class="native-dialog legal-dialog" id="allergene-dialog" closedby="any" aria-labelledby="allergene-title">
     <button type="button" class="modal-close" data-close-dialog="allergene-dialog" aria-label="Schließen">✕</button>
-    <h2 id="allergene-title" data-i18n="allergen-title">Allergene &amp; Zusatzhinweise (EU 1169/2011)</h2>
-    <div class="legal-content">
-      <p data-i18n="allergen-intro">Allergene sind gemäß EU-Lebensmittelinformationsverordnung (1169/2011) gekennzeichnet:</p>
-      <div class="allergen-table">
-        <div class="allergen-row"><span class="allergen-code">A</span><span data-i18n="allergen-A">Glutenhaltiges Getreide (Weizen, Gerste, Roggen)</span></div>
-        <div class="allergen-row"><span class="allergen-code">B</span><span data-i18n="allergen-B">Krebstiere</span></div>
-        <div class="allergen-row"><span class="allergen-code">C</span><span data-i18n="allergen-C">Eier</span></div>
-        <div class="allergen-row"><span class="allergen-code">D</span><span data-i18n="allergen-D">Fisch</span></div>
-        <div class="allergen-row"><span class="allergen-code">E</span><span data-i18n="allergen-E">Erdnüsse</span></div>
-        <div class="allergen-row"><span class="allergen-code">F</span><span data-i18n="allergen-F">Sojabohnen</span></div>
-        <div class="allergen-row"><span class="allergen-code">G</span><span data-i18n="allergen-G">Milch / Laktose</span></div>
-        <div class="allergen-row"><span class="allergen-code">H</span><span data-i18n="allergen-H">Schalenfrüchte (z. B. Pistazien, Haselnüsse)</span></div>
-        <div class="allergen-row"><span class="allergen-code">I</span><span data-i18n="allergen-I">Sellerie</span></div>
-        <div class="allergen-row"><span class="allergen-code">J</span><span data-i18n="allergen-J">Senf</span></div>
-        <div class="allergen-row"><span class="allergen-code">K</span><span data-i18n="allergen-K">Sesamsamen</span></div>
-        <div class="allergen-row"><span class="allergen-code">L</span><span data-i18n="allergen-L">Schwefeldioxid / Sulfite</span></div>
-        <div class="allergen-row"><span class="allergen-code">M</span><span data-i18n="allergen-M">Lupinen</span></div>
-        <div class="allergen-row"><span class="allergen-code">N</span><span data-i18n="allergen-N">Weichtiere</span></div>
-      </div>
-      <p class="legal-note" data-i18n="allergen-note">⚠️ Bei Allergien oder Unverträglichkeiten informieren Sie uns bitte vor der Bestellung.</p>
-    </div>
+    <h2 id="allergene-title" data-i18n="allergen-title">Allergene &amp; Zusatzstoffe</h2>
+    <div class="legal-content" id="allergene-content"></div>
   </dialog>
 
-  <script src="menu-data.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="menu-data.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

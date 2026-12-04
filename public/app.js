@@ -1,5 +1,7 @@
 /* ============================================================
    MC ISTANBUL — Frontend Application (DE / EN / TR)
+   Supports 14 Category Photo Banners, Multi-Size Pizzas & Kebabs,
+   Side/Drink/Dressing Choices, +Weichkäse Extras & Exact Allergens
    ============================================================ */
 
 "use strict";
@@ -13,9 +15,9 @@ const i18n = {
     "nav-menu": "Speisekarte",
     "nav-about": "Über uns",
     "nav-location": "Standort",
-    "hero-pickup-pill": "Birkenfeld • Nur Selbstabholung per WhatsApp",
+    "hero-pickup-pill": "Birkenfeld • Schnell per WhatsApp vorbestellen",
     "hero-tagline": "Frisch vom Drehspieß & aus dem Steinofen.\nIhr Kebabhaus in Birkenfeld.",
-    "hero-subtext": "Drehspieß-Sandwiches, Yufka, knusprige Pizza, Türkische Pizza, Köfte, Burger & Salate — bequem per WhatsApp vorbestellen und direkt abholen.",
+    "hero-subtext": "Drehspieß-Sandwiches, Gemüse-Drehspieß, Yufka, knusprige Pizza (26 / 30 / 40 cm), Türkische Pizza, Schnitzel, Pasta, Köfte, Burger & Salate — bequem per WhatsApp bestellen und heiß abholen.",
     "hero-cta-order": "🔥 Jetzt Bestellen",
     "hero-cta-location": "📍 Standort & Zeiten",
     "hl-grill-title": "Drehspieß & Steinofen-Pizza",
@@ -24,57 +26,56 @@ const i18n = {
     "hl-wa-sub": "Ohne App & ohne Gebühren",
     "hl-pickup-title": "Schnelle Abholung",
     "hl-pickup-sub": "Am Zimmerbach 1 — ohne Wartezeit",
-    "mq-1": "🥙 Drehspieß & Yufka",
-    "mq-2": "🍕 Frische Steinofen-Pizza",
-    "mq-3": "🫓 Türkische Pizza (Lahmacun)",
-    "mq-4": "🧆 Falafel, Köfte & Boxes",
-    "mq-5": "🍔 Burger & Schnitzel",
-    "mq-6": "🥗 Pasta & Frische Salate",
-    "mq-7": "🛍️ Nur Abholung • Birkenfeld",
-    "menu-eyebrow": "Pizzeria & Kebabhaus",
-    "menu-title": "Speisekarte",
-    "menu-subtitle": "Wählen Sie Ihre Lieblingsgerichte und bestellen Sie bequem per WhatsApp zur Abholung in Birkenfeld.",
-    "tab-all": "Alle",
-    "placeholder-tag": "Platzhalter • Foto folgt",
+    "mq-1": "🥙 Drehspieß & Gemüse-Döner NEU",
+    "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
+    "mq-3": "🫓 Türkische Pizza & Yufka",
+    "mq-4": "🥩 Putenschnitzel & Pasta al Forno",
+    "mq-5": "🍔 Burger, Spar-Menüs & Boxes",
+    "mq-6": "🔥 Köfte & Hähnchenspieß",
+    "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
+    "menu-eyebrow": "Offizielle Speisekarte",
+    "menu-title": "Unsere Speisekarte",
+    "menu-subtitle": "Wählen Sie Größe, Beilage oder Getränk direkt beim Gericht und bestellen Sie bequem per WhatsApp zur Abholung.",
+    "tab-all": "Alle Kategorien",
+    "badge-new": "NEU",
     "badge-popular": "Beliebt",
     "badge-spicy": "🌶️ Scharf",
     "badge-vegan": "🌱 Vegan",
     "badge-vegetarian": "🧀 Vegetarisch",
-    "allergens-prefix": "Allergene",
-    "menu-vat": "Alle Preise in Euro (€) inkl. gesetzl. MwSt.",
+    "allergens-prefix": "Allergene/Zusatzst.",
+    "pizza-extra-info": "🍕 Extra Belag: Klein +0,50 € • Groß +1,00 € • Jumbo +1,50 €  |  Extra Fleischbelag: Klein +1,00 € • Groß +1,50 € • Jumbo +2,00 € (bitte im Küchenhinweis angeben)",
+    "menu-vat": "Alle Preise in Euro (€) inkl. gesetzl. MwSt. Vorbehaltlich Druck- & Schreibfehler.",
     "menu-freshly": "Alles wird frisch auf Bestellung zubereitet.",
-    "menu-pickup-only": "🛍️ Aktuell nur Selbstabholung (Am Zimmerbach 1, Birkenfeld).",
-    "menu-placeholder-notice": "ℹ️ Hinweis: Aktuelle Speisekarte enthält Platzhalter-Produkte & -Bilder — endgültiges Menü folgt in Kürze.",
+    "menu-pickup-only": "🛍️ Online-Bestellung aktuell zur Selbstabholung (Am Zimmerbach 1, 55765 Birkenfeld).",
+    "menu-allergen-link": "ℹ️ Zusatzstoffe (1–13) & Allergene (A–N) anzeigen",
     "about-eyebrow": "Über MC Istanbul",
     "about-title": "Pizzeria & Kebabhaus in Birkenfeld",
-    "about-photo-main": "MC Istanbul Restaurant & Küche",
-    "about-photo-hint": "Platzhalter — echtes Foto folgt",
     "about-stat-label": "Frisch & Hausgemacht",
-    "about-p1": "Bei MC Istanbul in Birkenfeld genießen Sie saftigen Drehspieß, knusprige Pizza, Türkische Pizza, hausgemachte Köfte, Burger und frische Salate unter einem Dach.",
+    "about-p1": "Bei MC Istanbul in Birkenfeld genießen Sie saftigen Drehspieß (jetzt auch als Gemüse-Drehspieß!), knusprige Pizza in drei Größen, Türkische Pizza, Yufka, Schnitzel, Pasta al Forno, hausgemachte Köfte, Burger und frische Salate.",
     "about-p2": "Ob in der Mittagspause oder am Abend — bestellen Sie einfach per WhatsApp vor und holen Sie Ihre Speisen heiß und frisch bei uns Am Zimmerbach 1 ab.",
     "badge-fresh": "🌿 Tägliche Frische",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp-Abholung",
+    "badge-whatsapp": "📲 WhatsApp-Vorbestellung",
     "location-eyebrow": "Besuchen & Abholen",
     "location-title": "Standort & Öffnungszeiten",
     "location-address-label": "Adresse",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Telefon & WhatsApp",
     "location-hours-label": "Öffnungszeiten",
-    "location-hours": "Montag: 11:00 – 22:30 Uhr\nDienstag: 11:00 – 22:30 Uhr\nMittwoch: 11:00 – 22:30 Uhr\nDonnerstag: 11:00 – 22:30 Uhr\nFreitag: 11:00 – 22:30 Uhr\nSamstag: Ruhetag (Geschlossen)\nSonntag & Feiertage: 12:00 – 22:30 Uhr",
+    "location-hours": "Montag – Freitag: 11:00 – 22:30 Uhr\nSamstag: Ruhetag (Geschlossen)\nSonntag & Feiertage: 12:00 – 22:30 Uhr",
     "location-directions": "🗺️ Route berechnen",
     "err-name": "Bitte geben Sie Ihren Namen ein.",
     "err-phone": "Bitte geben Sie Ihre Telefonnummer ein.",
     "footer-impressum": "Impressum",
     "footer-datenschutz": "Datenschutz",
-    "footer-allergene": "Allergene",
+    "footer-allergene": "Allergene & Zusatzstoffe",
     "footer-rights": "Alle Rechte vorbehalten.",
     "cart-title": "Ihr Warenkorb",
     "cart-empty": "Ihr Warenkorb ist leer.",
-    "cart-pickup-tag": "Nur Selbstabholung (Abholung im Laden)",
+    "cart-pickup-tag": "Selbstabholung (Am Zimmerbach 1, Birkenfeld)",
     "cart-total": "Gesamt",
     "cart-note-label": "Anmerkung für die Küche (optional)",
-    "cart-note-placeholder": "Z.B. ohne Zwiebeln, extra scharf, Knoblauchsoße...",
+    "cart-note-placeholder": "Z.B. ohne Zwiebeln, scharf, Extra Belag, Knoblauchsoße...",
     "cart-closed-note": "Aktuell außerhalb der Bestellzeiten. Bitte versuchen Sie es während unserer Öffnungszeiten erneut.",
     "cart-checkout": "📲 Per WhatsApp bestellen",
     "cart-max-note": "Für größere Bestellungen bitte anrufen.",
@@ -82,11 +83,11 @@ const i18n = {
     "checkout-title": "Bestellung abschließen",
     "checkout-subtitle": "Bitte füllen Sie Ihre Daten aus, bevor Sie zu WhatsApp weitergeleitet werden.",
     "checkout-err-fields": "Bitte füllen Sie Name und Telefonnummer aus.",
-    "checkout-pickup-only-note": "Nur Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.",
-    "checkout-prep-note": "Die voraussichtliche Abholzeit teilen wir Ihnen im Anschluss per WhatsApp mit.",
+    "checkout-pickup-only-note": "Selbstabholung: Ihre Bestellung wird nach dem Absenden in WhatsApp direkt in unserer Küche gedruckt und frisch vorbereitet.",
+    "checkout-prep-note": "Die voraussichtliche Abholzeit teilen wir Ihnen bei Bedarf kurz per WhatsApp mit.",
     "checkout-order-type": "Art der Bestellung",
     "checkout-pickup": "🛍️ Abholung",
-    "checkout-delivery": "🚗 Lieferung (bald)",
+    "checkout-delivery": "🚗 Lieferung (telefonisch)",
     "checkout-name": "Vor- und Nachname",
     "checkout-name-ph": "Max Mustermann",
     "checkout-phone": "Telefon",
@@ -94,50 +95,74 @@ const i18n = {
     "checkout-confirm": "📲 Bestätigen & via WhatsApp bestellen",
     "toast-added": "zum Warenkorb hinzugefügt",
     "toast-wa-ready": "WhatsApp geöffnet — bitte dort auf Senden tippen!",
-    "qr-opt2": "Speisekarte & Abholung",
+    "qr-opt2": "Speisekarte & Vorbestellung",
     "qr-opt2-sub": "Menü ansehen & per WhatsApp bestellen",
     "qr-insta-sub": "Folgen Sie uns @mcistanbul",
     "qr-opt3": "Google Bewertung",
     "qr-opt3-sub": "Bewerten Sie uns auf Google",
     "impressum-title": "Impressum",
     "datenschutz-title": "Datenschutzerklärung",
-    "allergen-title": "Allergene & Zusatzhinweise (EU 1169/2011)",
-    "allergen-intro": "Allergene sind gemäß EU-Lebensmittelinformationsverordnung (1169/2011) gekennzeichnet:",
-    "allergen-A": "Glutenhaltiges Getreide (Weizen, Gerste, Roggen)",
-    "allergen-B": "Krebstiere",
-    "allergen-C": "Eier",
-    "allergen-D": "Fisch",
-    "allergen-E": "Erdnüsse",
-    "allergen-F": "Sojabohnen",
-    "allergen-G": "Milch / Laktose",
-    "allergen-H": "Schalenfrüchte (z. B. Pistazien, Haselnüsse)",
-    "allergen-I": "Sellerie",
-    "allergen-J": "Senf",
-    "allergen-K": "Sesamsamen",
-    "allergen-L": "Schwefeldioxid / Sulfite",
-    "allergen-M": "Lupinen",
-    "allergen-N": "Weichtiere",
-    "allergen-note": "⚠️ Bei Allergien oder Unverträglichkeiten informieren Sie uns bitte vor der Bestellung.",
+    "allergen-title": "Zusatzstoffe (1–13) & Allergene (A–N)",
     "impressum-html": `
-      <h3>Angaben gemäß &sect; 5 DDG / TMG</h3>
+      <h3>Angaben gemäß &sect; 5 DDG</h3>
       <p><strong>MC Istanbul — Pizzeria &amp; Kebabhaus</strong><br/>
-      Am Zimmerbach 1, 55765 Birkenfeld<br/>
-      <em>(Inhaber / Rechtsform &amp; Steuernummer werden vor Live-Gang ergänzt)</em></p>
+      Inhaber: A. Karaca<br/>
+      Am Zimmerbach 1<br/>
+      55765 Birkenfeld, Deutschland</p>
       <h3>Kontakt</h3>
       <p>Telefon: <span data-cfg="phone">06782 / 98 98 691</span><br/>
+      Mobil: 0160 / 7648839<br/>
       E-Mail: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
-      <p class="legal-note">Platzhalter-Impressum für die Testphase. Bitte vor Veröffentlichung alle Pflichtangaben eintragen.</p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld</p>
     `,
     "datenschutz-html": `
       <h3>1. Verantwortlicher</h3>
-      <p>MC ISTANBUL — Kontaktdaten siehe Impressum.</p>
+      <p>MC Istanbul — Pizzeria &amp; Kebabhaus, Inhaber A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld (Kontaktdaten siehe Impressum).</p>
       <h3>2. WhatsApp-Bestellungen &amp; Küchenbon-Übermittlung</h3>
-      <p>Bestellungen erfolgen über WhatsApp Business (Meta WhatsApp Cloud API). Nach dem Absenden Ihrer Bestellung in WhatsApp werden Ihre Bestellangaben (Name, Telefonnummer, ausgewählte Speisen, Anmerkungen) automatisiert an unseren Küchendrucker zur Zubereitung Ihrer Abholbestellung übermittelt.</p>
-      <p>Es gelten die Datenschutzrichtlinien von WhatsApp: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
+      <p>Bestellungen erfolgen über WhatsApp. Nach dem Absenden Ihrer Bestellung in WhatsApp werden Ihre Bestellangaben (Name, Telefonnummer, ausgewählte Speisen, Anmerkungen) ausschließlich zur Zubereitung Ihrer Bestellung an unseren Küchendrucker übermittelt.</p>
+      <p>Es gelten ergänzend die Datenschutzrichtlinien von WhatsApp: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Cookies &amp; Lokale Speicherung</h3>
       <p>Diese Website verwendet ausschließlich <code>localStorage</code> zur Speicherung Ihrer Spracheinstellung (DE/EN/TR). Es werden keine Werbe- oder Tracking-Cookies eingesetzt.</p>
       <h3>4. Ihre Rechte (DSGVO)</h3>
       <p>Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer gespeicherten Daten gemäß DSGVO.</p>
+    `,
+    "allergene-html": `
+      <h3>Allergene (A–N) laut Speisekarte</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">A</span><span>Glutenhaltiges Getreide (Weizen) &bull; <strong>A2:</strong> Gerste</span></div>
+        <div class="allergen-row"><span class="allergen-code">B</span><span>Krebstiere und Krebserzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">C</span><span>Eier und Eiererzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">D</span><span>Fisch und Fischerzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">E</span><span>Erdnüsse und Erdnusserzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">F</span><span>Soja und Sojaerzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">G</span><span>Milch und Milcherzeugnisse (einschließlich Laktose)</span></div>
+        <div class="allergen-row"><span class="allergen-code">H</span><span>Sellerie und Sellerieerzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">I</span><span>Senf und Senferzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">K</span><span>Sesamsamen und Sesamsamenerzeugnisse</span></div>
+        <div class="allergen-row"><span class="allergen-code">L</span><span>Schwefeldioxid und Sulfite (&gt;10 mg/kg SO₂) / Lupinen</span></div>
+        <div class="allergen-row"><span class="allergen-code">M</span><span>Schalenfrüchte (Nüsse)</span></div>
+        <div class="allergen-row"><span class="allergen-code">N</span><span>Weichtiere und Weichtiererzeugnisse</span></div>
+      </div>
+      <h3>Zusatzstoffe (1–13) laut Speisekarte</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">1</span><span>Farbstoff</span></div>
+        <div class="allergen-row"><span class="allergen-code">2</span><span>Konservierungsstoff</span></div>
+        <div class="allergen-row"><span class="allergen-code">3</span><span>Antioxidationsmittel</span></div>
+        <div class="allergen-row"><span class="allergen-code">4</span><span>Geschmacksverstärker</span></div>
+        <div class="allergen-row"><span class="allergen-code">5</span><span>geschwefelt</span></div>
+        <div class="allergen-row"><span class="allergen-code">6</span><span>geschwärzt</span></div>
+        <div class="allergen-row"><span class="allergen-code">7</span><span>gewachst</span></div>
+        <div class="allergen-row"><span class="allergen-code">8</span><span>Süßungsmittel</span></div>
+        <div class="allergen-row"><span class="allergen-code">9</span><span>Phosphat</span></div>
+        <div class="allergen-row"><span class="allergen-code">10</span><span>koffeinhaltig</span></div>
+        <div class="allergen-row"><span class="allergen-code">11</span><span>chininhaltig</span></div>
+        <div class="allergen-row"><span class="allergen-code">12</span><span>Taurin</span></div>
+        <div class="allergen-row"><span class="allergen-code">13</span><span>enthält eine Phenylalaninquelle</span></div>
+      </div>
+      <h3>Zutatenhinweis Drehspieß</h3>
+      <p style="font-size:0.82rem;">Hähnchen-/Putenspieß nach Döner Art gewürzt: 60% Hähnchenfleisch, 24% Putenfleisch, Trinkwasser, Sojaprotein, Speisesalz, Joghurt, Kartoffelstärke, modifizierte Stärke, Rapsöl, Weizenmehl, Kräuter, Gewürze (mit Senf und Sellerie), Dextrose, Glukosesirup, Laktose, Maltodextrin, Erbsenmehl, Gewürzextrakte, Hefeextrakt, Milchweiß, Zucker, Würze, Aromen, Geschmacksverstärker (E621), Säureregulator (E262, E331, E500), Stabilisator (E450, E451, E460), Verdickungsmittel (E407).</p>
+      <p class="legal-note">⚠️ Bei Allergien oder Unverträglichkeiten informieren Sie uns bitte vor der Bestellung.</p>
     `
   },
 
@@ -146,9 +171,9 @@ const i18n = {
     "nav-menu": "Menu",
     "nav-about": "About Us",
     "nav-location": "Location",
-    "hero-pickup-pill": "Birkenfeld • Pickup Only via WhatsApp",
+    "hero-pickup-pill": "Birkenfeld • Easy Pre-Order via WhatsApp",
     "hero-tagline": "Fresh Kebab & Stone-Oven Pizza.\nYour Kebabhaus in Birkenfeld.",
-    "hero-subtext": "Kebab sandwiches, yufka wraps, crispy pizza, Turkish pizza, köfte, burgers & fresh salads — pre-order via WhatsApp and pick up hot.",
+    "hero-subtext": "Kebab sandwiches, veggie kebab, yufka wraps, crispy pizza (26 / 30 / 40 cm), Turkish pizza, schnitzel, pasta, köfte, burgers & salads — pre-order via WhatsApp and pick up hot.",
     "hero-cta-order": "🔥 Order Now",
     "hero-cta-location": "📍 Location & Hours",
     "hl-grill-title": "Kebab & Stone-Oven Pizza",
@@ -157,57 +182,56 @@ const i18n = {
     "hl-wa-sub": "No app & zero platform fees",
     "hl-pickup-title": "Fast Pickup",
     "hl-pickup-sub": "Am Zimmerbach 1 — skip the wait",
-    "mq-1": "🥙 Kebab & Yufka Wraps",
-    "mq-2": "🍕 Fresh Stone-Oven Pizza",
-    "mq-3": "🫓 Turkish Pizza (Lahmacun)",
-    "mq-4": "🧆 Falafel, Köfte & Boxes",
-    "mq-5": "🍔 Burgers & Schnitzel",
-    "mq-6": "🥗 Pasta & Fresh Salads",
-    "mq-7": "🛍️ Pickup Only • Birkenfeld",
-    "menu-eyebrow": "Pizzeria & Kebabhaus",
+    "mq-1": "🥙 Kebab & Veggie Kebab NEW",
+    "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
+    "mq-3": "🫓 Turkish Pizza & Yufka",
+    "mq-4": "🥩 Turkey Schnitzel & Baked Pasta",
+    "mq-5": "🍔 Burgers, Combo Meals & Boxes",
+    "mq-6": "🔥 Köfte & Chicken Skewers",
+    "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
+    "menu-eyebrow": "Official Menu",
     "menu-title": "Our Menu",
-    "menu-subtitle": "Add your favorite dishes to the cart and order effortlessly via WhatsApp for pickup in Birkenfeld.",
-    "tab-all": "All",
-    "placeholder-tag": "Placeholder • Photo Coming Soon",
+    "menu-subtitle": "Choose size, side dish or drink directly on any item and pre-order effortlessly via WhatsApp for pickup.",
+    "tab-all": "All Categories",
+    "badge-new": "NEW",
     "badge-popular": "Popular",
     "badge-spicy": "🌶️ Spicy",
     "badge-vegan": "🌱 Vegan",
     "badge-vegetarian": "🧀 Vegetarian",
-    "allergens-prefix": "Allergens",
-    "menu-vat": "All prices are in Euro (€) including statutory VAT.",
+    "allergens-prefix": "Allergens/Add.",
+    "pizza-extra-info": "🍕 Extra Topping: Small +0.50 € • Large +1.00 € • Jumbo +1.50 €  |  Extra Meat: Small +1.00 € • Large +1.50 € • Jumbo +2.00 € (specify in kitchen note)",
+    "menu-vat": "All prices in Euro (€) incl. statutory VAT. Subject to printing errors.",
     "menu-freshly": "Everything is freshly prepared to order.",
-    "menu-pickup-only": "🛍️ Currently pickup only (Am Zimmerbach 1, Birkenfeld).",
-    "menu-placeholder-notice": "ℹ️ Note: Menu currently contains placeholder items & visuals — final dishes and photos will be updated shortly.",
+    "menu-pickup-only": "🛍️ Online WhatsApp orders currently for in-store pickup (Am Zimmerbach 1, 55765 Birkenfeld).",
+    "menu-allergen-link": "ℹ️ View Additives (1–13) & Allergens (A–N)",
     "about-eyebrow": "About MC Istanbul",
     "about-title": "Pizzeria & Kebabhaus in Birkenfeld",
-    "about-photo-main": "MC Istanbul Restaurant & Kitchen",
-    "about-photo-hint": "Placeholder — real photo coming soon",
     "about-stat-label": "Fresh & Homemade",
-    "about-p1": "At MC Istanbul in Birkenfeld we bring together freshly carved kebab, stone-baked pizza, Turkish pizza, grilled köfte, burgers and crisp salads under one roof.",
+    "about-p1": "At MC Istanbul in Birkenfeld we bring together freshly carved kebab (including our new roasted vegetable kebab!), stone-baked pizza in three sizes, Turkish pizza, yufka wraps, turkey schnitzel, baked pasta, grilled köfte, burgers and crisp salads.",
     "about-p2": "Whether for lunch or dinner — pre-order effortlessly via WhatsApp and pick up your meal piping hot at Am Zimmerbach 1.",
     "badge-fresh": "🌿 Fresh Daily",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp Pickup",
+    "badge-whatsapp": "📲 WhatsApp Pre-Order",
     "location-eyebrow": "Visit & Pick Up",
     "location-title": "Location & Opening Hours",
     "location-address-label": "Address",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Phone & WhatsApp",
     "location-hours-label": "Opening Hours",
-    "location-hours": "Monday: 11:00 – 22:30\nTuesday: 11:00 – 22:30\nWednesday: 11:00 – 22:30\nThursday: 11:00 – 22:30\nFriday: 11:00 – 22:30\nSaturday: Closed\nSunday & Holidays: 12:00 – 22:30",
+    "location-hours": "Monday – Friday: 11:00 – 22:30\nSaturday: Closed (Rest Day)\nSunday & Holidays: 12:00 – 22:30",
     "location-directions": "🗺️ Get Directions",
     "err-name": "Please enter your name.",
     "err-phone": "Please enter your phone number.",
     "footer-impressum": "Legal Notice",
     "footer-datenschutz": "Privacy Policy",
-    "footer-allergene": "Allergens",
+    "footer-allergene": "Allergens & Additives",
     "footer-rights": "All rights reserved.",
     "cart-title": "Your Cart",
     "cart-empty": "Your cart is empty.",
-    "cart-pickup-tag": "Pickup Only (In-Store Collection)",
+    "cart-pickup-tag": "In-Store Pickup (Am Zimmerbach 1, Birkenfeld)",
     "cart-total": "Total",
     "cart-note-label": "Kitchen note (optional)",
-    "cart-note-placeholder": "e.g. no onions, extra spicy, garlic sauce...",
+    "cart-note-placeholder": "e.g. no onions, extra spicy, extra topping, garlic sauce...",
     "cart-closed-note": "Ordering is currently closed outside opening hours. Please try again during opening hours.",
     "cart-checkout": "📲 Order via WhatsApp",
     "cart-max-note": "For larger quantities please call us.",
@@ -215,11 +239,11 @@ const i18n = {
     "checkout-title": "Complete Your Order",
     "checkout-subtitle": "Please fill in your details before continuing to WhatsApp.",
     "checkout-err-fields": "Please fill in your name and phone number.",
-    "checkout-pickup-only-note": "Pickup Only: Once you tap Send in WhatsApp, your order prints directly in our kitchen and is prepared fresh.",
-    "checkout-prep-note": "We will reply on WhatsApp with your estimated pickup time.",
+    "checkout-pickup-only-note": "Pickup: Once you tap Send in WhatsApp, your order prints directly in our kitchen and is prepared fresh.",
+    "checkout-prep-note": "We will notify you on WhatsApp if needed with your pickup time.",
     "checkout-order-type": "Order Type",
     "checkout-pickup": "🛍️ Pickup",
-    "checkout-delivery": "🚗 Delivery (soon)",
+    "checkout-delivery": "🚗 Delivery (by phone)",
     "checkout-name": "Full Name",
     "checkout-name-ph": "John Doe",
     "checkout-phone": "Phone",
@@ -227,50 +251,72 @@ const i18n = {
     "checkout-confirm": "📲 Confirm & Order via WhatsApp",
     "toast-added": "added to cart",
     "toast-wa-ready": "WhatsApp opened — tap Send to submit your order!",
-    "qr-opt2": "Menu & Pickup Order",
+    "qr-opt2": "Menu & Pre-Order",
     "qr-opt2-sub": "Browse menu & order via WhatsApp",
     "qr-insta-sub": "Follow us @mcistanbul",
     "qr-opt3": "Google Review",
     "qr-opt3-sub": "Rate us on Google",
     "impressum-title": "Legal Notice",
     "datenschutz-title": "Privacy Policy",
-    "allergen-title": "Allergens & Info (EU 1169/2011)",
-    "allergen-intro": "Allergens are labeled in accordance with EU Regulation 1169/2011:",
-    "allergen-A": "Gluten-containing cereals (wheat, barley, rye)",
-    "allergen-B": "Crustaceans",
-    "allergen-C": "Eggs",
-    "allergen-D": "Fish",
-    "allergen-E": "Peanuts",
-    "allergen-F": "Soybeans",
-    "allergen-G": "Milk / Lactose",
-    "allergen-H": "Tree nuts (e.g. pistachios, hazelnuts)",
-    "allergen-I": "Celery",
-    "allergen-J": "Mustard",
-    "allergen-K": "Sesame seeds",
-    "allergen-L": "Sulphur dioxide / Sulphites",
-    "allergen-M": "Lupin",
-    "allergen-N": "Molluscs",
-    "allergen-note": "⚠️ If you have allergies or intolerances, please inform us before ordering.",
+    "allergen-title": "Additives (1–13) & Allergens (A–N)",
     "impressum-html": `
-      <h3>Legal Information (&sect; 5 DDG / TMG)</h3>
+      <h3>Legal Information (&sect; 5 DDG)</h3>
       <p><strong>MC Istanbul — Pizzeria &amp; Kebabhaus</strong><br/>
-      Am Zimmerbach 1, 55765 Birkenfeld, Germany<br/>
-      <em>(Owner / legal entity &amp; tax ID to be completed before launch)</em></p>
+      Owner: A. Karaca<br/>
+      Am Zimmerbach 1<br/>
+      55765 Birkenfeld, Germany</p>
       <h3>Contact</h3>
       <p>Phone: <span data-cfg="phone">06782 / 98 98 691</span><br/>
+      Mobile: 0160 / 7648839<br/>
       Email: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
-      <p class="legal-note">Placeholder legal notice for testing phase. Complete required German business details before public launch.</p>
     `,
     "datenschutz-html": `
       <h3>1. Data Controller</h3>
-      <p>MC ISTANBUL — see Legal Notice for contact details.</p>
+      <p>MC Istanbul — Pizzeria &amp; Kebabhaus, Owner A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld, Germany.</p>
       <h3>2. WhatsApp Ordering &amp; Kitchen Ticket Printing</h3>
-      <p>Orders are placed via WhatsApp Business (Meta WhatsApp Cloud API). Once you send your order message in WhatsApp, your order details (name, phone number, items, kitchen note) are automatically transmitted to our kitchen ticket printer to prepare your pickup order.</p>
+      <p>Orders are placed via WhatsApp. Once you send your order message in WhatsApp, your order details (name, phone number, selected dishes, kitchen note) are transmitted to our kitchen receipt printer solely to prepare your pickup order.</p>
       <p>WhatsApp's privacy policy applies: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Cookies &amp; Local Storage</h3>
       <p>This website only uses <code>localStorage</code> to save your language choice (DE/EN/TR). No marketing or tracking cookies are used.</p>
       <h3>4. Your Rights (GDPR)</h3>
       <p>You have the right to request access, correction, or deletion of your data under GDPR.</p>
+    `,
+    "allergene-html": `
+      <h3>Allergens (A–N) as Listed on Menu</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">A</span><span>Gluten-containing cereals (wheat) &bull; <strong>A2:</strong> barley</span></div>
+        <div class="allergen-row"><span class="allergen-code">B</span><span>Crustaceans and crustacean products</span></div>
+        <div class="allergen-row"><span class="allergen-code">C</span><span>Eggs and egg products</span></div>
+        <div class="allergen-row"><span class="allergen-code">D</span><span>Fish and fish products</span></div>
+        <div class="allergen-row"><span class="allergen-code">E</span><span>Peanuts and peanut products</span></div>
+        <div class="allergen-row"><span class="allergen-code">F</span><span>Soybeans and soy products</span></div>
+        <div class="allergen-row"><span class="allergen-code">G</span><span>Milk and dairy products (including lactose)</span></div>
+        <div class="allergen-row"><span class="allergen-code">H</span><span>Celery and celery products</span></div>
+        <div class="allergen-row"><span class="allergen-code">I</span><span>Mustard and mustard products</span></div>
+        <div class="allergen-row"><span class="allergen-code">K</span><span>Sesame seeds and sesame products</span></div>
+        <div class="allergen-row"><span class="allergen-code">L</span><span>Sulphur dioxide and sulphites (&gt;10 mg/kg SO₂) / Lupin</span></div>
+        <div class="allergen-row"><span class="allergen-code">M</span><span>Tree nuts</span></div>
+        <div class="allergen-row"><span class="allergen-code">N</span><span>Molluscs and mollusc products</span></div>
+      </div>
+      <h3>Additives (1–13) as Listed on Menu</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">1</span><span>Food coloring (Farbstoff)</span></div>
+        <div class="allergen-row"><span class="allergen-code">2</span><span>Preservative (Konservierungsstoff)</span></div>
+        <div class="allergen-row"><span class="allergen-code">3</span><span>Antioxidant (Antioxidationsmittel)</span></div>
+        <div class="allergen-row"><span class="allergen-code">4</span><span>Flavor enhancer (Geschmacksverstärker)</span></div>
+        <div class="allergen-row"><span class="allergen-code">5</span><span>Sulphured (geschwefelt)</span></div>
+        <div class="allergen-row"><span class="allergen-code">6</span><span>Blackened (geschwärzt)</span></div>
+        <div class="allergen-row"><span class="allergen-code">7</span><span>Waxed (gewachst)</span></div>
+        <div class="allergen-row"><span class="allergen-code">8</span><span>Sweetener (Süßungsmittel)</span></div>
+        <div class="allergen-row"><span class="allergen-code">9</span><span>Phosphate</span></div>
+        <div class="allergen-row"><span class="allergen-code">10</span><span>Contains caffeine</span></div>
+        <div class="allergen-row"><span class="allergen-code">11</span><span>Contains quinine</span></div>
+        <div class="allergen-row"><span class="allergen-code">12</span><span>Contains taurine</span></div>
+        <div class="allergen-row"><span class="allergen-code">13</span><span>Contains a source of phenylalanine</span></div>
+      </div>
+      <h3>Rotisserie Kebab Ingredients</h3>
+      <p style="font-size:0.82rem;">Seasoned chicken/turkey rotisserie kebab: 60% chicken meat, 24% turkey meat, water, soy protein, salt, yogurt, potato starch, modified starch, rapeseed oil, wheat flour, herbs, spices (containing mustard and celery), flavor enhancer (E621), acidity regulators (E262, E331, E500), stabilizers (E450, E451, E460), thickener (E407).</p>
+      <p class="legal-note">⚠️ If you have allergies or intolerances, please inform us before ordering.</p>
     `
   },
 
@@ -279,9 +325,9 @@ const i18n = {
     "nav-menu": "Menü",
     "nav-about": "Hakkımızda",
     "nav-location": "Konum",
-    "hero-pickup-pill": "Birkenfeld • Şimdilik Sadece Gel-Al (Abholung)",
+    "hero-pickup-pill": "Birkenfeld • WhatsApp ile Hızlı Ön Sipariş",
     "hero-tagline": "Taze Döner & Taş Fırın Pizza.\nBirkenfeld'in Kebabhaus'u.",
-    "hero-subtext": "Ekmek arası döner, yufka dürüm, çıtır pizza, lahmacun, köfte, burger ve taze salatalar — WhatsApp'tan kolayca ön sipariş verin, beklemeden teslim alın.",
+    "hero-subtext": "Ekmek arası döner, yeni sebzeli döner, yufka dürüm, 3 boy pizza (26 / 30 / 40 cm), lahmacun, şnitzel, fırın makarna, ızgara köfte, burger ve taze salatalar — WhatsApp'tan sipariş verin, beklemeden teslim alın.",
     "hero-cta-order": "🔥 Hemen Sipariş Ver",
     "hero-cta-location": "📍 Konum & Saatler",
     "hl-grill-title": "Döner & Taş Fırın Pizza",
@@ -290,57 +336,56 @@ const i18n = {
     "hl-wa-sub": "Uygulamasız & komisyonsuz",
     "hl-pickup-title": "Hızlı Gel-Al (Abholung)",
     "hl-pickup-sub": "Am Zimmerbach 1 — beklemeden alın",
-    "mq-1": "🥙 Döner & Yufka Dürüm",
-    "mq-2": "🍕 Taş Fırın Pizza",
-    "mq-3": "🫓 Çıtır Lahmacun",
-    "mq-4": "🧆 Falafel, Köfte & Box",
-    "mq-5": "🍔 Burger & Şnitzel",
-    "mq-6": "🥗 Makarna & Taze Salata",
-    "mq-7": "🛍️ Sadece Gel-Al • Birkenfeld",
-    "menu-eyebrow": "Pizzeria & Kebabhaus",
+    "mq-1": "🥙 Döner & Sebzeli Döner YENİ",
+    "mq-2": "🍕 Pizza 26cm • 30cm • Jumbo 40cm",
+    "mq-3": "🫓 Lahmacun & Yufka Dürüm",
+    "mq-4": "🥩 Hindi Şnitzel & Fırın Makarna",
+    "mq-5": "🍔 Burger, Menüler & Box",
+    "mq-6": "🔥 Izgara Köfte & Tavuk Şiş",
+    "mq-7": "🛍️ Am Zimmerbach 1 • Birkenfeld",
+    "menu-eyebrow": "Resmi Menü",
     "menu-title": "Menümüz",
-    "menu-subtitle": "Ürünleri sepete ekleyin ve Birkenfeld'den gel-al (Abholung) için WhatsApp üzerinden tek tıkla sipariş verin.",
-    "tab-all": "Tümü",
-    "placeholder-tag": "Örnek Ürün • Fotoğraf Eklenecek",
+    "menu-subtitle": "Ürün kartından boy, yan ürün veya içeceğinizi seçip gel-al (Abholung) için WhatsApp üzerinden tek tıkla sipariş verin.",
+    "tab-all": "Tüm Kategoriler",
+    "badge-new": "YENİ",
     "badge-popular": "Popüler",
     "badge-spicy": "🌶️ Acılı",
     "badge-vegan": "🌱 Vegan",
     "badge-vegetarian": "🧀 Vejetaryen",
-    "allergens-prefix": "Alerjenler",
+    "allergens-prefix": "Alerjen/Katkı",
+    "pizza-extra-info": "🍕 Ekstra Malzeme: Küçük +0,50 € • Büyük +1,00 € • Jumbo +1,50 €  |  Ekstra Et/Döner: Küçük +1,00 € • Büyük +1,50 € • Jumbo +2,00 € (mutfak notunda belirtebilirsiniz)",
     "menu-vat": "Tüm fiyatlar Euro (€) cinsindendir ve KDV dahildir.",
     "menu-freshly": "Tüm yemeklerimiz sipariş üzerine taze hazırlanır.",
-    "menu-pickup-only": "🛍️ Şimdilik yalnızca Gel-Al (Am Zimmerbach 1, Birkenfeld) aktiftir.",
-    "menu-placeholder-notice": "ℹ️ Not: Menüde şimdilik örnek (placeholder) ürünler yer almaktadır — nihai ürünler ve fotoğraflar yakında güncellenecektir.",
+    "menu-pickup-only": "🛍️ Online WhatsApp siparişleri şimdilik Gel-Al (Am Zimmerbach 1, 55765 Birkenfeld) içindir.",
+    "menu-allergen-link": "ℹ️ Katkı Maddeleri (1–13) & Alerjenleri (A–N) Görüntüle",
     "about-eyebrow": "MC Istanbul Hakkında",
     "about-title": "Birkenfeld'de Pizzeria & Kebabhaus",
-    "about-photo-main": "MC Istanbul Mekan & Mutfak",
-    "about-photo-hint": "Geçici yer tutucu — gerçek fotoğraf eklenecek",
     "about-stat-label": "Taze & Ev Yapımı",
-    "about-p1": "Birkenfeld'deki MC Istanbul'da taze döner, çıtır taş fırın pizza, lahmacun, ev yapımı köfte, burger ve günlük taze salataları tek çatı altında sunuyoruz.",
+    "about-p1": "Birkenfeld'deki MC Istanbul'da taze döner (ve yeni sebzeli dönerimiz!), 3 farklı boyda taş fırın pizza, lahmacun, yufka dürüm, hindi şnitzel, fırın makarna, ızgara köfte, burger ve taze salataları tek çatı altında sunuyoruz.",
     "about-p2": "İster öğle molasında ister akşam yemeğinde — WhatsApp'tan hızlıca sipariş verin, Am Zimmerbach 1'den sıcağı sıcağına teslim alın.",
     "badge-fresh": "🌿 Günlük Taze Malzeme",
     "badge-grill": "🍕 Pizza & Kebabhaus",
-    "badge-whatsapp": "📲 WhatsApp Gel-Al",
+    "badge-whatsapp": "📲 WhatsApp Ön Sipariş",
     "location-eyebrow": "Ziyaret & Teslim Alma",
     "location-title": "Konum & Çalışma Saatleri",
     "location-address-label": "Adres",
     "location-address": "Am Zimmerbach 1, 55765 Birkenfeld",
     "location-phone-label": "Telefon & WhatsApp",
     "location-hours-label": "Çalışma Saatleri",
-    "location-hours": "Pazartesi: 11:00 – 22:30\nSalı: 11:00 – 22:30\nÇarşamba: 11:00 – 22:30\nPerşembe: 11:00 – 22:30\nCuma: 11:00 – 22:30\nCumartesi: Kapalı (Ruhetag)\nPazar & Resmi Tatiller: 12:00 – 22:30",
+    "location-hours": "Pazartesi – Cuma: 11:00 – 22:30\nCumartesi: Kapalı (Ruhetag)\nPazar & Resmi Tatiller: 12:00 – 22:30",
     "location-directions": "🗺️ Yol Tarifi Al",
     "err-name": "Lütfen adınızı ve soyadınızı girin.",
     "err-phone": "Lütfen telefon numaranızı girin.",
     "footer-impressum": "Künye (Impressum)",
     "footer-datenschutz": "Gizlilik (Datenschutz)",
-    "footer-allergene": "Alerjenler",
+    "footer-allergene": "Alerjenler & Katkı Maddeleri",
     "footer-rights": "Tüm hakları saklıdır.",
     "cart-title": "Sepetiniz",
     "cart-empty": "Sepetiniz şu an boş.",
-    "cart-pickup-tag": "Sadece Gel-Al (Abholung)",
+    "cart-pickup-tag": "Gel-Al / Abholung (Am Zimmerbach 1)",
     "cart-total": "Toplam",
     "cart-note-label": "Mutfak notu (isteğe bağlı)",
-    "cart-note-placeholder": "Örn. soğansız olsun, ekstra acı, sarımsaklı sos...",
+    "cart-note-placeholder": "Örn. soğansız olsun, ekstra acı, ekstra malzeme, sarımsaklı sos...",
     "cart-closed-note": "Şu an sipariş saatleri dışındayız. Lütfen çalışma saatlerimiz içinde tekrar deneyin.",
     "cart-checkout": "📲 WhatsApp ile Sipariş Ver",
     "cart-max-note": "Daha yüksek adetli siparişler için lütfen bizi arayın.",
@@ -348,11 +393,11 @@ const i18n = {
     "checkout-title": "Siparişi Tamamla",
     "checkout-subtitle": "WhatsApp'a geçmeden önce bilgilerinizi doldurun.",
     "checkout-err-fields": "Lütfen ad soyad ve telefon numaranızı girin.",
-    "checkout-pickup-only-note": "Sadece Gel-Al (Abholung): WhatsApp'ta gönder tuşuna bastığınızda siparişiniz doğrudan mutfak fişi olarak basılır ve hazırlanmaya başlar.",
-    "checkout-prep-note": "Tahmini teslim alma süresi WhatsApp üzerinden size bildirilecektir.",
+    "checkout-pickup-only-note": "Gel-Al (Abholung): WhatsApp'ta gönder tuşuna bastığınızda siparişiniz doğrudan mutfak fişi olarak basılır ve hazırlanmaya başlar.",
+    "checkout-prep-note": "Gerekirse tahmini hazırlık süresi WhatsApp üzerinden bildirilir.",
     "checkout-order-type": "Teslimat Türü",
     "checkout-pickup": "🛍️ Gel-Al (Abholung)",
-    "checkout-delivery": "🚗 Paket Servis (yakında)",
+    "checkout-delivery": "🚗 Paket Servis (telefonla)",
     "checkout-name": "Ad Soyad",
     "checkout-name-ph": "Ahmet Yılmaz",
     "checkout-phone": "Telefon",
@@ -360,50 +405,72 @@ const i18n = {
     "checkout-confirm": "📲 Onayla ve WhatsApp'tan Gönder",
     "toast-added": "sepete eklendi",
     "toast-wa-ready": "WhatsApp açıldı — siparişi tamamlamak için Gönder'e basın!",
-    "qr-opt2": "Menü & Gel-Al Sipariş",
+    "qr-opt2": "Menü & Ön Sipariş",
     "qr-opt2-sub": "Menüyü incele ve WhatsApp'tan sipariş ver",
     "qr-insta-sub": "Bizi takip edin @mcistanbul",
     "qr-opt3": "Google Değerlendirme",
     "qr-opt3-sub": "Bizi Google'da değerlendirin",
     "impressum-title": "Yasal Künye (Impressum)",
     "datenschutz-title": "Gizlilik Politikası (DSGVO)",
-    "allergen-title": "Alerjenler & Bilgilendirme (EU 1169/2011)",
-    "allergen-intro": "Alerjenler AB Gıda Bilgilendirme Yönetmeliği (1169/2011) uyarınca harflerle belirtilmiştir:",
-    "allergen-A": "Gluten içeren tahıllar (buğday, arpa, çavdar)",
-    "allergen-B": "Kabuklular",
-    "allergen-C": "Yumurta",
-    "allergen-D": "Balık",
-    "allergen-E": "Yer fıstığı",
-    "allergen-F": "Soya fasulyesi",
-    "allergen-G": "Süt / Laktoz",
-    "allergen-H": "Sert kabuklu yemişler (Antep fıstığı, fındık vb.)",
-    "allergen-I": "Kereviz",
-    "allergen-J": "Hardal",
-    "allergen-K": "Susam tohumu",
-    "allergen-L": "Kükürt dioksit / Sülfitler",
-    "allergen-M": "Acı bakla",
-    "allergen-N": "Yumuşakçalar",
-    "allergen-note": "⚠️ Alerji veya gıda hassasiyetiniz varsa lütfen siparişten önce bize bilgi verin.",
+    "allergen-title": "Katkı Maddeleri (1–13) & Alerjenler (A–N)",
     "impressum-html": `
-      <h3>&sect; 5 DDG / TMG Uyarınca Yasal Bilgiler</h3>
+      <h3>&sect; 5 DDG Uyarınca Yasal Bilgiler</h3>
       <p><strong>MC Istanbul — Pizzeria &amp; Kebabhaus</strong><br/>
-      Am Zimmerbach 1, 55765 Birkenfeld, Almanya<br/>
-      <em>(Resmi şirket unvanı, yetkili kişi ve vergi no yayın öncesi eklenecektir)</em></p>
+      İşletme Sahibi: A. Karaca<br/>
+      Am Zimmerbach 1<br/>
+      55765 Birkenfeld, Almanya</p>
       <h3>İletişim</h3>
       <p>Telefon: <span data-cfg="phone">06782 / 98 98 691</span><br/>
+      Mobil: 0160 / 7648839<br/>
       E-Posta: <span data-cfg="email">info@mcistanbulkebap.de</span></p>
-      <p class="legal-note">Test aşaması için geçici künye metnidir. Yayın öncesi Almanya yasal bilgileri tamamlanmalıdır.</p>
     `,
     "datenschutz-html": `
       <h3>1. Veri Sorumlusu</h3>
-      <p>MC ISTANBUL — iletişim bilgileri için Künye (Impressum) bölümüne bakınız.</p>
+      <p>MC Istanbul — Pizzeria &amp; Kebabhaus, A. Karaca, Am Zimmerbach 1, 55765 Birkenfeld, Almanya.</p>
       <h3>2. WhatsApp Siparişleri ve Mutfak Fişi Aktarımı</h3>
-      <p>Siparişler WhatsApp Business (Meta WhatsApp Cloud API) üzerinden alınır. WhatsApp'ta sipariş mesajını gönderdiğinizde, gel-al siparişinizin hazırlanabilmesi için adınız, telefon numaranız, seçtiğiniz ürünler ve mutfak notunuz otomatik olarak mutfak fiş yazıcımıza iletilir.</p>
+      <p>Siparişler WhatsApp üzerinden alınır. WhatsApp'ta sipariş mesajını gönderdiğinizde, gel-al siparişinizin hazırlanabilmesi için adınız, telefon numaranız, seçtiğiniz ürünler ve mutfak notunuz mutfak fiş yazıcımıza iletilir.</p>
       <p>WhatsApp gizlilik politikası geçerlidir: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a>.</p>
       <h3>3. Çerezler &amp; Yerel Depolama</h3>
       <p>Bu site yalnızca dil seçiminizi (DE/EN/TR) hatırlamak için <code>localStorage</code> kullanır. Reklam veya takip çerezi kullanılmaz.</p>
       <h3>4. Haklarınız (DSGVO / GDPR)</h3>
       <p>DSGVO kapsamında verileriniz hakkında bilgi alma, düzeltme ve silme hakkına sahipsiniz.</p>
+    `,
+    "allergene-html": `
+      <h3>Menüdeki Alerjen Kodları (A–N)</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">A</span><span>Gluten içeren tahıllar (Buğday) &bull; <strong>A2:</strong> Arpa</span></div>
+        <div class="allergen-row"><span class="allergen-code">B</span><span>Kabuklular ve ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">C</span><span>Yumurta ve ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">D</span><span>Balık ve ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">E</span><span>Yer fıstığı ve ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">F</span><span>Soya ve soya ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">G</span><span>Süt ve süt ürünleri (laktoz dahil)</span></div>
+        <div class="allergen-row"><span class="allergen-code">H</span><span>Kereviz ve kereviz ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">I</span><span>Hardal ve hardal ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">K</span><span>Susam tohumu ve ürünleri</span></div>
+        <div class="allergen-row"><span class="allergen-code">L</span><span>Kükürt dioksit ve sülfitler (&gt;10 mg/kg SO₂) / Acı bakla</span></div>
+        <div class="allergen-row"><span class="allergen-code">M</span><span>Sert kabuklu yemişler (Fındık, fıstık, ceviz vb.)</span></div>
+        <div class="allergen-row"><span class="allergen-code">N</span><span>Yumuşakçalar ve ürünleri</span></div>
+      </div>
+      <h3>Menüdeki Katkı Maddesi Kodları (1–13)</h3>
+      <div class="allergen-table">
+        <div class="allergen-row"><span class="allergen-code">1</span><span>Renklendirici (Farbstoff)</span></div>
+        <div class="allergen-row"><span class="allergen-code">2</span><span>Koruyucu (Konservierungsstoff)</span></div>
+        <div class="allergen-row"><span class="allergen-code">3</span><span>Antioksidan (Antioxidationsmittel)</span></div>
+        <div class="allergen-row"><span class="allergen-code">4</span><span>Lezzet artırıcı (Geschmacksverstärker)</span></div>
+        <div class="allergen-row"><span class="allergen-code">5</span><span>Kükürtle işlem görmüş (geschwefelt)</span></div>
+        <div class="allergen-row"><span class="allergen-code">6</span><span>Siyahlaştırılmış (geschwärzt)</span></div>
+        <div class="allergen-row"><span class="allergen-code">7</span><span>Mumlanmış (gewachst)</span></div>
+        <div class="allergen-row"><span class="allergen-code">8</span><span>Tatlandırıcı (Süßungsmittel)</span></div>
+        <div class="allergen-row"><span class="allergen-code">9</span><span>Fosfat (Phosphat)</span></div>
+        <div class="allergen-row"><span class="allergen-code">10</span><span>Kafein içerir</span></div>
+        <div class="allergen-row"><span class="allergen-code">11</span><span>Kinin içerir</span></div>
+        <div class="allergen-row"><span class="allergen-code">12</span><span>Taurin içerir</span></div>
+        <div class="allergen-row"><span class="allergen-code">13</span><span>Fenilalanin kaynağı içerir</span></div>
+      </div>
+      <h3>Döner İçerik Bilgisi</h3>
+      <p style="font-size:0.82rem;">Döner usulü baharatlı tavuk/hindi döner: %60 tavuk eti, %24 hindi eti, içme suyu, soya proteini, tuz, yoğurt, patates nişastası, modifiye nişasta, kanola yağı, buğday unu, otlar ve baharatlar (hardal ve kereviz içerir).</p>
+      <p class="legal-note">⚠️ Alerji veya gıda hassasiyetiniz varsa lütfen siparişten önce bize bilgi verin.</p>
     `
   }
 };
@@ -435,6 +502,8 @@ let serverConfig = {
   recaptchaSiteKey: ""
 };
 
+// Per-card variant state so user's selected size/sauce/extra persists across language switches
+const cardSelections = new Map();
 let cart = [];
 let currentLang = "de";
 let currentCategory = "all";
@@ -493,7 +562,7 @@ async function loadServerConfig() {
       loadRecaptchaScript(serverConfig.recaptchaSiteKey);
     }
   } catch {
-    // Static / offline preview fallback works seamlessly with defaults
+    // Offline fallback uses defaults seamlessly
   }
 }
 
@@ -565,8 +634,10 @@ function applyLang(lang) {
 function renderLegalModals() {
   const imp = document.getElementById("impressum-content");
   const dat = document.getElementById("datenschutz-content");
+  const alg = document.getElementById("allergene-content");
   if (imp) imp.innerHTML = t("impressum-html");
   if (dat) dat.innerHTML = t("datenschutz-html");
+  if (alg) alg.innerHTML = t("allergene-html");
   applyConfigToDom();
 }
 
@@ -644,15 +715,88 @@ function initLanguageDropdowns() {
 }
 
 // ─────────────────────────────────────────────
-// 6. MENU RENDERING
+// 6. VARIANT STATE & MENU RENDERING
 // ─────────────────────────────────────────────
 function getCategoryMeta(catId) {
   return (window.MC_CATEGORIES || []).find((c) => c.id === catId) || {
     id: catId,
     icon: "🍽️",
-    accent: "#C42E1B",
-    label: { de: catId, en: catId, tr: catId }
+    accent: "#D62424",
+    banner: "",
+    label: { de: catId, en: catId, tr: catId },
+    subtitle: { de: "", en: "", tr: "" }
   };
+}
+
+function getCardState(item) {
+  let st = cardSelections.get(item.id);
+  if (!st) {
+    const defSize = item.sizes ? (item.sizes.find((s) => s.default) || item.sizes[0]).id : null;
+    const defChoice = item.choice?.options?.length ? item.choice.options[0].id : null;
+    st = { sizeId: defSize, choiceId: defChoice, extras: new Set() };
+    cardSelections.set(item.id, st);
+  }
+  return st;
+}
+
+function resolveSelection(item, stateOverride) {
+  const st = stateOverride || getCardState(item);
+  const sizeObj = item.sizes
+    ? item.sizes.find((s) => s.id === st.sizeId) || item.sizes.find((s) => s.default) || item.sizes[0]
+    : null;
+  const choiceObj = item.choice?.options?.length
+    ? item.choice.options.find((o) => o.id === st.choiceId) || item.choice.options[0]
+    : null;
+  const extraObjs = (item.extras || []).filter((ex) => st.extras.has(ex.id));
+
+  const basePrice = sizeObj ? Number(sizeObj.price) : Number(item.price || 0);
+  const extrasPrice = extraObjs.reduce((sum, ex) => sum + Number(ex.price || 0), 0);
+  const unitPrice = Number((basePrice + extrasPrice).toFixed(2));
+
+  const extraKey = extraObjs.map((e) => e.id).sort().join(",");
+  const cartKey = `${item.id}|${sizeObj ? sizeObj.id : "-"}|${choiceObj ? choiceObj.id : "-"}|${extraKey}`;
+
+  return { sizeObj, choiceObj, extraObjs, unitPrice, cartKey };
+}
+
+function formatCartEntryTitle(entry, lang) {
+  const { item, sizeObj, choiceObj, extraObjs } = entry;
+  // Clean drink line formatting
+  if (item.id === 901 && choiceObj && sizeObj) {
+    const cLabel = choiceObj.label[lang] || choiceObj.label.de;
+    const sLabel = sizeObj.label[lang] || sizeObj.label.de;
+    return `${cLabel} (${sLabel})`;
+  }
+  if ((item.id === 903 || item.id === 904) && choiceObj) {
+    return choiceObj.label[lang] || choiceObj.deReceipt;
+  }
+
+  const base = item.name[lang] || item.name.de;
+  const parts = [];
+  if (sizeObj) parts.push(sizeObj.label[lang] || sizeObj.label.de);
+  if (choiceObj) parts.push(choiceObj.label[lang] || choiceObj.label.de);
+  for (const ex of extraObjs) {
+    const rawLbl = ex.label[lang] || ex.label.de;
+    parts.push(rawLbl.replace(/\s*\(\+[^)]+\)/, ""));
+  }
+  return parts.length ? `${base} (${parts.join(", ")})` : base;
+}
+
+function formatGermanReceiptTitle(entry) {
+  const { item, sizeObj, choiceObj, extraObjs } = entry;
+  if (item.id === 901 && choiceObj && sizeObj) {
+    return `${choiceObj.deReceipt} (${sizeObj.deReceipt})`;
+  }
+  if ((item.id === 903 || item.id === 904) && choiceObj) {
+    return choiceObj.deReceipt;
+  }
+  const parts = [];
+  if (sizeObj) parts.push(sizeObj.deReceipt || sizeObj.label.de);
+  if (choiceObj) parts.push(choiceObj.deReceipt || choiceObj.label.de);
+  for (const ex of extraObjs) {
+    parts.push(ex.deReceipt);
+  }
+  return parts.length ? `${item.name.de} (${parts.join(", ")})` : item.name.de;
 }
 
 function renderMenuTabs() {
@@ -683,61 +827,204 @@ function renderMenuTabs() {
     currentCategory = btn.dataset.category;
     renderMenuTabs();
     renderMenu(currentCategory);
+    // Keep active tab scrolled into view inside horizontal strip
+    btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   };
 }
 
 function renderBadge(badgeCode) {
+  if (badgeCode === "new") return `<span class="badge-pill badge-pill--new">${escapeHtml(t("badge-new"))}</span>`;
   if (badgeCode === "popular") return `<span class="badge-pill badge-pill--popular">★ ${escapeHtml(t("badge-popular"))}</span>`;
   if (badgeCode === "spicy") return `<span class="badge-pill badge-pill--spicy">${escapeHtml(t("badge-spicy"))}</span>`;
   if (badgeCode === "vegan") return `<span class="badge-pill badge-pill--vegan">${escapeHtml(t("badge-vegan"))}</span>`;
-  if (badgeCode === "vegetarian") return `<span class="badge-pill">${escapeHtml(t("badge-vegetarian"))}</span>`;
+  if (badgeCode === "vegetarian") return `<span class="badge-pill badge-pill--veg">${escapeHtml(t("badge-vegetarian"))}</span>`;
   return `<span class="badge-pill">${escapeHtml(badgeCode)}</span>`;
+}
+
+function renderItemCard(item) {
+  const st = getCardState(item);
+  const sel = resolveSelection(item, st);
+  const name = item.name[currentLang] || item.name.de;
+  const desc = item.desc[currentLang] || item.desc.de;
+
+  const sizesHtml = item.sizes
+    ? `<div class="size-pills" role="group" aria-label="Größe">
+        ${item.sizes
+          .map((s) => {
+            const isAct = sel.sizeObj?.id === s.id;
+            const sLbl = s.label[currentLang] || s.label.de;
+            return `<button type="button" class="size-pill ${isAct ? "active" : ""}" data-size-id="${escapeHtml(s.id)}">
+              <span class="size-pill-lbl">${escapeHtml(sLbl)}</span>
+              <strong class="size-pill-price">${fmtEur(s.price)}</strong>
+            </button>`;
+          })
+          .join("")}
+      </div>`
+    : "";
+
+  const choiceHtml = item.choice?.options?.length
+    ? `<label class="choice-row">
+        <span class="choice-label">${escapeHtml(item.choice.label[currentLang] || item.choice.label.de)}:</span>
+        <select class="item-choice-select" data-choice-select>
+          ${item.choice.options
+            .map((opt) => {
+              const selected = sel.choiceObj?.id === opt.id ? "selected" : "";
+              const oLbl = opt.label[currentLang] || opt.label.de;
+              return `<option value="${escapeHtml(opt.id)}" ${selected}>${escapeHtml(oLbl)}</option>`;
+            })
+            .join("")}
+        </select>
+      </label>`
+    : "";
+
+  const extrasHtml = item.extras?.length
+    ? `<div class="extras-row">
+        ${item.extras
+          .map((ex) => {
+            const checked = st.extras.has(ex.id);
+            const eLbl = ex.label[currentLang] || ex.label.de;
+            return `<label class="extra-chip ${checked ? "checked" : ""}">
+              <input type="checkbox" data-extra-id="${escapeHtml(ex.id)}" ${checked ? "checked" : ""} />
+              <span>${escapeHtml(eLbl)}</span>
+            </label>`;
+          })
+          .join("")}
+      </div>`
+    : "";
+
+  const hasVariants = Boolean(sizesHtml || choiceHtml || extrasHtml);
+
+  return `
+    <article class="menu-card" data-id="${item.id}" data-category="${escapeHtml(item.category)}">
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <h4 class="menu-card-name">${escapeHtml(name)}</h4>
+          ${
+            item.allergens?.length
+              ? `<button type="button" class="allergen-chip" data-open-allergens title="${escapeHtml(t("allergen-title"))}">${escapeHtml(item.allergens.join(", "))}</button>`
+              : ""
+          }
+        </div>
+        ${item.badges?.length ? `<div class="menu-card-inline-badges">${item.badges.map(renderBadge).join("")}</div>` : ""}
+        ${desc ? `<p class="menu-card-desc">${escapeHtml(desc)}</p>` : ""}
+        ${hasVariants ? `<div class="menu-card-variants">${sizesHtml}${choiceHtml}${extrasHtml}</div>` : ""}
+        <div class="menu-card-footer">
+          <span class="menu-card-price" data-card-price>${fmtEur(sel.unitPrice)}</span>
+          <button type="button" class="add-to-cart-btn" data-add-id="${item.id}" aria-label="${escapeHtml(name)} +">+</button>
+        </div>
+      </div>
+    </article>`;
 }
 
 function renderMenu(category) {
   currentCategory = category;
-  const grid = document.getElementById("menu-grid");
-  if (!grid) return;
+  const catalogEl = document.getElementById("menu-grid");
+  if (!catalogEl) return;
 
-  const items = (window.MC_MENU_ITEMS || []).filter(
-    (item) => category === "all" || item.category === category
+  const allItems = window.MC_MENU_ITEMS || [];
+  const catsToRender = (window.MC_CATEGORIES || []).filter(
+    (c) => category === "all" || c.id === category
   );
 
-  grid.innerHTML = items
-    .map((item) => {
-      const catMeta = getCategoryMeta(item.category);
-      const name = item.name[currentLang] || item.name.de;
-      const desc = item.desc[currentLang] || item.desc.de;
-      const visualHtml = item.img
-        ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(name)}" loading="lazy" />`
-        : `<div class="placeholder-art" style="--cat-accent:${escapeHtml(catMeta.accent)}">
-             <span class="placeholder-emoji" aria-hidden="true">${catMeta.icon}</span>
-             <span class="placeholder-tag">${escapeHtml(t("placeholder-tag"))}</span>
-           </div>`;
+  catalogEl.innerHTML = catsToRender
+    .map((cat) => {
+      const catItems = allItems.filter((it) => it.category === cat.id);
+      if (catItems.length === 0) return "";
+      const catTitle = cat.label[currentLang] || cat.label.de;
+      const catSub = cat.subtitle?.[currentLang] || cat.subtitle?.de || "";
 
       return `
-        <article class="menu-card" data-id="${item.id}" data-category="${escapeHtml(item.category)}">
-          <div class="menu-card-visual">
-            ${visualHtml}
-            ${item.badges?.length ? `<div class="menu-card-badges">${item.badges.map(renderBadge).join("")}</div>` : ""}
-          </div>
-          <div class="menu-card-body">
-            <h3 class="menu-card-name">${escapeHtml(name)}</h3>
-            <p class="menu-card-desc">${escapeHtml(desc)}</p>
-            ${item.allergens?.length ? `<p class="menu-card-allergens">${escapeHtml(t("allergens-prefix"))}: ${escapeHtml(item.allergens.join(", "))}</p>` : ""}
-            <div class="menu-card-footer">
-              <span class="menu-card-price">${fmtEur(item.price)}</span>
-              <button type="button" class="add-to-cart-btn" data-id="${item.id}" aria-label="${escapeHtml(name)} +">+</button>
+        <section class="menu-category-block" id="cat-${escapeHtml(cat.id)}" style="--cat-accent:${escapeHtml(cat.accent)}">
+          <div class="category-banner">
+            ${
+              cat.banner
+                ? `<img src="${escapeHtml(cat.banner)}" alt="${escapeHtml(catTitle)}" width="1200" height="670" loading="lazy" />`
+                : ""
+            }
+            <div class="category-banner-overlay">
+              <div class="category-banner-head">
+                <span class="category-banner-icon" aria-hidden="true">${cat.icon}</span>
+                <div>
+                  <h3 class="category-banner-title">${escapeHtml(catTitle)}</h3>
+                  ${catSub ? `<p class="category-banner-sub">${escapeHtml(catSub)}</p>` : ""}
+                </div>
+              </div>
             </div>
           </div>
-        </article>`;
+          ${
+            cat.id === "pizza"
+              ? `<div class="category-extra-note">${escapeHtml(t("pizza-extra-info"))}</div>`
+              : ""
+          }
+          <div class="menu-grid">
+            ${catItems.map(renderItemCard).join("")}
+          </div>
+        </section>`;
     })
     .join("");
+}
 
-  grid.onclick = (e) => {
-    const btn = e.target.closest(".add-to-cart-btn");
-    if (btn) addToCart(parseInt(btn.dataset.id, 10));
-  };
+function syncCardDomPrice(cardEl, item) {
+  const sel = resolveSelection(item);
+  const priceEl = cardEl.querySelector("[data-card-price]");
+  if (priceEl) priceEl.textContent = fmtEur(sel.unitPrice);
+  cardEl.querySelectorAll(".size-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.sizeId === sel.sizeObj?.id);
+  });
+  cardEl.querySelectorAll(".extra-chip").forEach((lbl) => {
+    const cb = lbl.querySelector("input[type='checkbox']");
+    if (cb) lbl.classList.toggle("checked", cb.checked);
+  });
+}
+
+function initMenuInteractions() {
+  const catalogEl = document.getElementById("menu-grid");
+  if (!catalogEl) return;
+
+  catalogEl.addEventListener("click", (e) => {
+    const algBtn = e.target.closest("[data-open-allergens]");
+    if (algBtn) {
+      openDialog("allergene-dialog");
+      return;
+    }
+
+    const sizeBtn = e.target.closest(".size-pill");
+    if (sizeBtn) {
+      const cardEl = sizeBtn.closest(".menu-card");
+      const itemId = parseInt(cardEl?.dataset.id, 10);
+      const item = (window.MC_MENU_ITEMS || []).find((i) => i.id === itemId);
+      if (!item || !cardEl) return;
+      const st = getCardState(item);
+      st.sizeId = sizeBtn.dataset.sizeId;
+      syncCardDomPrice(cardEl, item);
+      return;
+    }
+
+    const addBtn = e.target.closest(".add-to-cart-btn");
+    if (addBtn) {
+      const itemId = parseInt(addBtn.dataset.addId, 10);
+      addToCart(itemId);
+    }
+  });
+
+  catalogEl.addEventListener("change", (e) => {
+    const cardEl = e.target.closest(".menu-card");
+    if (!cardEl) return;
+    const itemId = parseInt(cardEl.dataset.id, 10);
+    const item = (window.MC_MENU_ITEMS || []).find((i) => i.id === itemId);
+    if (!item) return;
+    const st = getCardState(item);
+
+    if (e.target.matches("[data-choice-select]")) {
+      st.choiceId = e.target.value;
+      syncCardDomPrice(cardEl, item);
+    } else if (e.target.matches("input[data-extra-id]")) {
+      const exId = e.target.dataset.extraId;
+      if (e.target.checked) st.extras.add(exId);
+      else st.extras.delete(exId);
+      syncCardDomPrice(cardEl, item);
+    }
+  });
 }
 
 // ─────────────────────────────────────────────
@@ -746,7 +1033,9 @@ function renderMenu(category) {
 function addToCart(itemId) {
   const item = (window.MC_MENU_ITEMS || []).find((i) => i.id === itemId);
   if (!item) return;
-  const existing = cart.find((c) => c.item.id === itemId);
+  const sel = resolveSelection(item);
+  const existing = cart.find((c) => c.cartKey === sel.cartKey);
+
   if (existing) {
     if (existing.quantity >= MAX_ITEM_QTY) {
       showToast(t("cart-max-note"));
@@ -754,7 +1043,15 @@ function addToCart(itemId) {
     }
     existing.quantity += 1;
   } else {
-    cart.push({ item, quantity: 1 });
+    cart.push({
+      cartKey: sel.cartKey,
+      item,
+      sizeObj: sel.sizeObj,
+      choiceObj: sel.choiceObj,
+      extraObjs: sel.extraObjs,
+      unitPrice: sel.unitPrice,
+      quantity: 1
+    });
   }
   renderCart();
   updateCartBadge();
@@ -765,11 +1062,12 @@ function addToCart(itemId) {
     void cartBtn.offsetWidth;
     cartBtn.classList.add("cart-pulse");
   }
-  showToast(`${item.name[currentLang] || item.name.de} — ${t("toast-added")}`);
+  const addedEntry = cart.find((c) => c.cartKey === sel.cartKey);
+  showToast(`${formatCartEntryTitle(addedEntry, currentLang)} — ${t("toast-added")}`);
 }
 
-function updateQty(itemId, delta) {
-  const entry = cart.find((c) => c.item.id === itemId);
+function updateQty(cartKey, delta) {
+  const entry = cart.find((c) => c.cartKey === cartKey);
   if (!entry) return;
   if (delta > 0 && entry.quantity >= MAX_ITEM_QTY) {
     showToast(t("cart-max-note"));
@@ -777,20 +1075,20 @@ function updateQty(itemId, delta) {
   }
   entry.quantity += delta;
   if (entry.quantity <= 0) {
-    cart = cart.filter((c) => c.item.id !== itemId);
+    cart = cart.filter((c) => c.cartKey !== cartKey);
   }
   renderCart();
   updateCartBadge();
 }
 
-function removeFromCart(itemId) {
-  cart = cart.filter((c) => c.item.id !== itemId);
+function removeFromCart(cartKey) {
+  cart = cart.filter((c) => c.cartKey !== cartKey);
   renderCart();
   updateCartBadge();
 }
 
 function cartTotal() {
-  return cart.reduce((sum, c) => sum + c.item.price * c.quantity, 0);
+  return cart.reduce((sum, c) => sum + c.unitPrice * c.quantity, 0);
 }
 
 function updateCartBadge() {
@@ -820,21 +1118,21 @@ function renderCart() {
   footerEl.hidden = false;
   totalEl.textContent = fmtEur(cartTotal());
 
-  for (const { item, quantity } of cart) {
-    const catMeta = getCategoryMeta(item.category);
-    const name = item.name[currentLang] || item.name.de;
+  for (const entry of cart) {
+    const catMeta = getCategoryMeta(entry.item.category);
+    const title = formatCartEntryTitle(entry, currentLang);
     const row = document.createElement("div");
     row.className = "cart-item";
-    row.dataset.id = String(item.id);
+    row.dataset.cartKey = entry.cartKey;
     row.innerHTML = `
-      <div class="cart-item-icon">${item.img ? `<img src="${escapeHtml(item.img)}" alt="" />` : catMeta.icon}</div>
+      <div class="cart-item-icon">${catMeta.icon}</div>
       <div class="cart-item-info">
-        <p class="cart-item-name">${escapeHtml(name)}</p>
-        <p class="cart-item-price">${fmtEur(item.price * quantity)}</p>
+        <p class="cart-item-name">${escapeHtml(title)}</p>
+        <p class="cart-item-price">${fmtEur(entry.unitPrice * entry.quantity)}</p>
       </div>
       <div class="cart-item-controls">
         <button type="button" class="qty-btn" data-delta="-1" aria-label="Menge verringern">−</button>
-        <span class="qty-display">${quantity}</span>
+        <span class="qty-display">${entry.quantity}</span>
         <button type="button" class="qty-btn" data-delta="1" aria-label="Menge erhöhen">+</button>
       </div>
       <button type="button" class="cart-item-remove" aria-label="Entfernen">✕</button>
@@ -909,19 +1207,16 @@ function closeDialog(id) {
 }
 
 function initNativeDialogs() {
-  // Close buttons inside dialogs
   document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
     btn.addEventListener("click", () => closeDialog(btn.dataset.closeDialog));
   });
 
-  // Reset returnValue cleanly on every close
   document.querySelectorAll("dialog.native-dialog").forEach((dialog) => {
     dialog.addEventListener("close", () => {
       dialog.returnValue = "";
     });
   });
 
-  // Progressive fallback for browsers without <dialog closedby="any"> (e.g. Safari)
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const outside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
@@ -947,11 +1242,11 @@ function renderCheckoutSummary() {
   if (!summaryEl) return;
   summaryEl.innerHTML =
     cart
-      .map(({ item, quantity }) => {
-        const name = item.name[currentLang] || item.name.de;
+      .map((entry) => {
+        const title = formatCartEntryTitle(entry, currentLang);
         return `<div class="checkout-summary-row">
-          <span>${quantity}x ${escapeHtml(name)}</span>
-          <span>${fmtEur(item.price * quantity)}</span>
+          <span>${entry.quantity}x ${escapeHtml(title)}</span>
+          <span>${fmtEur(entry.unitPrice * entry.quantity)}</span>
         </div>`;
       })
       .join("") +
@@ -973,7 +1268,6 @@ function openCheckoutDialog() {
     try { grecaptcha.reset(checkoutRecaptchaWidgetId); } catch {}
   }
 
-  // Carry over note from cart drawer
   const cartNote = document.getElementById("cart-note")?.value || "";
   const modalNote = document.getElementById("cart-note-modal");
   if (modalNote && cartNote) modalNote.value = cartNote;
@@ -984,8 +1278,8 @@ function openCheckoutDialog() {
 function buildFallbackWhatsAppUrl(name, phone, note) {
   let msg = `*${serverConfig.restaurantName} Bestellung*\n`;
   msg += `-------------------\n`;
-  cart.forEach(({ item, quantity }) => {
-    msg += `${quantity}x ${item.name.de} - ${fmtEur(item.price * quantity)}\n`;
+  cart.forEach((entry) => {
+    msg += `${entry.quantity}x ${formatGermanReceiptTitle(entry)} - ${fmtEur(entry.unitPrice * entry.quantity)}\n`;
   });
   msg += `-------------------\n`;
   msg += `*GESAMT: ${fmtEur(cartTotal())}*\n`;
@@ -1028,7 +1322,6 @@ async function handleCheckoutSubmit(e) {
   const confirmBtn = document.getElementById("checkout-confirm-btn");
   confirmBtn.disabled = true;
 
-  // Open window synchronously during user gesture so mobile/Safari popup blockers never block WhatsApp
   const waWin = window.open("about:blank", "_blank");
   if (waWin) waWin.opener = null;
 
@@ -1045,12 +1338,13 @@ async function handleCheckoutSubmit(e) {
       body: JSON.stringify({
         name,
         phone,
+        phoneRaw: phone,
         note,
-        items: cart.map(({ item, quantity }) => ({
-          id: item.id,
-          name: item.name.de, // Kitchen always receives German item titles
-          quantity,
-          price: item.price
+        items: cart.map((entry) => ({
+          id: entry.item.id,
+          name: formatGermanReceiptTitle(entry), // Kitchen always receives exact German title + size/extras
+          quantity: entry.quantity,
+          price: entry.unitPrice
         }))
       })
     });
@@ -1204,7 +1498,6 @@ function initAccessibleValidation() {
 // ─────────────────────────────────────────────
 // 12. DIRECTIONS, NAV & INIT
 // ─────────────────────────────────────────────
-// Exact GPS coordinates of Mc Istanbul Kebap (https://maps.app.goo.gl/s4GoNVEaKb1ygJVU6)
 const DEST_COORDS = "49.6468231,7.1659082";
 
 function handleDirections() {
@@ -1239,6 +1532,7 @@ function initScrollAnimations() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initMenuInteractions();
   initLanguageDropdowns();
   initNativeDialogs();
   initAccessibleValidation();
@@ -1254,12 +1548,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const removeBtn = e.target.closest(".cart-item-remove");
     const row = e.target.closest(".cart-item");
     if (!row) return;
-    const id = parseInt(row.dataset.id, 10);
-    if (qtyBtn) updateQty(id, parseInt(qtyBtn.dataset.delta, 10));
-    else if (removeBtn) removeFromCart(id);
+    const cartKey = row.dataset.cartKey;
+    if (qtyBtn) updateQty(cartKey, parseInt(qtyBtn.dataset.delta, 10));
+    else if (removeBtn) removeFromCart(cartKey);
   });
 
-  // Escape closes cart drawer (native <dialog> handles its own Escape!)
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeCart();
   });
@@ -1272,27 +1565,23 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("open-impressum")?.addEventListener("click", () => openDialog("impressum-dialog"));
   document.getElementById("open-datenschutz-footer")?.addEventListener("click", () => openDialog("datenschutz-dialog"));
   document.getElementById("open-allergene")?.addEventListener("click", () => openDialog("allergene-dialog"));
+  document.getElementById("open-allergene-inline")?.addEventListener("click", () => openDialog("allergene-dialog"));
 
-  // QR dialog card clicks close dialog
   document.querySelectorAll("#qr-dialog .qr-option-card, #qr-logo-link").forEach((el) => {
     el.addEventListener("click", () => closeDialog("qr-dialog"));
   });
 
-  // Auto-open QR Hub on ?qr or #qr
   if (window.location.search.includes("qr") || window.location.hash.includes("qr")) {
     setTimeout(() => openDialog("qr-dialog"), 150);
   }
 
-  // Directions
   document.getElementById("directions-btn")?.addEventListener("click", handleDirections);
 
-  // Navbar scroll
   const navbar = document.getElementById("navbar");
   window.addEventListener("scroll", () => {
     navbar?.classList.toggle("scrolled", window.scrollY > 30);
   }, { passive: true });
 
-  // Mobile hamburger
   const hamburger = document.getElementById("hamburger-btn");
   const mobileNav = document.getElementById("mobile-nav");
   hamburger?.addEventListener("click", () => {
@@ -1310,7 +1599,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Periodic ordering availability refresh
   updateOrderingAvailability();
   setInterval(updateOrderingAvailability, 30000);
   document.addEventListener("visibilitychange", () => {
