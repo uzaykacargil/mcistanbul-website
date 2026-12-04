@@ -53,9 +53,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
+
+  <!-- Shared Inline SVG Symbol Sprite (Pixel-Exact Optical Centering) -->
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="mc-icon-plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <path d="M8 3.25v9.5M3.25 8h9.5"></path>
+    </symbol>
+    <symbol id="mc-icon-minus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <path d="M3.5 8h9"></path>
+    </symbol>
+    <symbol id="mc-icon-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M4 4l8 8M12 4l-8 8"></path>
+    </symbol>
+  </svg>
 
   <!-- ========== NAVBAR ========== -->
   <header class="navbar" id="navbar">
@@ -329,7 +342,9 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Warenkorb" aria-hidden="true">
     <div class="cart-header">
       <h2 data-i18n="cart-title">Ihr Warenkorb</h2>
-      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Warenkorb schließen">✕</button>
+      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Warenkorb schließen">
+        <svg class="icon-glyph" width="15" height="15" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+      </button>
     </div>
     <div class="cart-items" id="cart-items">
       <p class="cart-empty" id="cart-empty-msg" data-i18n="cart-empty">Ihr Warenkorb ist leer.</p>
@@ -363,7 +378,9 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
   <!-- ========== CHECKOUT NATIVE DIALOG ========== -->
   <dialog class="native-dialog checkout-dialog" id="checkout-dialog" closedby="any" aria-labelledby="checkout-modal-title">
     <div class="checkout-modal-header">
-      <button type="button" class="modal-close" data-close-dialog="checkout-dialog" aria-label="Schließen">✕</button>
+      <button type="button" class="modal-close" data-close-dialog="checkout-dialog" aria-label="Schließen">
+        <svg class="icon-glyph" width="14" height="14" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+      </button>
       <h2 id="checkout-modal-title" data-i18n="checkout-title">Bestellung abschließen</h2>
       <p data-i18n="checkout-subtitle">Bitte füllen Sie Ihre Daten aus, bevor Sie zu WhatsApp weitergeleitet werden.</p>
     </div>
@@ -499,7 +516,9 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
             </li>
           </ul>
         </div>
-        <button type="button" class="modal-close qr-close-inline" data-close-dialog="qr-dialog" aria-label="Schließen">✕</button>
+        <button type="button" class="modal-close qr-close-inline" data-close-dialog="qr-dialog" aria-label="Schließen">
+          <svg class="icon-glyph" width="14" height="14" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+        </button>
       </div>
     </div>
 
@@ -533,26 +552,32 @@ Sonntag &amp; Feiertage: 12:00 – 22:30 Uhr</p>
 
   <!-- ========== IMPRESSUM NATIVE DIALOG ========== -->
   <dialog class="native-dialog legal-dialog" id="impressum-dialog" closedby="any" aria-labelledby="impressum-title">
-    <button type="button" class="modal-close" data-close-dialog="impressum-dialog" aria-label="Schließen">✕</button>
+    <button type="button" class="modal-close" data-close-dialog="impressum-dialog" aria-label="Schließen">
+      <svg class="icon-glyph" width="14" height="14" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+    </button>
     <h2 id="impressum-title" data-i18n="impressum-title">Impressum</h2>
     <div class="legal-content" id="impressum-content"></div>
   </dialog>
 
   <!-- ========== DATENSCHUTZ NATIVE DIALOG ========== -->
   <dialog class="native-dialog legal-dialog" id="datenschutz-dialog" closedby="any" aria-labelledby="datenschutz-title">
-    <button type="button" class="modal-close" data-close-dialog="datenschutz-dialog" aria-label="Schließen">✕</button>
+    <button type="button" class="modal-close" data-close-dialog="datenschutz-dialog" aria-label="Schließen">
+      <svg class="icon-glyph" width="14" height="14" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+    </button>
     <h2 id="datenschutz-title" data-i18n="datenschutz-title">Datenschutzerklärung</h2>
     <div class="legal-content" id="datenschutz-content"></div>
   </dialog>
 
   <!-- ========== ALLERGENE & ZUSATZSTOFFE NATIVE DIALOG ========== -->
   <dialog class="native-dialog legal-dialog" id="allergene-dialog" closedby="any" aria-labelledby="allergene-title">
-    <button type="button" class="modal-close" data-close-dialog="allergene-dialog" aria-label="Schließen">✕</button>
+    <button type="button" class="modal-close" data-close-dialog="allergene-dialog" aria-label="Schließen">
+      <svg class="icon-glyph" width="14" height="14" aria-hidden="true"><use href="#mc-icon-close"></use></svg>
+    </button>
     <h2 id="allergene-title" data-i18n="allergen-title">Allergene &amp; Zusatzstoffe</h2>
     <div class="legal-content" id="allergene-content"></div>
   </dialog>
 
   <script src="menu-data.js?v=4"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

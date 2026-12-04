@@ -992,7 +992,7 @@ function renderItemCard(item) {
         ${hasVariants ? `<div class="menu-card-variants">${sizesHtml}${choiceHtml}${extrasHtml}</div>` : ""}
         <div class="menu-card-footer">
           <span class="menu-card-price" data-card-price>${fmtEur(sel.unitPrice)}</span>
-          <button type="button" class="add-to-cart-btn" data-add-id="${item.id}" aria-label="${escapeHtml(name)} +">+</button>
+          <button type="button" class="add-to-cart-btn" data-add-id="${item.id}" aria-label="${escapeHtml(name)} +"><svg class="icon-glyph" width="16" height="16" aria-hidden="true"><use href="#mc-icon-plus"></use></svg></button>
         </div>
       </div>
     </article>`;
@@ -1396,11 +1396,11 @@ function renderCart() {
         <p class="cart-item-price">${fmtEur(entry.unitPrice * entry.quantity)}</p>
       </div>
       <div class="cart-item-controls">
-        <button type="button" class="qty-btn" data-delta="-1" aria-label="Menge verringern">−</button>
+        <button type="button" class="qty-btn" data-delta="-1" aria-label="Menge verringern"><svg class="icon-glyph" width="13" height="13" aria-hidden="true"><use href="#mc-icon-minus"></use></svg></button>
         <span class="qty-display">${entry.quantity}</span>
-        <button type="button" class="qty-btn" data-delta="1" aria-label="Menge erhöhen">+</button>
+        <button type="button" class="qty-btn" data-delta="1" aria-label="Menge erhöhen"><svg class="icon-glyph" width="13" height="13" aria-hidden="true"><use href="#mc-icon-plus"></use></svg></button>
       </div>
-      <button type="button" class="cart-item-remove" aria-label="Entfernen">✕</button>
+      <button type="button" class="cart-item-remove" aria-label="Entfernen"><svg class="icon-glyph" width="13" height="13" aria-hidden="true"><use href="#mc-icon-close"></use></svg></button>
     `;
     itemsEl.appendChild(row);
   }
